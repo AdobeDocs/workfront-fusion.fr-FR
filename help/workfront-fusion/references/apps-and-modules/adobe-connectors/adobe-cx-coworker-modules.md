@@ -9,10 +9,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: dbe4560cea79834a0d967cbaf6b98772d8ee09ce
+source-git-commit: 8b2069549b54c6d5fe4f985688df4574da80cb1e
 workflow-type: tm+mt
-source-wordcount: '2153'
-ht-degree: 7%
+source-wordcount: '2447'
+ht-degree: 6%
 ---
 # Modules Adobe CX Enterprise Coworker
 
@@ -138,6 +138,10 @@ Ce module vérifie la tâche une fois. Elle ne démarre pas de nouvelle tâche e
    <td>[!UICONTROL Task ID]</td> 
    <td> <p>Mappez l'ID de tâche renvoyé par <b>[!UICONTROL Run a Prompt]</b>. Conservez-le sous forme de texte tel qu’il est renvoyé.</p> </td> 
   </tr> 
+  <tr> 
+   <td>[!UICONTROL Workfront instance] <i>(Facultatif, avancé)</i></td> 
+   <td> <p>Sélectionnez la même instance Workfront que celle utilisée dans l’exécution <b>[!UICONTROL Run a Prompt]</b> d’origine, ou mappez la sortie <b>[!UICONTROL Workfront instance URL]</b> de cette exécution.</p><p>Pour plus d’informations, voir <a href="#workfront-instance">Instance Workfront</a> dans cet article.</p> </td> 
+  </tr> 
  </tbody> 
 </table>
 
@@ -158,6 +162,10 @@ Chaque exécution envoie l’invite une fois et démarre une nouvelle conversati
   <tr> 
    <td>[!UICONTROL User prompt]</td> 
    <td> <p>Saisissez vos instructions. Vous pouvez utiliser plusieurs lignes et mapper les informations des modules précédents.</p> </td> 
+  </tr> 
+  <tr> 
+   <td>[!UICONTROL Workfront instance] <i>(Facultatif, avancé)</i></td> 
+   <td> <p>Sélectionnez l’instance Workfront que vous souhaitez que Coworker utilise. Laissez ce champ vide pour utiliser le contexte par défaut de Coworker.</p><p>Pour plus d’informations, voir <a href="#workfront-instance">Instance Workfront</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td>[!UICONTROL Attente d'achèvement] <i>(Facultatif, avancé)</i></td> 
@@ -204,6 +212,18 @@ Les conditions suivantes s’appliquent :
 * Les limites, les demandes relues, la connexion, les questions et autres approbations nécessitent une révision manuelle.
 
 
+#### Instance Workfront
+
+Le champ **[!UICONTROL Instance Workfront]** vous permet de choisir l’environnement Workfront que Coworker utilise, y compris les instances de production ou de prévisualisation qui sont disponibles pour votre connexion. Le champ est un paramètre avancé facultatif dans **[!UICONTROL Exécuter une invite]** et **[!UICONTROL Obtenir le statut d&#39;exécution]**.
+
+* **Instances disponibles :** La liste est chargée à partir du profil Adobe de la connexion sélectionnée. Chaque libellé affiche le nom de l’instance et, lorsqu’il est fourni, l’environnement (Aperçu, Production ou Hub).
+* **Champ vide :** Si vous laissez le champ vide, Coworker utilise son contexte par défaut.
+* **Valeurs mappées :** si vous mappez une valeur, utilisez l’origine HTTPS exacte de l’instance, sans chemin d’accès, paramètres de requête ou barre oblique.
+* **Instances non disponibles :** Une instance non valide ou une instance qui n’est plus disponible pour la connexion entraîne l’échec du module. Le module ne bascule pas silencieusement vers une autre instance.
+
+Lorsque vous vérifiez le statut d&#39;une tâche, utilisez la même connexion et la même instance Workfront que l&#39;exécution **[!UICONTROL Exécuter une invite]** d&#39;origine. Mappez la sortie **[!UICONTROL URL de l’instance Workfront]** de **[!UICONTROL Exécutez une invite]** dans **[!UICONTROL Obtenir le statut d’exécution]**, avec l’**[!UICONTROL ID de tâche]**.
+
+
 ## Sortie de module
 
 Les deux modules renvoient les informations suivantes lorsqu’ils se terminent sans erreur.
@@ -219,6 +239,10 @@ Les deux modules renvoient les informations suivantes lorsqu’ils se terminent 
   <tr> 
    <td role="rowheader">[!UICONTROL Context ID]</td> 
    <td> <p>Permet d’identifier la conversation. Ce n'est pas un moyen de poursuivre la conversation.</p><p>Pour plus d'informations, voir <a href="#use-previous-answers">Utiliser les réponses précédentes</a> dans cet article.</p> </td> 
+  </tr> 
+  <tr> 
+   <td role="rowheader">[!UICONTROL Workfront Instance URL]</td> 
+   <td> <p>URL de l’instance Workfront utilisée par le module. Mappez-la dans <b>[!UICONTROL Get Execution Status]</b> pour vérifier la tâche par rapport à la même instance.</p><p>Pour plus d’informations, voir <a href="#workfront-instance">Instance Workfront</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">[!UICONTROL State]</td> 
@@ -373,5 +397,3 @@ N’exécutez pas à nouveau l’invite d’origine simplement pour vérifier sa
   </tr> 
  </tbody> 
 </table>
-
-<!-- BECKY CHECK ME: Confirm the exact module and field labels in the UI (Run a Prompt, Get Execution Status, User prompt, Wait for completion, Include raw result, Task ID, and the output item names). Also confirm that the module is listed under "Adobe CX Enterprise Coworker" in the app picker. -->
