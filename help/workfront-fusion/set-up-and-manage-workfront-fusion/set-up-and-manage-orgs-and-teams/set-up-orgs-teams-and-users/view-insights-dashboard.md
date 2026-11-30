@@ -11,9 +11,9 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 628fb65a2bd3aa7ed434cde26a55077d176f67f6
+source-git-commit: e132d1a8d365295c887520dfd1243773dcf61263
 workflow-type: tm+mt
-source-wordcount: '1334'
+source-wordcount: '1397'
 ht-degree: 5%
 ---
 # Affichage du tableau de bord des informations pour une organisation
@@ -69,8 +69,12 @@ Dans le tableau de bord Fusion Insights, vous pouvez voir les mesures suivantes.
 Ce tableau répertorie chaque exécution de scénario d’échec ou d’avertissement dans votre organisation. Vous pouvez ainsi rechercher et résoudre les problèmes d’exécution sans quitter le tableau de bord.
 * **Opérations de l’organisation**
 Ce graphique permet d’afficher le nombre d’opérations utilisées dans votre organisation. Vous pouvez sélectionner des équipes ou des scénarios spécifiques et afficher les opérations de la dernière semaine, du dernier mois ou de la dernière année.
-* **Principaux scénarios par opération**
+* **Principaux scénarios par opérations**
 Ce graphique vous permet d’afficher les scénarios qui utilisent le plus d’opérations. Vous pouvez sélectionner des équipes spécifiques ou afficher les données du dernier jour, de la dernière semaine ou du dernier mois.
+* **Opérations par connecteur**
+Ce graphique en anneau affiche les connecteurs qui exécutent la plupart des opérations de votre organisation sur la période sélectionnée. Les huit premiers connecteurs sont répertoriés individuellement, et les autres sont regroupés en **Autres**.
+
+  Pour afficher les détails d’un connecteur, passez la souris sur sa section du graphique. Une fenêtre affiche le nom du connecteur, le nombre d’opérations et sa part dans le total des opérations.
 
 <!--
 
@@ -115,7 +119,7 @@ Vous pouvez choisir les widgets qui apparaissent dans le tableau de bord des Ins
 
 ### Ajout, suppression ou réorganisation de widgets
 
-1. Dans le volet de navigation de gauche, cliquez sur **Insights** ![icône Insights](assets/insights-icon.png).
+1. Dans le volet de navigation de gauche, cliquez sur **Icône Insights** ![Insights](assets/insights-icon.png).
 1. Cliquez sur **[!UICONTROL Personnaliser]** dans l’en-tête Insights.
 
    Un panneau latéral s’ouvre. Il répertorie chaque widget sous la forme d’une carte qui affiche un aperçu, le nom du widget et une description.
@@ -146,13 +150,13 @@ La première fois que vous ouvrez le tableau de bord Insights, une boîte de dia
 
 La visite met en surbrillance chaque widget, dans l’ordre enregistré, ainsi que le bouton et le panneau **[!UICONTROL Personnaliser]**, le bouton **[!UICONTROL Actualiser]** et le bouton **[!UICONTROL Relire la visite]** dans la barre de titre.
 
-Pour redémarrer la visite à tout moment, cliquez sur l’icône d’informations de la visite ![icône d’informations](assets/insights-tour-information.png) dans la barre de titre.
+Pour redémarrer la visite à tout moment, cliquez sur l&#39;icône d&#39;informations de la visite ![icône d&#39;informations](assets/insights-tour-information.png) dans la barre de titre.
 
 La visite ne commence pas lorsque vous ouvrez le tableau de bord Insights à partir d’un lien dans un scénario. Pour plus d’informations, voir [Ouvrir le tableau de bord Insights à partir d’un scénario](#open-the-insights-dashboard-from-a-scenario) dans cet article.
 
 ## Rechercher des scénarios et des équipes par ID
 
-Dans les widgets **[!UICONTROL Opérations de l’organisation]** et **[!UICONTROL Principaux scénarios par opérations]**, les champs **[!UICONTROL Scénario]** et **[!UICONTROL Équipe]** correspondent sur l’ID et le nom. Chaque option affiche son identifiant sous le nom , par exemple « ID 123 ».
+Dans les widgets **[!UICONTROL Opérations de l’organisation]** et **[!UICONTROL Principaux scénarios par opérations]**, les champs **[!UICONTROL Scénario]** et **[!UICONTROL Équipe]** correspondent sur l’ID ainsi que sur le nom. Chaque option affiche son identifiant sous le nom , par exemple « ID 123 ».
 
 * Les listes chargent les 500 premiers scénarios et les 200 premières équipes. Si vous saisissez un ID qui ne figure pas dans la liste chargée, Fusion le recherche automatiquement après un court délai.
 * Si vous effacez un scénario, l’équipe qui a été remplie automatiquement pour ce scénario est également effacée.
@@ -163,7 +167,7 @@ Dans les widgets **[!UICONTROL Opérations de l’organisation]** et **[!UICONTR
 
 ## Ouverture du tableau de bord Insights à partir d’un scénario
 
-Vous pouvez ouvrir le tableau de bord des informations avec le widget **[!UICONTROL Opérations d’organisation]** filtré pour un scénario et une équipe spécifiques.
+Vous pouvez ouvrir le tableau de bord des insights avec le widget **[!UICONTROL Opérations d’organisation]** filtré pour un scénario et une équipe spécifiques.
 
 Pour accéder à la page Insights à partir d’un scénario :
 
@@ -173,8 +177,8 @@ Pour accéder à la page Insights à partir d’un scénario :
 
       Ou
 
-      Si vous travaillez sur le scénario dans l’éditeur de scénarios, cliquez sur la flèche de gauche ![flèche de modification de sortie](assets/exit-editing-arrow.png) près du coin supérieur gauche de la fenêtre.
-      1. Cliquez sur l’onglet **Rapports** en haut de la page.
+      Si vous travaillez sur le scénario dans l’éditeur de scénarios, cliquez sur la flèche de gauche ![Flèche de sortie](assets/exit-editing-arrow.png) près du coin supérieur gauche de la fenêtre.
+      1. Cliquez sur l’onglet **Rapports** près du haut de la page.
 
 * Le widget **[!UICONTROL Opérations de l’organisation]** s’ouvre, filtré pour ce scénario et cette équipe, et la page défile jusqu’au widget.
 * Si vous avez supprimé le widget de la page, un avertissement avec un bouton **[!UICONTROL Ajouter un widget]** s’affiche à la place.
@@ -185,12 +189,12 @@ Le tableau de bord Insights et ses widgets suivent automatiquement les paramètr
 
 ## Accès au widget Performances
 
-Le widget **[!UICONTROL Performances]** ne s’affiche que pour les utilisateurs et utilisatrices disposant de l’une des autorisations suivantes :
+Le widget **[!UICONTROL Performances]** est affiché uniquement pour les utilisateurs qui disposent de l’une des autorisations suivantes :
 
 * Organisation Modifier dans l’organisation active
 * Vue Organisation dans la page d’administration.
 
-Le widget est masqué de la page et du panneau **[!UICONTROL Personnaliser]** pour les autres utilisateurs. Si l’accès est accordé ultérieurement à un utilisateur, le widget revient à sa position enregistrée. L’ouverture directe de l’URL d’Insights ne contourne pas cette vérification.
+Le widget est masqué dans la page et dans le panneau **[!UICONTROL Personnaliser]** pour les autres utilisateurs. Si l’accès est accordé ultérieurement à un utilisateur, le widget revient à sa position enregistrée. L’ouverture directe de l’URL d’Insights ne contourne pas cette vérification.
 
 ## Filtrer et trier les exécutions dans le journal d’exécution
 
@@ -201,15 +205,15 @@ Utilisez le Journal d’exécution pour rechercher les exécutions de scénario 
    * [!UICONTROL Équipe]
    * [!UICONTROL Scénario]
    * [!UICONTROL Type d’exécution]
-   * [!UICONTROL Période &#x200B;]
+   * [!UICONTROL Période]
    * [!UICONTROL État de désactivation]
-   * [!UICONTROL &#x200B; Message d’erreur &#x200B;]
+   * [!UICONTROL Message d’erreur]
 
    Pour la plupart des filtres, vous pouvez choisir de ne faire correspondre que les valeurs sélectionnées ou tout le reste, à l’exception de celles-ci.
 
 1. Cliquez sur une exécution pour afficher plus de détails sur son erreur.
 1. Pour obtenir une explication en langage clair d’une erreur, pointez sur l’exécution ayant échoué et cliquez sur **[!UICONTROL Expliquer]**. Pour plus d’informations, voir [Expliquer une erreur de scénario avec l’IA](/help/workfront-fusion/manage-scenarios/explain-errors-with-ai.md).
-1. Pour réactiver un ou plusieurs scénarios qui ont été automatiquement désactivés après des échecs répétés, sélectionnez les exécutions, puis cliquez sur **Activer**.
+1. Pour réactiver un ou plusieurs scénarios automatiquement désactivés après des échecs répétés, sélectionnez les exécutions, puis cliquez sur **Activer**.
 
    >[!NOTE]
    >
