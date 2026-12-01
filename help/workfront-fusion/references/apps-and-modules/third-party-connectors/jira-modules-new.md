@@ -14,16 +14,16 @@ feature_v2:
 topic_v2:
   - id: bce87dde-a4ab-44c9-8a18-ad66e4ddb377
     internal-label: Customer experience
-source-git-commit: 818b14eb26bab6d81f95daf1c8c7ee831402c879
+source-git-commit: d0ff8957e8fa6f1871debc7da17255f206918251
 workflow-type: tm+mt
-source-wordcount: '2675'
-ht-degree: 34%
+source-wordcount: '2703'
+ht-degree: 33%
 ---
 # Modules Jira
 
 >[!NOTE]
 >
->Ces instructions s’appliquent à la nouvelle version du connecteur Jira, qui est simplement étiquetée Jira. Pour plus d’informations sur les connecteurs hérités de Jira Cloud et Jira Server, voir [Modules logiciels Jira](/help/workfront-fusion/references/apps-and-modules/third-party-connectors/jira-software-modules.md).
+>Ces instructions s’appliquent à la nouvelle version du connecteur Jira, qui est simplement étiquetée Jira. Pour obtenir des instructions sur les connecteurs hérités de Jira Cloud et Jira Server, consultez [Modules logiciels Jira](/help/workfront-fusion/references/apps-and-modules/third-party-connectors/jira-software-modules.md).
 
 Dans un scénario Adobe Workfront Fusion, vous pouvez automatiser les workflows qui utilisent Jira et les connecter à plusieurs applications et services tiers.
 
@@ -100,21 +100,21 @@ Pour créer une connexion OAuth2 à Jira, vous devez créer une application dans
 >
 >Vous devez avoir accès au Developer Console Jira pour créer et configurer une application OAuth2 pour votre connexion Jira.
 
-1. Accédez au [Jira Developer Console](https://developer.atlassian.com/console.myapps/).
+1. Accédez au [Developer Console Jira](https://developer.atlassian.com/console.myapps/).
 1. Dans la zone Mes applications , cliquez sur **Créer**, puis sélectionnez **Intégration OAuth 2.0**.
-1. Saisissez le nom de l’intégration, acceptez les conditions générales du développeur, puis cliquez sur **Créer**.
+1. Saisissez un nom pour l&#39;intégration, acceptez les conditions de développement, puis cliquez sur **Créer**.
 
    L’application est créée et vous accédez à la zone de configuration de l’application.
 1. Cliquez sur **Autorisations** dans le panneau de navigation de gauche.
 1. Dans la zone Autorisations , recherchez la ligne **API Jira**.
-1. Cliquez sur **Ajouter** sur la ligne API Jira, puis sur **Continuer** sur la même ligne.
+1. Cliquez sur **Ajouter** dans la ligne API Jira, puis sur **Continuer** dans la même ligne.
 1. Activez les portées suivantes :
 
    * Afficher les données de problème Jira (`read:jira-work`)
-   * Affichage des profils utilisateur (`read:jira-user`)
+   * Afficher les profils utilisateur (`read:jira-user`)
    * Créer et gérer des événements (`write:jira-work`)
 
-1. Dans le volet de navigation de gauche, cliquez sur **Autorisation**.
+1. Dans la navigation de gauche, cliquez sur **Autorisation**.
 1. Cliquez sur **Ajouter** dans la ligne pour l’autorisation OAuth 2.0.
 1. Dans le champ **URL de rappel**, saisissez l’une des URL suivantes, en fonction de votre centre de données Workfront Fusion :
 
@@ -127,7 +127,7 @@ Pour créer une connexion OAuth2 à Jira, vous devez créer une application dans
 1. Dans le volet de navigation de gauche, cliquez sur **Paramètres**.
 1. (Facultatif) Saisissez une description dans le champ Description, puis cliquez sur **Enregistrer les modifications** sous ce champ.
 1. Copiez l’ID client et le secret client de la zone Paramètres vers un emplacement sécurisé, ou laissez cette page ouverte lorsque vous configurez la connexion dans Fusion.
-1. Passez à [Configuration de la connexion OAutt2 dans Fusion](#configure-the-oauth2-connection-in-fusion)
+1. Passer à [Configurer la connexion OAutt2 dans Fusion](#configure-the-oauth2-connection-in-fusion)
 
 #### Configuration de la connexion OAuth2 dans Fusion
 
@@ -156,11 +156,11 @@ Pour créer une connexion OAuth2 à Jira, vous devez créer une application dans
      </tr>
      <tr> 
       <td role="rowheader">ID client</td> 
-      <td> <p>Saisissez l’ID client de l’application Jira que vous avez créée dans <a href="#create-an-oauth2-application-in-jira" class="MCXref xref" data-mc-variable-override="">Créer une application OAuth2 dans Jira</a>.</p> </td> 
+      <td> <p>Saisissez l’ID client de l’application Jira que vous avez créée dans <a href="#create-an-oauth2-application-in-jira" class="MCXref xref" data-mc-variable-override="">Créez une application OAuth2 dans Jira</a>.</p> </td> 
      </tr> 
      <tr> 
       <td role="rowheader">Clé secrète client</td> 
-      <td> <p>Saisissez le secret client de l’application Jira que vous avez créée dans <a href="#create-an-oauth2-application-in-jira" class="MCXref xref" data-mc-variable-override="">Créer une application OAuth2 dans Jira</a>.</p> </td> 
+      <td> <p>Saisissez le secret client de l’application Jira que vous avez créée dans <a href="#create-an-oauth2-application-in-jira" class="MCXref xref" data-mc-variable-override="">Créez une application OAuth2 dans Jira</a>.</p> </td> 
      </tr> 
      <tr> 
       <td role="rowheader">Portées supplémentaires</td> 
@@ -187,7 +187,8 @@ La création d’une connexion de base à Jira diffère selon que vous créez un
 >[!IMPORTANT]
 >
 > Pour créer une connexion de base à Jira Cloud, vous devez disposer d’un jeton API Jira.
->Pour obtenir des instructions sur l’acquisition d’un jeton API Jira, voir [Gérer les jetons API pour votre compte Atlassian](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account) dans la documentation d’Atlassian.
+>Le jeton Jira **doit** avoir au moins la portée `read:jira-user` pour créer une connexion.
+>Pour obtenir des instructions sur l’acquisition d’un jeton API Jira, voir [Gérer les jetons API pour votre compte Atlassian](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account) dans la documentation Atlassian.
 
 
 1. Dans n’importe quel module Jira, cliquez sur **Ajouter** en regard du champ Connexion .
@@ -235,8 +236,8 @@ La création d’une connexion de base à Jira diffère selon que vous créez un
 >[!IMPORTANT]
 >
 > Pour créer une connexion de base au centre de données Jira, vous devez disposer d’un jeton d’accès personnel (PAT) Jira.
->Pour obtenir des instructions sur l’acquisition d’un jeton d’accès personnel Jira, voir [Gérer les jetons API pour votre compte Atlassian](https://confluence.atlassian.com/enterprise/using-personal-access-tokens-1026032365.html) dans la documentation d’Atlassian.
->Pour plus d’informations sur la création du PAT, voir [Configuration de votre PAT](#configure-your-pat) dans cet article.
+>Pour obtenir des instructions sur l’acquisition d’un jeton d’accès personnel Jira, consultez [Gérer les jetons API pour votre compte Atlassian](https://confluence.atlassian.com/enterprise/using-personal-access-tokens-1026032365.html) dans la documentation Atlassian.
+>Pour plus d’informations sur la création du PAT, voir [Configurer votre PAT](#configure-your-pat) dans cet article.
 
 1. Dans n’importe quel module Jira, cliquez sur **Ajouter** en regard du champ Connexion .
 1. Configurez les champs suivants :
@@ -278,7 +279,7 @@ La création d’une connexion de base à Jira diffère selon que vous créez un
 
 Pour créer une connexion de base au centre de données Jira, vous devez disposer d’un jeton d’accès personnel (PAT) Jira.
 
-Pour obtenir des instructions sur l’acquisition d’un jeton d’accès personnel Jira, voir [Gérer les jetons API pour votre compte Atlassian](https://confluence.atlassian.com/enterprise/using-personal-access-tokens-1026032365.html) dans la documentation d’Atlassian.
+Pour obtenir des instructions sur l’acquisition d’un jeton d’accès personnel Jira, consultez [Gérer les jetons API pour votre compte Atlassian](https://confluence.atlassian.com/enterprise/using-personal-access-tokens-1026032365.html) dans la documentation Atlassian.
 
 Vous aurez peut-être besoin des informations suivantes lors de la configuration de votre PAT
 
@@ -292,7 +293,7 @@ Vous aurez peut-être besoin des informations suivantes lors de la configuration
 
 * Configurations de fichier
 
-Pour utiliser un PAT, vous devez activer les éléments suivants dans le `jira/bin/WEB-INF/classes` Fichiers, dans le `jira-config.properties` de fichiers :
+Pour utiliser un PAT, vous devez activer les éléments suivants dans les fichiers `jira/bin/WEB-INF/classes`, dans le fichier `jira-config.properties` :
 
 * `jira.rest.auth.allow.basic = true`
 * `jira.rest.csrf.disabled = true`
@@ -303,27 +304,32 @@ Si ce fichier n’existe pas, vous devez le créer.
 
 Utilisez cette option pour un compte de service Jira qui s’authentifie avec un jeton API. Dans le champ **Type de connexion**, sélectionnez **Jeton API du compte de service**.
 
-1. Dans n’importe quel module Jira, cliquez sur **Ajouter** en regard du champ **Connexion**.
+>[!IMPORTANT]
+>
+>Le jeton Jira **doit** avoir au moins la portée `read:jira-user` pour créer une connexion.
+
+
+1. Dans un module Jira, cliquez sur **Ajouter** en regard du champ **Connexion**.
 1. Dans le champ **Type de connexion**, sélectionnez **Jeton API du compte de service**.
-1. Saisissez un **Nom de la connexion**.
+1. Saisissez un **nom de connexion**.
 1. Saisissez l’**URL du service** pour votre instance Jira.
-1. Sélectionnez le **type de compte Jira** approprié.
+1. Sélectionnez le type de compte **Jira approprié**.
 1. Saisissez le jeton API pour le compte de service Jira.
-1. Sélectionnez la **version de l’API** que vous souhaitez que cette connexion utilise.
+1. Sélectionnez la **version d&#39;API** que cette connexion doit utiliser.
 1. Cliquez sur **Continuer** pour créer la connexion et revenir au module.
 
 ### Créer une connexion OAuth2 de compte de service à Jira
 
 Utilisez cette option pour un compte de service Jira qui s’authentifie avec OAuth 2. Dans le champ **Type de connexion**, sélectionnez **Compte de service OAuth 2**.
 
-1. Dans n’importe quel module Jira, cliquez sur **Ajouter** en regard du champ **Connexion**.
+1. Dans un module Jira, cliquez sur **Ajouter** en regard du champ **Connexion**.
 1. Dans le champ **Type de connexion**, sélectionnez **Compte de service OAuth 2**.
-1. Saisissez un **Nom de la connexion**.
+1. Saisissez un **nom de connexion**.
 1. Saisissez l’**URL du service** pour votre instance Jira.
-1. Sélectionnez le **type de compte Jira** approprié.
+1. Sélectionnez le type de compte **Jira approprié**.
 1. Saisissez l’**ID client** et le **Secret client** pour l’application Jira OAuth 2 associée au compte de service.
-1. Saisissez éventuellement les **portées supplémentaires** requises pour la connexion.
-1. Sélectionnez la **version de l’API** que vous souhaitez que cette connexion utilise.
+1. Facultativement, saisissez les **portées supplémentaires** requises pour la connexion.
+1. Sélectionnez la **version d&#39;API** que cette connexion doit utiliser.
 1. Cliquez sur **Continuer** pour créer la connexion et revenir au module.
 
 ## Modules Jira et leurs champs
@@ -352,9 +358,9 @@ Ce module déclencheur lance un scénario lorsqu’un enregistrement est ajouté
    <td role="rowheader">Webhook</td> 
    <td> <p>Sélectionnez le webhook que vous souhaitez utiliser pour surveiller les enregistrements ou créez un webhook. </p> <p>Pour créer un webhook :</p> 
     <ol> 
-     <li>Cliquez sur <strong> Ajouter </strong></li> 
+     <li>Cliquez Sur <strong>Ajouter</strong></li> 
      <li>Saisissez un nom pour le webhook.</li> 
-     <li> Sélectionnez la connexion que vous souhaitez utiliser pour votre webhook. <p>Pour plus d’informations sur la connexion de votre compte Jira à Workfront Fusion, voir <a href="#connect-jira-software-to-workfront-fusion" class="MCXref xref" data-mc-variable-override="">Connexion de Jira à Workfront Fusion</a> dans cet article.</p> </li> 
+     <li> Sélectionnez la connexion que vous souhaitez utiliser pour votre webhook. <p>Pour obtenir des instructions sur la connexion de votre compte Jira à Workfront Fusion, consultez <a href="#connect-jira-software-to-workfront-fusion" class="MCXref xref" data-mc-variable-override="">Connexion de Jira à Workfront Fusion</a> dans cet article.</p> </li> 
      <li> <p>Sélectionnez le type d’enregistrement que vous souhaitez que le logiciel surveille :</p> 
       <ul> 
        <li>Problème</li> 
@@ -392,7 +398,7 @@ Ce module d’action ajoute un ou plusieurs problèmes à un sprint.
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion</td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Jira à Workfront Fusion, voir <a href="#connect-jira-software-to-workfront-fusion" class="MCXref xref" data-mc-variable-override="">Connexion de Jira à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Jira à Workfront Fusion, consultez <a href="#connect-jira-software-to-workfront-fusion" class="MCXref xref" data-mc-variable-override="">Connexion de Jira à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">ID de sprint</td> 
@@ -415,7 +421,7 @@ Ce module d’action crée un nouvel enregistrement dans Jira.
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion</td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Jira à Workfront Fusion, voir <a href="#connect-jira-software-to-workfront-fusion" class="MCXref xref" data-mc-variable-override="">Connexion de Jira à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Jira à Workfront Fusion, consultez <a href="#connect-jira-software-to-workfront-fusion" class="MCXref xref" data-mc-variable-override="">Connexion de Jira à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Type d’enregistrement</td> 
@@ -450,7 +456,7 @@ Ce module d’action vous permet d’effectuer un appel authentifié personnalis
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion</td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Jira à Workfront Fusion, voir <a href="#connect-jira-software-to-workfront-fusion" class="MCXref xref" data-mc-variable-override="">Connexion de Jira à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Jira à Workfront Fusion, consultez <a href="#connect-jira-software-to-workfront-fusion" class="MCXref xref" data-mc-variable-override="">Connexion de Jira à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">URL</td> 
@@ -486,7 +492,7 @@ Ce module d&#39;action supprime l&#39;enregistrement spécifié.
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion</td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Jira à Workfront Fusion, voir <a href="#connect-jira-software-to-workfront-fusion" class="MCXref xref" data-mc-variable-override="">Connexion de Jira à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Jira à Workfront Fusion, consultez <a href="#connect-jira-software-to-workfront-fusion" class="MCXref xref" data-mc-variable-override="">Connexion de Jira à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Type d’enregistrement</td> 
@@ -520,7 +526,7 @@ Ce module d’action télécharge la pièce jointe spécifiée.
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion</td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Jira à Workfront Fusion, voir <a href="#connect-jira-software-to-workfront-fusion" class="MCXref xref" data-mc-variable-override="">Connexion de Jira à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Jira à Workfront Fusion, consultez <a href="#connect-jira-software-to-workfront-fusion" class="MCXref xref" data-mc-variable-override="">Connexion de Jira à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">ID</td> 
@@ -539,7 +545,7 @@ Ce module d’action lit les données de l’enregistrement spécifié dans Jira
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion</td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Jira à Workfront Fusion, voir <a href="#connect-jira-software-to-workfront-fusion" class="MCXref xref" data-mc-variable-override="">Connexion de Jira à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Jira à Workfront Fusion, consultez <a href="#connect-jira-software-to-workfront-fusion" class="MCXref xref" data-mc-variable-override="">Connexion de Jira à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Type d’enregistrement</td> 
@@ -578,7 +584,7 @@ Ce module d&#39;action met à jour un enregistrement existant, tel qu&#39;un év
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion</td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Jira à Workfront Fusion, voir <a href="#connect-jira-software-to-workfront-fusion" class="MCXref xref" data-mc-variable-override="">Connexion de Jira à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Jira à Workfront Fusion, consultez <a href="#connect-jira-software-to-workfront-fusion" class="MCXref xref" data-mc-variable-override="">Connexion de Jira à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Type d’enregistrement</td> 
@@ -637,7 +643,7 @@ Lorsque vous configurez ce module, les champs suivants s’affichent.
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion</td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Jira à Workfront Fusion, voir <a href="#connect-jira-software-to-workfront-fusion" class="MCXref xref" data-mc-variable-override="">Connexion de Jira à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Jira à Workfront Fusion, consultez <a href="#connect-jira-software-to-workfront-fusion" class="MCXref xref" data-mc-variable-override="">Connexion de Jira à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Type d’enregistrement</td> 
