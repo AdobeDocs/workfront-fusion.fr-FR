@@ -11,9 +11,9 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: e132d1a8d365295c887520dfd1243773dcf61263
+source-git-commit: ddba13c9b0e8ad8eafd2bb4a44efcbd741f99a00
 workflow-type: tm+mt
-source-wordcount: '1397'
+source-wordcount: '1505'
 ht-degree: 5%
 ---
 # Affichage du tableau de bord des informations pour une organisation
@@ -69,12 +69,18 @@ Dans le tableau de bord Fusion Insights, vous pouvez voir les mesures suivantes.
 Ce tableau répertorie chaque exécution de scénario d’échec ou d’avertissement dans votre organisation. Vous pouvez ainsi rechercher et résoudre les problèmes d’exécution sans quitter le tableau de bord.
 * **Opérations de l’organisation**
 Ce graphique permet d’afficher le nombre d’opérations utilisées dans votre organisation. Vous pouvez sélectionner des équipes ou des scénarios spécifiques et afficher les opérations de la dernière semaine, du dernier mois ou de la dernière année.
-* **Principaux scénarios par opérations**
-Ce graphique vous permet d’afficher les scénarios qui utilisent le plus d’opérations. Vous pouvez sélectionner des équipes spécifiques ou afficher les données du dernier jour, de la dernière semaine ou du dernier mois.
 * **Opérations par connecteur**
-Ce graphique en anneau affiche les connecteurs qui exécutent la plupart des opérations de votre organisation sur la période sélectionnée. Les huit premiers connecteurs sont répertoriés individuellement, et les autres sont regroupés en **Autres**.
+Ce graphique en anneau indique les connecteurs qui exécutent la plupart des opérations de votre organisation au cours de la dernière semaine, du dernier mois ou de la dernière année. Les huit premiers connecteurs sont répertoriés individuellement, et les autres sont regroupés en **Autres**.
 
   Pour afficher les détails d’un connecteur, passez la souris sur sa section du graphique. Une fenêtre affiche le nom du connecteur, le nombre d’opérations et sa part dans le total des opérations.
+* **Opérations par équipe**
+Cette liste de classement indique les équipes qui ont effectué le plus d’opérations au cours de la dernière semaine, du dernier mois ou de la dernière année, avec la part de chaque équipe par rapport au total. Pour filtrer les autres widgets par équipe, cliquez sur l’équipe.
+* **Principaux scénarios par opérations**
+Ce graphique vous permet d’afficher les scénarios qui utilisent le plus d’opérations. Vous pouvez sélectionner des équipes spécifiques ou afficher les données du dernier jour, de la dernière semaine ou du dernier mois.
+
+>[!NOTE]
+>
+>La période sélectionnée en haut des sections Opérations s’applique à toutes les mesures de cette section.
 
 <!--
 
@@ -99,6 +105,10 @@ Ce graphique en anneau affiche les connecteurs qui exécutent la plupart des op�
 
 ## Affichage du tableau de bord Fusion Insights
 
+Vous pouvez ouvrir le tableau de bord Fusion Insights à partir du volet de navigation de gauche pour afficher les mesures d’exécution de l’ensemble de votre organisation, ou l’ouvrir à partir d’un scénario pour afficher le widget **[!UICONTROL Opérations d’organisation]** déjà filtré pour ce scénario et son équipe.
+
+### Afficher le tableau de bord Fusion Insights pour l’ensemble de l’organisation
+
 1. Dans Fusion, cliquez sur **Insights** dans le volet de navigation de gauche.
 
    Le tableau de bord s’ouvre.
@@ -112,6 +122,24 @@ Ce graphique en anneau affiche les connecteurs qui exécutent la plupart des op�
 1. Pour modifier la période du tableau de bord, sélectionnez le champ Période dans le coin supérieur droit du tableau de bord, puis sélectionnez une nouvelle période. La période disponible la plus longue est de 24 heures et la plus courte est de 15 minutes.
 1. Pour actualiser les graphiques, cliquez sur l’icône Actualiser située en haut à droite du tableau de bord.
 1. Pour afficher un autre pool de traitement, cliquez sur le champ Pool près du coin supérieur gauche du tableau de bord, puis sélectionnez le pool à afficher.
+
+### Ouverture du tableau de bord Insights à partir d’un scénario
+
+Vous pouvez ouvrir le tableau de bord des insights avec le widget **[!UICONTROL Opérations d’organisation]** filtré pour un scénario et une équipe spécifiques.
+
+Pour accéder à la page Insights à partir d’un scénario :
+
+1. Ouvrez la page de détails du scénario :
+
+   1. Cliquez sur l’onglet **[!UICONTROL Scenario]** dans le panneau de gauche, puis sur un scénario dont vous souhaitez obtenir des détails.
+
+      Ou
+
+      Si vous travaillez sur le scénario dans l’éditeur de scénarios, cliquez sur la flèche de gauche ![Flèche de sortie de l’éditeur](assets/exit-editing-arrow.png) près du coin supérieur gauche de la fenêtre.
+1. Cliquez sur l’onglet **Rapports** près du haut de la page.
+
+   Le widget **[!UICONTROL Opérations de l’organisation]** s’ouvre, filtré pour ce scénario et cette équipe, et la page défile jusqu’au widget.
+   Si vous avez supprimé le widget de la page, un avertissement avec un bouton **[!UICONTROL Ajouter un widget]** s’affiche à la place.
 
 ## Personnalisation du tableau de bord Insights
 
@@ -164,24 +192,6 @@ Dans les widgets **[!UICONTROL Opérations de l’organisation]** et **[!UICONTR
 >[!NOTE]
 >
 >Le filtre de scénario dans le journal des exécutions ne correspond pas à l’ID .
-
-## Ouverture du tableau de bord Insights à partir d’un scénario
-
-Vous pouvez ouvrir le tableau de bord des insights avec le widget **[!UICONTROL Opérations d’organisation]** filtré pour un scénario et une équipe spécifiques.
-
-Pour accéder à la page Insights à partir d’un scénario :
-
-1. Ouvrez la page de détails du scénario :
-
-   1. Cliquez sur l’onglet **[!UICONTROL Scenario]** dans le panneau de gauche, puis sur un scénario dont vous souhaitez obtenir des détails.
-
-      Ou
-
-      Si vous travaillez sur le scénario dans l’éditeur de scénarios, cliquez sur la flèche de gauche ![Flèche de sortie](assets/exit-editing-arrow.png) près du coin supérieur gauche de la fenêtre.
-      1. Cliquez sur l’onglet **Rapports** près du haut de la page.
-
-* Le widget **[!UICONTROL Opérations de l’organisation]** s’ouvre, filtré pour ce scénario et cette équipe, et la page défile jusqu’au widget.
-* Si vous avez supprimé le widget de la page, un avertissement avec un bouton **[!UICONTROL Ajouter un widget]** s’affiche à la place.
 
 ## Utiliser le mode sombre
 
