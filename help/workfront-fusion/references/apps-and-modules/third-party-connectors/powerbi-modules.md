@@ -16,10 +16,10 @@ topic_v2:
     internal-label: Metadata
   - id: bce87dde-a4ab-44c9-8a18-ad66e4ddb377
     internal-label: Customer experience
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e1f947788b59c7bc668bb5f751b8726ed2fd3177
 workflow-type: tm+mt
-source-wordcount: '2614'
-ht-degree: 94%
+source-wordcount: '3277'
+ht-degree: 77%
 ---
 # Modules [!DNL Power BI]
 
@@ -90,6 +90,122 @@ Le connecteur Power BI Microsoft utilise les éléments suivants :
   </tr>
  </tbody> 
  </table>
+
+## Connecter [!DNL Power BI] à Workfront Fusion {#connect-power-bi-to-workfront-fusion}
+
+* [Connexion de Power BI à Workfront Fusion à l’aide d’un compte personnel](#connect-power-bi-to-workfront-fusion-using-a-personal-account)
+* [Connexion de Power BI à Workfront Fusion à l’aide d’un principal de service](#connect-power-bi-to-workfront-fusion-using-a-service-principal)
+
+### Connexion de Power BI à Workfront Fusion à l’aide d’un compte personnel
+
+Pour obtenir des instructions sur la connexion de votre compte [!DNL Power BI] à Workfront Fusion avec un compte personnel, consultez [Création d’une connexion à Adobe Workfront Fusion - Instructions de base](/help/workfront-fusion/create-scenarios/connect-to-apps/connect-to-fusion-general.md).
+
+### Connexion de Power BI à Workfront Fusion à l’aide d’un principal de service
+
+Vous pouvez créer une connexion qui utilise un principal de service (une connexion API d’application) au lieu d’un compte personnel. Cela s’avère utile lorsque vous souhaitez que la connexion s’exécute en tant qu’identité d’application ou de service plutôt qu’en tant que personne spécifique. Cela peut s’avérer utile pour que l’intégration ne se rompe pas si, par exemple, cette personne quitte l’entreprise ou modifie son mot de passe.
+
++++ Développez pour afficher les instructions de connexion de Power BI à Adobe Workfront Fusion à l’aide d’un principal de service.
+
+>[!IMPORTANT]
+>
+>Ce type de connexion est disponible pour tous les modules [!DNL Power BI], à l’exception des modules de la catégorie [Applications](#apps). Les modules d’applications ne prennent pas en charge l’authentification du principal de service. Pour les utiliser, créez une connexion avec un compte personnel.
+
+* [Conditions préalables à la connexion de Power BI à Workfront Fusion à l’aide d’un principal de service](#prerequisites-to-connecting-power-bi-to-workfront-fusion-using-a-service-principal)
+* [Création de l’enregistrement de l’application dans l’ID Microsoft Entra](#create-the-app-registration-in-microsoft-entra-id-service-principal)
+* [Créer un secret client](#create-a-client-secret-service-principal)
+* [Collecter les détails de votre connexion](#collect-your-connection-details-service-principal)
+* [Accorder l’accès principal de service à Power BI](#give-the-service-principal-access-to-power-bi)
+* [Créer la connexion](#create-the-connection-service-principal)
+
+#### Conditions préalables à la connexion de Power BI à Workfront Fusion à l’aide d’un principal de service
+
+Pour créer cette connexion, vous avez besoin des éléments suivants :
+
+* **Accès de l’administrateur global** ou de l’administrateur de l’application **dans l’ID d’entrée Microsoft, pour enregistrer l’application.** Si vous ne disposez pas de cet accès, demandez à un membre de votre équipe informatique ou d’identité de terminer cette étape pour vous.
+* Un accès administrateur à Power BI, afin de donner au principal du service l’accès à votre contenu Power BI. Il s’agit souvent d’une personne différente de celle qui gère l’identifiant Microsoft Entra.
+
+#### Créer l’enregistrement de l’application dans l’ID Microsoft Entra (principal de service) {#create-the-app-registration-in-microsoft-entra-id-service-principal}
+
+1. Connectez-vous au centre d’administration [!DNL Microsoft Entra].
+1. Accédez à **[!UICONTROL Enregistrements des applications]** > **[!UICONTROL Nouvel enregistrement]**.
+1. Donnez à l’application un nom clair et reconnaissable. Par exemple, `Workfront Fusion Power BI Integration`.
+1. Laissez **[!UICONTROL URI de redirection]** vide. Cette connexion n’implique aucune connexion via un navigateur.
+1. Select **[!UICONTROL Inscription]**.
+1. Continuer vers [Créer un secret client](#create-a-client-secret-service-principal).
+
+#### Créer un secret client {#create-a-client-secret-service-principal}
+
+1. Dans votre enregistrement de nouvelle application, accédez à **[!UICONTROL Certificats et secrets]**.
+1. Select **[!UICONTROL Nouveau secret client]**, ajoutez une description et choisissez une période d’expiration.
+1. Sélectionnez **[!UICONTROL Ajouter]**.
+1. Copiez immédiatement la **[!UICONTROL valeur]** du secret. Il s’affiche une seule fois. Si vous quittez cette page avant de la copier, vous devez en créer une nouvelle.
+1. Continuer vers [Collecter les détails de votre connexion](#collect-your-connection-details-service-principal).
+
+#### Collecter les détails de votre connexion (principal de service) {#collect-your-connection-details-service-principal}
+
+1. Sur la page **[!UICONTROL Aperçu]** de l’enregistrement de l’application, notez les valeurs suivantes. Vous les saisissez lors de la création de la connexion dans le module .
+
+   <table style="table-layout:auto">
+    <col>
+    <col>
+    <tbody>
+     <tr>
+      <td role="rowheader">[!UICONTROL Tenant ID]</td>
+      <td>Sur la page Aperçu, intitulé <b>ID de répertoire (client)</b>.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Client ID]</td>
+      <td>Sur la page Aperçu, intitulé <b>ID d’application (client)</b>.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Client Secret]</td>
+      <td>Valeur copiée dans <a href="#create-a-client-secret-service-principal" class="MCXref xref">Créer un secret client</a>.</td>
+     </tr>
+    </tbody>
+   </table>
+
+1. Continuer vers [Accorder l&#39;accès principal au service à Power BI](#give-the-service-principal-access-to-power-bi).
+
+#### Accorder l’accès principal de service à Power BI
+
+L’enregistrement de l’application dans Microsoft Entra ID crée uniquement son identité. L&#39;application n&#39;a pas encore accès à vos données [!DNL Power BI]. Vous accordez cet accès dans [!DNL Power BI].
+
+Pour plus d’informations, consultez la documentation de Power BI.
+
+#### Créer la connexion {#create-the-connection-service-principal}
+
+1. Dans un module [!DNL Power BI], cliquez sur **[!UICONTROL Ajouter]** en regard du champ [!UICONTROL Connexion] pour ouvrir la zone **[!UICONTROL Créer une connexion]**.
+1. Dans le champ [!UICONTROL Type de connexion], sélectionnez **[!UICONTROL Microsoft Power BI (API de l’application)]**.
+1. Remplissez les champs suivants :
+
+   <table style="table-layout:auto">
+    <col>
+    <col>
+    <tbody>
+     <tr>
+      <td role="rowheader">[!UICONTROL Connection name]</td>
+      <td>Saisissez un nom pour la connexion que vous créez.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Tenant ID]</td>
+      <td>Saisissez l’ID <b>de répertoire (client)</b> à partir de la page Aperçu de l’enregistrement de l’application.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Client ID]</td>
+      <td>Saisissez l’<b>ID d’application (client)</b> à partir de la page Aperçu de l’enregistrement de l’application.</td>
+     </tr>
+     <tr>
+      <td role="rowheader">[!UICONTROL Client Secret]</td>
+      <td>Saisissez la valeur de secret client que vous avez copiée dans <a href="#create-a-client-secret-service-principal" class="MCXref xref">Créer un secret client</a>.</td>
+     </tr>
+    </tbody>
+   </table>
+
+1. Cliquez sur **[!UICONTROL Continuer]** pour enregistrer la connexion et revenir au module.
+
+   Si tout est correctement configuré, la connexion est validée avec succès.
+
++++
 
 ## Modules [!DNL Power BI] et leurs champs
 
@@ -421,7 +537,7 @@ Ce module d’action ajoute ou supprime des lignes d’un tableau de jeu de donn
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Enter a table]</td>
-      <td>Sélectionnez ou mappez l’option pour sélectionner le jeu de données contenant le tableau à ajuster.</td>
+      <td>Select ou mappez l’option pour sélectionner le jeu de données contenant le tableau à ajuster.</td>
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Dataset ID]</td>
@@ -799,6 +915,10 @@ Ce module d’action actualise un jeu de données spécifié.
 </table>
 
 ### Applications
+
+>[!NOTE]
+>
+>Les modules d’applications ne prennent pas en charge le type de connexion du principal de service. Pour plus d’informations, voir [Connexion de Power BI à Workfront Fusion à l’aide d’un principal de service](#connect-power-bi-to-workfront-fusion-using-a-service-principal).
 
 * [Obtenir une application](#get-an-app)
 * [Obtenir le tableau de bord d’une application](#get-an-apps-dashboard)
