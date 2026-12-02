@@ -9,10 +9,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 06b6c3b3a37d2b66eae61951ffc0aaf558d1b180
+source-git-commit: 402f620bfda24f5fbda4d53a4e00e9d3cc3d2d70
 workflow-type: tm+mt
-source-wordcount: '1806'
-ht-degree: 20%
+source-wordcount: '1843'
+ht-degree: 19%
 ---
 # Modules Workfront Fusion
 
@@ -62,7 +62,7 @@ Pour plus d’informations sur le contenu de ce tableau, consultez [Conditions d
     <tbody> 
      <tr> 
       <td role="rowheader">[!UICONTROL Connection type]</td> 
-      <td>Sélectionnez le type de connexion que vous souhaitez créer.</td> 
+      <td>Select type de connexion que vous souhaitez créer.</td> 
      </tr> 
      <tr> 
       <td role="rowheader">[!UICONTROL Connection name]</td> 
@@ -82,7 +82,7 @@ Pour plus d’informations sur le contenu de ce tableau, consultez [Conditions d
      </tr> 
      <tr> 
       <td role="rowheader">[!UICONTROL Region]</td> 
-      <td>Sélectionnez la région Fusion pour cette connexion.</td> 
+      <td>Select la région Fusion pour cette connexion.</td> 
      </tr> 
     </tbody> 
    </table>
@@ -120,11 +120,11 @@ Ce module de déclenchement démarre un scénario lorsque des enregistrements Wo
   </tr> 
   <tr> 
    <td role="rowheader">Surveiller</td> 
-   <td>Sélectionnez le type de modification que le module doit surveiller.</td> 
+   <td><p>Select type de modification que le module doit surveiller :</p><ul><li><b>Nouveaux enregistrements uniquement</b> : démarrez le scénario lors de la création d’un enregistrement.</li><li><b>Enregistrements mis à jour uniquement</b> : démarrez le scénario lorsqu’un enregistrement existant est mis à jour.</li><li><b>Enregistrements nouveaux et mis à jour</b> : démarrez le scénario lorsqu’un enregistrement est créé ou mis à jour.</li></ul></td> 
   </tr> 
   <tr> 
    <td role="rowheader">Type d'enregistrement</td> 
-   <td>Sélectionnez le type d’enregistrement à regarder : <b>Scénario</b> ou <b>Exécution</b>.</td> 
+   <td>Select le type d’enregistrement à observer : <b>Scénario</b> ou <b>Exécution</b>.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Identifiant du scénario</td> 
@@ -168,7 +168,7 @@ Ce module effectue une copie de l’enregistrement spécifié.
   </tr> 
   <tr> 
    <td role="rowheader">Type d'enregistrement</td> 
-   <td> Sélectionnez le type d’enregistrement à cloner. </td> 
+   <td> Select type d’enregistrement à cloner. </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Identifiant du scénario / Identifiant du crochet / Identifiant de la structure de données</td> 
@@ -245,11 +245,11 @@ Ce module renvoie une liste paginée d’enregistrements à l’aide d’une pag
   </tr> 
   <tr> 
    <td role="rowheader">Type d'enregistrement</td> 
-   <td>Sélectionnez le type d’enregistrement dont vous souhaitez renvoyer une liste.</td> 
+   <td>Select type d’enregistrement dont vous souhaitez renvoyer une liste.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Champs</td> 
-   <td>Sélectionnez les champs que vous souhaitez inclure dans les résultats.</td> 
+   <td>Select tous les champs que vous souhaitez inclure dans les résultats.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Propriété</td> 
@@ -265,11 +265,11 @@ Ce module renvoie une liste paginée d’enregistrements à l’aide d’une pag
   </tr> 
   <tr> 
    <td role="rowheader">Classer par</td> 
-   <td>Sélectionnez le champ selon lequel vous souhaitez classer les résultats.</td> 
+   <td>Select le champ selon lequel vous souhaitez classer les résultats.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Direction</td> 
-   <td>Choisissez si vous souhaitez classer les résultats par ordre croissant ou décroissant.</td> 
+   <td>Select si vous souhaitez classer les résultats par ordre croissant ou décroissant.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -343,7 +343,7 @@ Ce module exporte les journaux d’activité.
   </tr> 
   <tr> 
    <td role="rowheader">Type de fichier</td> 
-   <td>Sélectionnez le format de fichier dans lequel vous souhaitez exporter les journaux.</td> 
+   <td>Select format de fichier dans lequel vous souhaitez exporter les journaux.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Propriété</td> 
@@ -359,11 +359,11 @@ Ce module exporte les journaux d’activité.
   </tr> 
   <tr> 
    <td role="rowheader">Classer par</td> 
-   <td>Sélectionnez le champ selon lequel vous souhaitez classer les résultats.</td> 
+   <td>Select le champ selon lequel vous souhaitez classer les résultats.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Direction</td> 
-   <td>Choisissez si vous souhaitez classer les résultats par ordre croissant ou décroissant.</td> 
+   <td>Select si vous souhaitez classer les résultats par ordre croissant ou décroissant.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -425,7 +425,7 @@ Ce module récupère les dépendances de l’enregistrement.
    <td> <p>Pour obtenir des instructions sur la connexion de Workfront Fusion à Workfront Fusion, consultez <a href="#connect-workfront-fusion-to-workfront-fusion" class="MCXref xref">Connexion de Workfront Fusion à Workfront Fusion</a> dans cet article.</p> </td> 
   <tr> 
    <td role="rowheader">Type d'enregistrement</td> 
-   <td> Sélectionnez le type d’enregistrement pour lequel vous souhaitez récupérer les dépendances. </td> 
+   <td> Select type d’enregistrement pour lequel vous souhaitez récupérer les dépendances. </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Identifiant du scénario / Identifiant du crochet</td> 
@@ -449,11 +449,11 @@ Ce module identifie ce qui dépend d’une ressource donnée. Utilisez ce module
   </tr> 
   <tr> 
    <td role="rowheader">Type d'enregistrement</td> 
-   <td>Sélectionnez le type d’enregistrement dont vous souhaitez rechercher les personnes à charge.</td> 
+   <td>Select type d’enregistrement à vérifier pour les personnes à charge.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Type</td> 
-   <td>Sélectionnez le type de personnes à charge que vous souhaitez rechercher.</td> 
+   <td>Select le type de personnes à charge que vous souhaitez rechercher.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">ID</td> 
@@ -492,11 +492,11 @@ Ce module renvoie une liste paginée de scénarios qui font référence à la co
   </tr> 
   <tr> 
    <td role="rowheader">Classer par</td> 
-   <td>Sélectionnez le champ selon lequel vous souhaitez classer les résultats.</td> 
+   <td>Select le champ selon lequel vous souhaitez classer les résultats.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Direction</td> 
-   <td>Choisissez si vous souhaitez classer les résultats par ordre croissant ou décroissant.</td> 
+   <td>Select si vous souhaitez classer les résultats par ordre croissant ou décroissant.</td> 
   </tr> 
  </tbody> 
 </table>
