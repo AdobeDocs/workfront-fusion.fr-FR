@@ -12,10 +12,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: cc160f0e8c2465b4f102b6d1755088335b2a9fe5
+source-git-commit: 725330f56308ddaff6f7f7587b318f72a9ae1a20
 workflow-type: tm+mt
-source-wordcount: '1757'
-ht-degree: 36%
+source-wordcount: '1950'
+ht-degree: 30%
 ---
 # Configurer les paramètres de scénario
 
@@ -69,7 +69,7 @@ Pour plus d’informations sur le contenu de ce tableau, consultez [Conditions d
    Vous devrez peut-être d&#39;abord cliquer sur l&#39;icône des trois points dans la zone Contrôles pour l&#39;afficher.
 
    Dans le panneau [!UICONTROL Paramètres du scénario] qui s’affiche, vous pouvez configurer différents paramètres avancés pour le scénario.
-1. Activez ou désactivez les paramètres du scénario, au besoin. Voir [Options des paramètres du scénario](#scenario-settings-options) ci-dessous.
+1. Activez ou désactivez les paramètres du scénario, au besoin. Voir les [options des paramètres de scénario](#scenario-settings-options) ci-dessous.
 
 ### Ouvrez les paramètres du scénario dans l’expérience classique.
 
@@ -81,7 +81,7 @@ Pour plus d’informations sur le contenu de ce tableau, consultez [Conditions d
    ![Paramètres du scénario](assets/scenario-settings-350x221.png)
 
    Dans le panneau [!UICONTROL Paramètres du scénario] qui s’affiche, vous pouvez configurer différents paramètres avancés pour le scénario.
-1. Activez ou désactivez les paramètres du scénario, au besoin. Voir [Options des paramètres du scénario](#scenario-settings-options) ci-dessous.
+1. Activez ou désactivez les paramètres du scénario, au besoin. Voir les [options des paramètres de scénario](#scenario-settings-options) ci-dessous.
 
 ## Options des paramètres de scénario
 
@@ -97,7 +97,7 @@ Cette option force toutes les exécutions à se produire dans l’ordre. Elle es
 
 Lorsque le traitement séquentiel est activé, les exécutions parallèles du scénario sont désactivées.
 
-**Webhooks instantanés** : si un déclencheur webhook est configuré comme `instant` et que le « traitement séquentiel » est activé, toutes les payloads webhook instantanés sont mis en file d’attente et traités dans l’ordre dans lequel ils arrivent. Cela peut s’avérer utile lors du traitement d’événements provenant de systèmes externes dans un ordre exact.
+**Webhooks instantanés** : si un déclencheur webhook est configuré comme `instant` et que le « traitement séquentiel » est activé, toutes les payloads webhook instantanés sont placées en file d’attente et traitées dans l’ordre dans lequel elles arrivent. Cela peut s’avérer utile lors du traitement d’événements provenant de systèmes externes dans un ordre exact.
 
 >[!NOTE]
 >
@@ -108,7 +108,7 @@ Lorsque le traitement séquentiel est activé, les exécutions parallèles du sc
 * Si l’option Traitement séquentiel est **activée**, Workfront Fusion arrête le traitement de la séquence préexistante jusqu’à ce que toutes les exécutions incomplètes soient résolues.
 * Si l’option Traitement séquentiel est **désactivée**, le scénario continue de s’exécuter selon son planning, accompagné de tentatives répétées de réexécuter les exécutions incomplètes.
 
-  Pour plus d’informations sur les exécutions incomplètes, voir [Afficher et résoudre les exécutions incomplètes](/help/workfront-fusion/manage-scenarios/view-and-resolve-incomplete-executions.md).
+  Pour plus d&#39;informations sur les exécutions incomplètes, consultez [Afficher et résoudre les exécutions incomplètes](/help/workfront-fusion/manage-scenarios/view-and-resolve-incomplete-executions.md).
 
   >[!NOTE]
   >
@@ -116,7 +116,7 @@ Lorsque le traitement séquentiel est activé, les exécutions parallèles du sc
   >
   >Si le cas d’utilisation de vos scénarios ne nécessite pas de traitement séquentiel, nous vous recommandons de désactiver l’option de traitement séquentiel.
 
-  Pour plus d’informations sur la planification, voir [Planification d’un scénario](/help/workfront-fusion/create-scenarios/config-scenarios-settings/schedule-a-scenario.md).
+  Pour plus d&#39;informations sur la planification, voir [Planifier un scénario](/help/workfront-fusion/create-scenarios/config-scenarios-settings/schedule-a-scenario.md).
 
 ### Les données sont confidentielles.
 
@@ -126,40 +126,58 @@ Une fois qu’un scénario a été exécuté, vous pouvez afficher par défaut d
 >
 >Si vous activez cette option, il peut être difficile de résoudre les erreurs qui peuvent se produire lors de l’exécution d’un scénario.
 
-### [!UICONTROL Autoriser le stockage d’exécutions incomplètes]
+### [!UICONTROL Autoriser le stockage des exécutions incomplètes]
 
 Cette option détermine la manière dont Adobe Workfront Fusion procède si une erreur se produit lors de l’exécution d’un scénario. Lorsque cette option est activée, le scénario est mis en pause et déplacé vers le dossier d’exécution incomplète. Cela vous permet de résoudre le problème et de reprendre l’exécution à l’endroit où le scénario s’est arrêté. Si cette option est désactivée, l’exécution du scénario s’arrête et une phase de restauration est lancée.
 
-Pour plus d’informations sur les exécutions incomplètes, voir [Afficher et résoudre les exécutions incomplètes](/help/workfront-fusion/manage-scenarios/view-and-resolve-incomplete-executions.md).
+Pour plus d&#39;informations sur les exécutions incomplètes, consultez [Afficher et résoudre les exécutions incomplètes](/help/workfront-fusion/manage-scenarios/view-and-resolve-incomplete-executions.md).
 
 ### Activer la perte de données
 
 Cette option concerne l’activation de la perte de données si Workfront Fusion ne parvient pas à enregistrer un lot dans la file d’attente des exécutions incomplètes (par exemple, en raison d’un manque d’espace libre). Lorsque cette option est activée, les données sont perdues afin d’éviter des interruptions dans l’exécution globale du scénario. Cela s’avère utile dans les cas où la priorité la plus élevée est l’exécution continue et où les données erronées entrantes ne sont pas si importantes.
 
-Par ailleurs, lors de l’exécution d’un scénario, il peut arriver qu’un module rencontre un fichier plus volumineux que la taille maximale autorisée. Dans ce cas, Workfront Fusion se déroule conformément au paramétrage de l&#39;option [!UICONTROL Activer la perte de données] et un message d&#39;avertissement s&#39;affiche.
+Par ailleurs, lors de l’exécution d’un scénario, il peut arriver qu’un module rencontre un fichier plus volumineux que la taille maximale autorisée. Dans ce cas, Workfront Fusion se poursuit conformément au paramètre de l’option [!UICONTROL Activer la perte de données] et un message d’avertissement s’affiche.
 
-Pour plus d’informations sur les exécutions incomplètes, voir [Afficher et résoudre les exécutions incomplètes](/help/workfront-fusion/manage-scenarios/view-and-resolve-incomplete-executions.md).
+Pour plus d&#39;informations sur les exécutions incomplètes, consultez [Afficher et résoudre les exécutions incomplètes](/help/workfront-fusion/manage-scenarios/view-and-resolve-incomplete-executions.md).
 
 Pour plus d’informations sur la taille de fichier maximale, voir [Mécanismes de sécurisation des performances de Fusion](/help/workfront-fusion/references/scenarios/fusion-performance-guardrails.md#files).
 
-Pour plus d&#39;informations sur les avertissements, voir [Types d&#39;erreur](/help/workfront-fusion/references/errors/error-processing.md).
+Pour plus d&#39;informations sur les avertissements, voir [Types d&#39;erreurs](/help/workfront-fusion/references/errors/error-processing.md).
 
 ### [!UICONTROL Validation automatique]
 
-Le paramètre [!UICONTROL Validation automatique] s’applique aux transactions et définit la manière de traiter un scénario. Si l’option Validation automatique est activée, la phase de validation de chaque module démarre immédiatement après avoir terminé la phase d’opération. Lorsque l’option Validation automatique est désactivée, aucune validation n’a lieu tant que les opérations ne sont pas exécutées pour tous les modules (il s’agit du mode par défaut).
+Le paramètre [!UICONTROL Validation automatique] s’applique aux transactions et définit le mode de traitement d’un scénario. Ce paramètre est activé par défaut pour les nouveaux scénarios.
+
+* **Activé :** La phase de validation de chaque module commence immédiatement après la fin de la phase d&#39;opération de ce module. Les données sont validées immédiatement et ne peuvent pas être restaurées en cas d’erreur.
+* **Désactivé :** aucune validation n’a lieu tant que la phase d’opération n’est pas terminée pour tous les modules du scénario.
+
+Tous les modules ne prennent pas en charge la transactionnalité. Les transactions ne sont prises en charge que par les modules marqués de la balise « ACID ».
+
+Désactivez la [!UICONTROL validation automatique] lorsque vous avez besoin que tous les modules réussissent avant que les modifications ne soient validées. Par exemple, désactivez-la lorsqu’une défaillance dans un module ultérieur doit annuler les modifications apportées par les modules précédents.
+
+Pour plus d’informations sur la manière dont les paramètres de validation affectent les exécutions ayant échoué, voir [[!UICONTROL Dernier déclenchement de validation]](#commit-trigger-last) et [[!UICONTROL Autoriser le stockage des exécutions incomplètes]](#allow-storing-of-incomplete-executions).
+
+### [!UICONTROL Dernier déclencheur de validation]
+
+Le paramètre [!UICONTROL Valider le dernier] déclencheur contrôle à quel moment le module déclencheur est validé. Ce paramètre est activé par défaut pour les nouveaux scénarios.
+
+* **Activé :** le déclencheur n’est validé qu’une fois le reste de l’exécution du scénario réussi. Si un module échoue, le déclencheur n’est pas validé, l’élément en échec est donc récupéré à nouveau lors de l’exécution suivante.
+* **Désactivé :** le déclencheur est validé plus tôt dans l’exécution. Un élément qui échoue plus tard au cours de l’exécution peut être ignoré sans préavis.
+
+Laissez le déclencheur [!UICONTROL Valider en dernier] activé, sauf si vous avez une raison spécifique de le désactiver. Par exemple, désactivez-la lorsque le retraitement d’un élément en échec provoquerait des effets secondaires en double.
 
 ### Nombre maximal de cycles
 
 >[!NOTE]
 >
->Vous devez activer la case à cocher **Afficher les paramètres avancés** pour afficher cette option.
+>Vous devez activer la case à cocher **Afficher les paramètres avancés** pour voir cette option.
 
 
 La définition de davantage de cycles peut s’avérer utile lorsque vous souhaitez empêcher l’interruption de connexion à un service tiers et vous assurer que tous les enregistrements sont traités dans un seul scénario d’exécution.
 
 * Si le scénario commence par un déclencheur d’attente active, le paramètre définit le nombre maximal de cycles autorisés lors de l’exécution du scénario.
 
-  Pour plus d’informations sur l’interrogation des déclencheurs, voir [Interrogation des déclencheurs](/help/workfront-fusion/get-started-with-fusion/understand-fusion/module-overview.md#polling-triggers) dans la présentation du module d’article.
+  Pour plus d’informations sur les déclencheurs d’interrogation, consultez [Déclencheurs d’interrogation](/help/workfront-fusion/get-started-with-fusion/understand-fusion/module-overview.md#polling-triggers) dans la présentation du module d’article.
 
 * Si le scénario commence par un déclencheur instantané, le paramètre est ignoré et tous les événements en attente sont traités lors d’une seule exécution de scénario, un événement par cycle.
 
@@ -169,7 +187,7 @@ La définition de davantage de cycles peut s’avérer utile lorsque vous souhai
 
 >[!BEGINSHADEBOX]
 
-**Exemples :** Workfront > [!UICONTROL Observer l’enregistrement] recherche les nouveaux problèmes et Workfront >[!UICONTROL Convertir l’objet] convertit la nouvelle demande en projet et lui affecte le modèle approprié.
+**Exemples :** Workfront > [!UICONTROL L’enregistrement Watch] recherche de nouveaux problèmes et Workfront >[!UICONTROL Convertir l’objet] convertit la nouvelle demande en projet et lui affecte le modèle approprié.
 
 ![Paramètres du scénario](assets/new-scenario-settings-ex-1.png)
 
@@ -179,12 +197,12 @@ Un paramètre [!UICONTROL cycles supplémentaires] est appliqué uniquement lors
 
 ![Nombre maximal de cycles](assets/new-max-number-cycles.png)
 
-Le nombre maximal de cycles dans le module Workfront > Enregistrements de contrôle est défini sur `10`.
+Le Nombre maximal de cycles dans le module Workfront > Enregistrements de contrôle est défini sur `10`.
 Si 100 requêtes sont envoyées à Workfront et que le champ Nombre maximal de cycles est défini sur 10, 90 fichiers ne sont pas traités après l’exécution d’un scénario. Les 10 fichiers suivants sont traités lors de la prochaine exécution planifiée du scénario.
 
 #### Le nombre maximal de cycles est défini sur 10.
 
-Le nombre maximal de cycles dans le module Workfront > Enregistrements de contrôle est défini sur `10`.
+Le Nombre maximal de cycles dans le module Workfront > Enregistrements de contrôle est défini sur `10`.
 
 Si 100 fichiers sont ajoutés au dossier Dropbox et que l’option Nombre maximal de cycles est définie sur 10, alors 10 fichiers sont traités au cours du premier cycle, les 10 fichiers suivants au cours du deuxième cycle, les 10 fichiers suivants au cours du troisième cycle, etc., jusqu’à ce que tous les fichiers soient traités.
 
@@ -192,15 +210,15 @@ Tous les fichiers sont traités dans un scénario d’exécution.
 
 Les cycles déjà exécutés s’affichent dans la zone Historique de la page Détails du scénario.
 
-Pour plus d’informations sur cette page, voir [Détails du scénario](/help/workfront-fusion/get-started-with-fusion/navigate-fusion/scenario-details.md).
+Pour plus d&#39;informations sur cette page, voir [Détails du scénario](/help/workfront-fusion/get-started-with-fusion/navigate-fusion/scenario-details.md).
 
 >[!ENDSHADEBOX]
 
 ### Nombre d’erreurs consécutives
 
-Définit le nombre maximum de tentatives d’exécution consécutives avant que l’exécution d’un scénario ne soit désactivée (à l’exclusion des `DataError`, `DuplicateDataError`, `ModuleTimeoutError` et `ConnectionError`).
+Définit le nombre maximum de tentatives d&#39;exécution consécutives avant que l&#39;exécution d&#39;un scénario ne soit désactivée (à l&#39;exclusion de `DataError`, `DuplicateDataError`, `ModuleTimeoutError` et `ConnectionError`).
 
-Pour plus d’informations sur les erreurs, voir [Types d’erreur](/help/workfront-fusion/references/errors/error-processing.md).
+Pour plus d&#39;informations sur les erreurs, voir [Types d&#39;erreurs](/help/workfront-fusion/references/errors/error-processing.md).
 
 >[!NOTE]
 >
@@ -230,7 +248,7 @@ Pour collecter les détails de requête et de réponse pour les exécutions rég
 
 La modification s’applique immédiatement. Il n’est pas nécessaire d’enregistrer le scénario.
 
-Lorsque les journaux de débogage temporaires sont actifs, le paramètre indique le moment où ils restent actifs jusqu’au, ou le nombre d’exécutions restantes. Pour arrêter la collecte des détails de la requête et de la réponse avant cela, cliquez sur **Désactiver**.
+Lorsque les journaux de débogage temporaires sont actifs, le paramètre indique le moment où ils restent actifs jusqu’au, ou le nombre d’exécutions restantes. Pour arrêter la collecte des détails de la requête et de la réponse avant cette date, cliquez sur **Désactiver**.
 
 Les journaux de débogage s’éteignent automatiquement lorsque le temps ou le nombre d’exécutions est écoulé. Chaque exécution compte, y compris les exécutions planifiées qui ne trouvent aucune nouvelle donnée.
 
