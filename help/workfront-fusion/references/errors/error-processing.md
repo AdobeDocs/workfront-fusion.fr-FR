@@ -17,9 +17,9 @@ feature_v2:
 topic_v2:
   - id: eddd9b14-83bd-4ff4-9072-54a4a484abb7
     internal-label: Administration
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: 725330f56308ddaff6f7f7587b318f72a9ae1a20
 workflow-type: tm+mt
-source-wordcount: '1227'
+source-wordcount: '1228'
 ht-degree: 35%
 ---
 # Types d’erreur
@@ -68,10 +68,10 @@ Les erreurs de connexion sont l’une des erreurs les plus courantes. Elles sont
 
   * Si cette option est activée, l’exécution du scénario est déplacée vers le dossier [!UICONTROL Exécutions incomplètes] dans lequel Workfront Fusion tente à plusieurs reprises de réexécuter le scénario à des intervalles de temps croissants. Si toutes les tentatives échouent, l’exécution restera dans le dossier des exécutions incomplètes en attendant une résolution manuelle par la personne.
 
-    Pour plus d’informations sur les exécutions incomplètes, voir [Afficher et résoudre les exécutions incomplètes](/help/workfront-fusion/manage-scenarios/view-and-resolve-incomplete-executions.md).
+    Pour plus d&#39;informations sur les exécutions incomplètes, consultez [Afficher et résoudre les exécutions incomplètes](/help/workfront-fusion/manage-scenarios/view-and-resolve-incomplete-executions.md).
   * Si cette option est désactivée, l’exécution du scénario se termine par une erreur suivie d’une phase de restauration. Workfront Fusion tente ensuite à plusieurs reprises de réexécuter le scénario à des intervalles de temps croissants. Si toutes les tentatives échouent, Workfront Fusion désactive le scénario.
 
-  Pour plus d’informations sur le paramètre Autoriser le stockage des exécutions incomplètes, voir [Autoriser le stockage des exécutions incomplètes](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md#allow-storing-incomplete-executions) dans l’article Configuration des paramètres de scénario.
+  Pour plus d’informations sur le paramètre Autoriser le stockage des exécutions incomplètes , consultez [Autoriser le stockage des exécutions incomplètes](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md#allow-storing-of-incomplete-executions) dans l’article Configuration des paramètres de scénario.
 
 ### Intervalles de temps de plus en plus longs
 
@@ -89,7 +89,7 @@ Les intervalles de temps croissants permettent d’empêcher les scénarios fré
 
 **Exemple :**
 
-Un scénario contient le déclencheur [!DNL Google Sheets] [!UICONTROL Surveiller des lignes]. [!DNL Google Sheets] n’est pas disponible pendant 30 minutes en raison d’opérations de maintenance au démarrage du scénario par Workfront Fusion. Il est donc impossible de récupérer de nouvelles lignes. Le scénario s’arrête et tente un nouvel essai 10 minutes après. Comme [!DNL Google Sheets] n’est toujours pas disponible, Workfront Fusion ne parvient toujours pas à obtenir d’informations sur les nouvelles lignes. La prochaine exécution du scénario est prévue dans 1 heure. [!DNL Google Sheets] est à nouveau disponible à ce moment-là, et le scénario s’exécute avec succès.
+Un scénario contient le déclencheur [!DNL Google Sheets] [!UICONTROL Surveiller des lignes]. [!DNL Google Sheets] n’est pas disponible pendant 30 minutes en raison d’une opération de maintenance au démarrage du scénario par Workfront Fusion. Il ne peut donc pas récupérer de nouvelles lignes. Le scénario s’arrête et tente un nouvel essai 10 minutes après. Comme [!DNL Google Sheets] n’est toujours pas disponible, Workfront Fusion ne parvient toujours pas à obtenir d’informations sur les nouvelles lignes. La prochaine exécution du scénario est prévue dans 1 heure. [!DNL Google Sheets] est à nouveau disponible à ce moment-là, et le scénario s’exécute avec succès.
 
 >[!ENDSHADEBOX]
 
@@ -109,7 +109,7 @@ Si vous n’avez pas activé l’option [!UICONTROL Autoriser le stockage des ex
 
 Si Workfront Fusion tente d’insérer deux fois le même lot dans un service qui n’autorise pas les données en double, une erreur de données en double est générée. Si cette erreur se produit, Workfront Fusion procède de la même manière que pour l’erreur de données.
 
-Pour plus d’informations, voir [Erreur de données](#data-error) dans cet article.
+Pour plus d&#39;informations, voir [Erreur de données](#data-error) dans cet article.
 
 
 ## Erreur de jeton d’accès invalide
@@ -126,7 +126,7 @@ Si cette erreur se produit, l’exécution du scénario s’arrête immédiateme
 
 Si une limite fixée par un service donné est dépassée, une erreur de limite de taux est générée. Si cette erreur se produit, Workfront Fusion procède de la même manière que pour l’erreur de connexion.
 
-Pour plus d’informations, voir [Erreur de connexion](#connection-error) dans cet article.
+Pour plus d&#39;informations, voir [Erreur de connexion](#connection-error) dans cet article.
 
 ## Erreur de données incomplètes
 
@@ -142,7 +142,7 @@ Pour plus d’informations, voir [Nombre d’erreurs consécutives](/help/workfr
 
 **Exemple :**
 
-Le déclencheur Workfront [!UICONTROL Enregistrement de contrôle] est défini pour surveiller les documents d’un scénario. Le scénario s’exécute pendant que vous téléchargez un document volumineux, tel qu’une longue vidéo. Étant donné que [!UICONTROL Workfront Fusion] tente de télécharger la vidéo alors qu’elle est encore en cours de chargement sur Workfront, le scénario se termine par l’erreur `IncompleteDataError`.
+Le déclencheur Workfront [!UICONTROL Enregistrement de surveillance] est défini pour surveiller les documents d’un scénario. Le scénario s’exécute pendant que vous téléchargez un document volumineux, tel qu’une longue vidéo. Étant donné que [!UICONTROL Workfront Fusion] tente de télécharger la vidéo alors qu’elle est encore en cours de chargement sur Workfront, le scénario se termine par l’erreur `IncompleteDataError`.
 
 >[!ENDSHADEBOX]
 
@@ -152,15 +152,15 @@ Le déclencheur Workfront [!UICONTROL Enregistrement de contrôle] est défini p
 
 Toute erreur qui apparaît lors de l’exécution du scénario et qui ne fait pas partie de ces types d’erreur est signalée comme `RunTimeError`.
 
-Si un scénario se termine par le `RuntimeError`, son comportement ultérieur dépend du paramètre [!UICONTROL Nombre maximal d’erreurs consécutives].
+Si un scénario se termine par le paramètre `RuntimeError`, son comportement ultérieur dépend du paramètre [!UICONTROL Nombre maximal d&#39;erreurs consécutives].
 
 Pour plus d’informations, voir [Nombre d’erreurs consécutives](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md#number-of-consecutive-errors) dans l’article Configuration des paramètres de scénario.
 
 
 >[!NOTE]
 >
->Si un scénario commence par un déclencheur instantané et rencontre cette erreur, le paramètre [!UICONTROL Nombre maximal d’erreurs consécutives] est ignoré et le scénario est immédiatement désactivé.
->Pour plus d’informations, voir [Déclencheurs instantanés](/help/workfront-fusion/get-started-with-fusion/understand-fusion/module-overview.md#instant-triggers) dans l’article Présentation des modules.
+>Si un scénario commence par un déclencheur instantané et rencontre cette erreur, le paramètre de [!UICONTROL Nombre maximal d&#39;erreurs consécutives] est ignoré et le scénario est désactivé immédiatement.
+>Pour plus d’informations, voir [Déclencheurs instantanés](/help/workfront-fusion/get-started-with-fusion/understand-fusion/module-overview.md#instant-triggers) dans la présentation des modules de l’article.
 
 ## Erreur d’incohérence
 
@@ -180,12 +180,12 @@ Par exemple, un avertissement peut s’afficher lorsque la taille de fichier max
 
 Pour plus d’informations sur le mappage, voir [Présentation du mappage](/help/workfront-fusion/get-started-with-fusion/understand-fusion/mapping-overview.md).
 
-Pour plus d’informations sur les exécutions incomplètes, voir [Afficher et résoudre les exécutions incomplètes](/help/workfront-fusion/manage-scenarios/view-and-resolve-incomplete-executions.md).
+Pour plus d&#39;informations sur les exécutions incomplètes, consultez [Afficher et résoudre les exécutions incomplètes](/help/workfront-fusion/manage-scenarios/view-and-resolve-incomplete-executions.md).
 
-Pour plus d’informations sur le panneau des paramètres du scénario, voir [Configurer les paramètres du scénario](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md).
+Pour plus d’informations sur le panneau des paramètres du scénario, consultez [Configurer les paramètres du scénario](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md).
 
-Pour plus d’informations sur les planifications, voir [Planification d’un scénario](/help/workfront-fusion/create-scenarios/config-scenarios-settings/schedule-a-scenario.md).
+Pour plus d&#39;informations sur les planifications, voir [Planifier un scénario](/help/workfront-fusion/create-scenarios/config-scenarios-settings/schedule-a-scenario.md).
 
-Pour plus d’informations sur les phases du scénario, voir [Exécution du scénario, cycles et phases](/help/workfront-fusion/references/scenarios/scenario-execution-cycles-phases.md).
+Pour plus d&#39;informations sur les phases du scénario, voir [Exécution du scénario, cycles et phases](/help/workfront-fusion/references/scenarios/scenario-execution-cycles-phases.md).
 
 Pour plus d’informations sur l’option Activer la perte de données , voir [Activer la perte de données](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md#enable-data-loss) dans l’article Configuration des paramètres de scénario.

@@ -11,16 +11,16 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 850372a59529141a31a1a55035c55a3e506e69fb
+source-git-commit: 725330f56308ddaff6f7f7587b318f72a9ae1a20
 workflow-type: tm+mt
-source-wordcount: '516'
+source-wordcount: '517'
 ht-degree: 67%
 ---
 # Résoudre les erreurs gérées par la directive Interrompre
 
 Lorsqu’une erreur est gérée par la directive Break, un enregistrement est créé dans le dossier Exécutions incomplètes . Cet enregistrement stocke l’état de l’exécution du scénario, ainsi que les données des modules précédents. L’enregistrement fait référence au module d’où provient l’erreur et contient des informations concernant les données reçues par le module en tant qu’entrée. Un enregistrement distinct est créé pour chaque bundle de données à l’origine de l’erreur.
 
-Pour plus d’informations, voir [Affichage et résolution des exécutions incomplètes](/help/workfront-fusion/manage-scenarios/view-and-resolve-incomplete-executions.md).
+Pour plus d&#39;informations, voir [Afficher et résoudre les exécutions incomplètes](/help/workfront-fusion/manage-scenarios/view-and-resolve-incomplete-executions.md).
 
 ## Conditions d’accès
 
@@ -58,9 +58,9 @@ Vous pouvez résoudre l’erreur manuellement en mettant à jour le scénario (s
 Vous pouvez également configurer le scénario pour qu’il traite automatiquement une exécution incomplète en réexécutant le scénario. Pour configurer le module afin qu’il traite les exécutions incomplètes, procédez comme suit :
 
 1. Cliquez sur l’onglet **[!UICONTROL Scénarios]** dans le panneau de gauche.
-1. Sélectionnez le scénario dans lequel vous souhaitez ajouter la solution de contournement.
+1. Select scénario dans lequel vous souhaitez ajouter la solution de contournement.
 1. Cliquez n’importe où sur le scénario pour accéder à l’éditeur de scénarios.
-1. Cliquez sur l’icône **Contrôle de flux** ![Contrôle de flux](assets/flow-control-icon.png) et sélectionnez **Saut**.
+1. Cliquez sur l’icône **Contrôle de flux** ![Contrôle de flux](assets/flow-control-icon.png) et sélectionnez **Pause**.
 1. Dans le module Interrompre, activez l’option [!UICONTROL **Terminer automatiquement l’exécution**].
 1. Dans le champ **Nombre de tentatives**, saisissez ou mappez le nombre maximum de fois que vous voulez que le module réessaie l’exécution
 
@@ -82,4 +82,4 @@ Il existe quelques exceptions à l’enregistrement des exécutions dans la rubr
 
 ## Ressources
 
-Pour plus d’informations, voir [Autoriser le stockage des exécutions incomplètes](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md#allow-storing-incomplete-executions) dans l’article Configuration des paramètres de scénario.
+Pour plus d’informations, voir [Autoriser le stockage des exécutions incomplètes](/help/workfront-fusion/create-scenarios/config-scenarios-settings/configure-scenario-settings.md#allow-storing-of-incomplete-executions) dans l’article Configuration des paramètres de scénario.
