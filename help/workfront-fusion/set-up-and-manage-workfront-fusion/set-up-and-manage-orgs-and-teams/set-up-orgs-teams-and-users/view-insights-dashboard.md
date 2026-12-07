@@ -11,10 +11,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 063bff9a3ad5c48880372903d6cb6ec52d20b8e6
+source-git-commit: 1ad20e8fdb8f3c368426f57edb5bce7562e2ae8f
 workflow-type: tm+mt
-source-wordcount: '1724'
-ht-degree: 4%
+source-wordcount: '1977'
+ht-degree: 3%
 ---
 # Affichage du tableau de bord des informations pour une organisation
 
@@ -82,6 +82,21 @@ Ce graphique en anneau indique les connecteurs qui exécutent la plupart des op�
 Cette liste de classement indique les équipes qui ont effectué le plus d’opérations au cours de la dernière semaine, du dernier mois ou de la dernière année, avec la part de chaque équipe par rapport au total. Pour filtrer les autres widgets par équipe, y compris le widget **Files d’attente webhook**, cliquez sur l’équipe.
 * **Principaux scénarios par opérations**
 Ce graphique vous permet d’afficher les scénarios qui utilisent le plus d’opérations. Vous pouvez sélectionner des équipes spécifiques ou afficher les données du dernier jour, de la dernière semaine ou du dernier mois.
+* **Stockage du magasin de données**
+Ce widget indique le niveau de remplissage des entrepôts de données de votre équipe. Vous pouvez donc repérer un entrepôt qui est sur le point de manquer d’espace.
+
+  * Le widget répertorie les entrepôts de données de l’équipe sélectionnée, le plus grand en premier, et les vides en dernier. Chaque ligne affiche le nom du magasin. Pour ouvrir le magasin, cliquez sur son nom.
+  * Chaque barre indique la quantité de la propre capacité du magasin utilisée, intitulée `size / max size`. La couleur de la barre montre à quel point le magasin est plein :
+
+    * Bleu : Le magasin est à un niveau normal.
+    * Orange, avec un badge **[!UICONTROL Élevé]** : le magasin est à 50 % ou plus de sa capacité.
+    * Rouge, avec une **[!UICONTROL Limite proche]** badge : le magasin est à 80 % ou plus de sa capacité.
+
+  * Le coin supérieur droit du widget indique la quantité de stockage que l’équipe a allouée à tous ses entrepôts de données, par rapport à la limite de stockage de l’équipe. Par exemple, « 70 Mo sur 500 Mo alloués ». Si l&#39;équipe n&#39;a pas de limite, le widget affiche uniquement la quantité allouée, par exemple « 70 Mo alloués ».
+  * Le widget affiche les banques de données pour une équipe à la fois. Pour choisir l’équipe, utilisez le sélecteur d’équipe dans l’en-tête Ressources . Lorsque vous cliquez sur une équipe dans le widget **Opérations par équipe**, cette équipe est également sélectionnée dans ce widget.
+  * La liste charge d’autres banques de données au fur et à mesure que vous la faites défiler. Si l’équipe ne dispose d’aucun magasin de données, le widget affiche « Aucun magasin de données pour le moment ». Si le widget ne peut pas charger, il affiche « Impossible de charger le stockage du magasin de données ». Pour mettre à jour le widget, cliquez sur **[!UICONTROL Actualiser]**.
+
+  <!-- BECKY CHECK ME: The request refers to "the team picker in the Resources header", but this article does not describe a Resources section or header. Confirm the exact name and location of that header and picker in the live UI. Also confirm whether the Refresh button in the request is the widget's own Refresh button or the page-level Refresh button described under "Refresh the Insights dashboard", and whether "the top-right corner" is the top-right corner of the widget. -->
 
 >[!NOTE]
 >
