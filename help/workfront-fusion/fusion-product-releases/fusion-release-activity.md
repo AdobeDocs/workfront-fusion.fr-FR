@@ -23,16 +23,20 @@ feature_v2:
 subfeature_v2:
   - id: a29813d3-f0cc-4b60-9396-13b558370803
     internal-label: Product announcements
-source-git-commit: 68aa16c3b829de52b427aae747e44f3adb1fd6ae
+source-git-commit: d8a4d29bc8884fe565350cd270f87744e6764ecb
 workflow-type: tm+mt
-source-wordcount: '1701'
-ht-degree: 80%
+source-wordcount: '1712'
+ht-degree: 79%
 ---
 # Vue d’ensemble de l’activité Version d’Adobe Workfront Fusion
 
 Adobe Workfront Fusion connecte vos applications et services web de manière transparente afin que vous puissiez vous concentrer sur de nouvelles tâches plutôt que de répéter les mêmes tâches encore et encore.
 
 ## Versions de Fusion en 2026
+
+### Décembre 2026
+
+* [Activité de publication de Workfront Fusion : semaine du 7 décembre 2026](/help/workfront-fusion/fusion-product-releases/fusion-releases-2026/fusion-2026-12-7.md)
 
 ### Novembre 2026
 
