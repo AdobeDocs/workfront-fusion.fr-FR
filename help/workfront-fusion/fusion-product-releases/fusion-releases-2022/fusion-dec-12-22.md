@@ -37,6 +37,6 @@ Nous travaillons en coulisses pour préparer Fusion à la croissance anticipée 
 
 Nous travaillons actuellement sur ce qui suit :
 
-* Adoption d’Adobe Identity Management System (IMS) pour la future authentification Workfront Fusion.
+* Adoption du système de gestion des identités (IMS) Adobe pour la future authentification Workfront Fusion.
 * Modification de la façon dont Workfront Fusion gère les webhooks inutilisés afin de les empêcher d’affecter les performances lors de la mise l’échelle de Fusion.
 * Autres améliorations de l’infrastructure.

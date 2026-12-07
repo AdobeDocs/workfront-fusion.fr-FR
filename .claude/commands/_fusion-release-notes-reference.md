@@ -1,9 +1,8 @@
 ---
 source-git-commit: 67301a4e3c16eaed28f92a1be7556c5574308429
 workflow-type: tm+mt
-source-wordcount: '360'
-ht-degree: 0%
-
+source-wordcount: '369'
+ht-degree: 2%
 ---
 # Exemples de référence des notes de mise à jour de Fusion
 
@@ -120,7 +119,7 @@ Pour un lancement de connecteur de ce type, demandez toujours (selon l’étape 
 
 &#x200B;---
 
-## Modèle de mise à jour de la page Aperçu (`fusion-release-activity.md`)
+## Modèle de mise à jour de la page d’aperçu (`fusion-release-activity.md`)
 
 Ajouter la semaine du 20 juillet 2026 à une section du mois de juillet 2026 existante :
 
@@ -170,13 +169,13 @@ Ajout de la semaine du 20 juillet 2026 comme dernière entrée :
 
 ## Redirige la référence du référentiel (pour l’étape 7)
 
-Le référentiel de `redirects` frère (`Adobe-Enterprise-Docs/redirects`) contient des redirections 1:1 dans les fichiers CSV sous `redirects/`, une par environnement : `redirects-dev.csv`, `redirects-stage.csv`, `redirects-prod.csv`.
+Le référentiel `redirects` frère (`Adobe-Enterprise-Docs/redirects`) contient des redirections 1:1 dans les fichiers CSV sous `redirects/`, une par environnement : `redirects-dev.csv`, `redirects-stage.csv`, `redirects-prod.csv`.
 
 Règles de ligne (à partir du fichier README de ce référentiel) :
 
 - `source` doit commencer par `/en` (les variations de langue sont créées automatiquement) et ne contenir aucun espace.
-- `destination` peut s’agir d’un chemin relatif commençant par `/en` ou d’une URL complète commençant par `https` et ne doit contenir aucun espace.
-- Pas de doublons `source`, et pas de doublons `source`/`destination`.
+- `destination` peut être un chemin relatif commençant par `/en`, ou une URL complète commençant par `https`, et ne doit pas contenir d’espaces.
+- Aucun doublon `source` et aucune paire `source`/`destination` en double.
 - Une redirection ne doit pas entraîner de boucle de redirection.
 
 Après l’ajout d’une ligne, une requête de tirage doit toujours être générée dans le référentiel `redirects` et fusionnée avant de passer en ligne (~5 minutes après la fusion pour les redirections 1:1). Cette compétence n’ajoute la ligne qu’une fois que l’utilisateur l’a confirmée ; elle n’élève pas la requête de tirage.
@@ -185,7 +184,7 @@ Après l’ajout d’une ligne, une requête de tirage doit toujours être gén�
 
 ## Incohérences connues dans les pages existantes (à titre de référence uniquement — ne les copiez pas dans de nouvelles pages)
 
-1. **Titre d’année déplacé dans le fichier TOC.md** — les entrées de janvier et février 2026 se trouvent actuellement sous le titre `Fusion releases - 2025` au lieu de `Fusion releases - 2026`. Il s’agit d’un bogue préexistant, et non de la structure prévue.
+1. **En-tête d’année déplacé dans le fichier TOC.md** - les entrées de janvier à février 2026 se trouvent actuellement sous l’en-tête `Fusion releases - 2025` au lieu de `Fusion releases - 2026`. Il s’agit d’un bogue préexistant, et non de la structure prévue.
 2. **Virgule manquante avant l’année** — des pages comme `fusion-2026-7-13.md` utilisent « 13 juillet 2026 » au lieu de « 13 juillet 2026 » dans le titre/la description/H1. Insérez toujours la virgule dans les nouvelles pages.
-3. **`hidefromtoc`vs `exl-id`/`TQID`** : les pages allant de `fusion-2026-4-27.md` en haut contiennent un `exl-id` (et parfois un `TQID`) ; les pages allant de `fusion-2026-5-4.md` en bas utilisent plutôt des `hidefromtoc: true`. Les nouvelles pages doivent suivre le modèle le plus récent (`hidefromtoc: true`, pas de `exl-id`/`TQID`), car ces identifiants sont attribués ultérieurement par le pipeline de publication.
-4. Préfixe **`{hide-from-toc}`dans TOC.md** : utilisé pour supprimer l’accentuation des entrées plus anciennes dans le rendu de la navigation une fois qu’elles ne sont plus visibles récemment. Ne l’ajoutez pas à une toute nouvelle entrée.
+3. **`hidefromtoc`contre `exl-id`/`TQID`** — les pages allant de `fusion-2026-4-27.md` à `exl-id` comportent un  (et parfois un `TQID`) ; les pages allant de `fusion-2026-5-4.md` utilisent `hidefromtoc: true` à la place. Les nouvelles pages doivent suivre le modèle le plus récent (`hidefromtoc: true`, no `exl-id`/`TQID`), car ces identifiants sont attribués ultérieurement par le pipeline de publication.
+4. Préfixe **`{hide-from-toc}`dans TOC.md** - utilisé pour mettre moins l’accent sur les entrées plus anciennes dans le volet de navigation rendu une fois qu’elles ne sont plus vues récemment. Ne l’ajoutez pas à une toute nouvelle entrée.
