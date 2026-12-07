@@ -39,8 +39,8 @@ Pour obtenir des instructions sur l&#39;utilisation du stockage, voir :
 Pour utiliser la zone de stockage Workfront Fusion, les informations suivantes doivent être vraies :
 
 * L’organisation a intégré **Adobe Identity Management System (IMS)**
-* L’organisation dispose de **Stockage**
-* L’utilisateur est connecté à l’**organisation Adobe IMS appropriée** (celle correspondant à l’organisation Fusion sélectionnée).
+* L’organisation dispose de **Espace de stockage Adobe**
+* L’utilisateur est connecté à l’**organisation Adobe IMS appropriée** (celle correspondant à l’organisation Fusion sélectionnée)
 * Le compte de l’utilisateur a **accès au stockage Adobe**
 
 ## Glossaire
@@ -49,7 +49,7 @@ Lors de l’utilisation de
 
 | Terme | Définition |
 | ------ | ----------- |
-| **référentiel** | Conteneur de stockage de niveau supérieur dans Adobe ESM, généralement mappé à un projet ou un espace de travail |
+| **Référentiel** | Conteneur de stockage de niveau supérieur dans Adobe ESM, généralement mappé à un projet ou un espace de travail |
 | **Connexion** | Lien sécurisé entre Fusion et le stockage Adobe, créé automatiquement lors de l’initialisation. Utilise l’authentification Adobe IMS avec actualisation automatique du jeton |
 | **ESM** | Gestion du stockage d’entreprise, service de stockage de fichiers dans le cloud Adobe |
 | **IMS** | Système Adobe Identity Management, plateforme d&#39;authentification et d&#39;identité Adobe |
