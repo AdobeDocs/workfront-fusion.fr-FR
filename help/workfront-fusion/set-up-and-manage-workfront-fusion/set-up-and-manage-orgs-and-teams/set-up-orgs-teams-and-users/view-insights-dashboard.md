@@ -11,10 +11,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: ddba13c9b0e8ad8eafd2bb4a44efcbd741f99a00
+source-git-commit: 063bff9a3ad5c48880372903d6cb6ec52d20b8e6
 workflow-type: tm+mt
-source-wordcount: '1505'
-ht-degree: 5%
+source-wordcount: '1724'
+ht-degree: 4%
 ---
 # Affichage du tableau de bord des informations pour une organisation
 
@@ -63,10 +63,15 @@ Pour plus d’informations sur le contenu de ce tableau, consultez [Conditions d
 
 -->
 
-Dans le tableau de bord Fusion Insights, vous pouvez voir les mesures suivantes.
+Dans le tableau de bord Fusion Insights, vous pouvez afficher les mesures dans les zones suivantes.
+
+### Journaux des exécutions ayant échoué
 
 * **Journaux Des Exécutions Ayant Échoué**
 Ce tableau répertorie chaque exécution de scénario d’échec ou d’avertissement dans votre organisation. Vous pouvez ainsi rechercher et résoudre les problèmes d’exécution sans quitter le tableau de bord.
+
+### Opérations
+
 * **Opérations de l’organisation**
 Ce graphique permet d’afficher le nombre d’opérations utilisées dans votre organisation. Vous pouvez sélectionner des équipes ou des scénarios spécifiques et afficher les opérations de la dernière semaine, du dernier mois ou de la dernière année.
 * **Opérations par connecteur**
@@ -74,13 +79,32 @@ Ce graphique en anneau indique les connecteurs qui exécutent la plupart des op�
 
   Pour afficher les détails d’un connecteur, passez la souris sur sa section du graphique. Une fenêtre affiche le nom du connecteur, le nombre d’opérations et sa part dans le total des opérations.
 * **Opérations par équipe**
-Cette liste de classement indique les équipes qui ont effectué le plus d’opérations au cours de la dernière semaine, du dernier mois ou de la dernière année, avec la part de chaque équipe par rapport au total. Pour filtrer les autres widgets par équipe, cliquez sur l’équipe.
+Cette liste de classement indique les équipes qui ont effectué le plus d’opérations au cours de la dernière semaine, du dernier mois ou de la dernière année, avec la part de chaque équipe par rapport au total. Pour filtrer les autres widgets par équipe, y compris le widget **Files d’attente webhook**, cliquez sur l’équipe.
 * **Principaux scénarios par opérations**
 Ce graphique vous permet d’afficher les scénarios qui utilisent le plus d’opérations. Vous pouvez sélectionner des équipes spécifiques ou afficher les données du dernier jour, de la dernière semaine ou du dernier mois.
 
 >[!NOTE]
 >
 >La période sélectionnée en haut des sections Opérations s’applique à toutes les mesures de cette section.
+
+### Ressources
+
+>[!NOTE]
+>
+>Le widget affiche les Webhooks d’une équipe à la fois. Pour choisir l’équipe, utilisez le sélecteur d’équipe dans l’en-tête Ressources . Lorsque vous cliquez sur une équipe dans le widget **Opérations par équipe**, cette équipe est également sélectionnée dans ce widget.
+
+* **Files d’attente Webhook**
+Ce widget affiche les webhooks dont les événements sont en attente de traitement afin que vous puissiez repérer une liste d’attente avant que les événements ne soient retardés ou perdus.
+
+  * Le widget répertorie uniquement les webhooks qui ont une file d’attente, la plus grande en premier. Chaque ligne affiche le nom du scénario, avec le nom du webhook en dessous. Pour ouvrir le scénario ou le webhook, cliquez sur son nom.
+  * Chaque barre affiche le partage de la file d’attente par rapport à la limite de votre organisation, libellé `queued / limit – percent`. La couleur de la barre indique à quel point la file d’attente est pleine :
+
+    * Bleu : La file d’attente est à un niveau normal.
+    * Orange, avec un badge **[!UICONTROL Élevé]** : la file d’attente est à 50 % ou plus de la limite.
+    * Rouge, avec un badge **[!UICONTROL Près de la limite]** : la file d’attente est à 80 % ou plus de la limite.
+
+  * Un badge **[!UICONTROL Désactivé]** signifie que des événements sont en attente, mais rien ne les traite.
+  * La liste charge d’autres Webhooks à mesure que vous faites défiler l’écran. Si aucun événement n’est en attente, le widget affiche « Aucun événement en file d’attente ». Si le widget ne peut pas charger, il affiche « Impossible de charger les files d’attente webhook ».
 
 <!--
 
@@ -165,7 +189,7 @@ Si vous supprimez tous les widgets, la page affiche un message « Aucun widget s
 
 ## Actualiser le tableau de bord des informations
 
-Pour recharger les données de chaque widget, cliquez sur **[!UICONTROL Actualiser]** en regard de **[!UICONTROL Personnaliser]**.
+Pour recharger les données de chaque widget, cliquez sur l’icône **[!UICONTROL Actualiser]** ![icône Actualiser](assets/refresh-icon.png) en regard de **[!UICONTROL Personnaliser]**.
 
 * Chaque widget conserve ses filtres.
 * Le bouton **[!UICONTROL Actualiser]** affiche un statut En attente jusqu’à ce que tous les widgets aient terminé leur chargement.
