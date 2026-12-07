@@ -13,14 +13,16 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '575'
-ht-degree: 97%
+source-wordcount: '599'
+ht-degree: 93%
 ---
 # Planifier un scénario
 
 Par défaut, un scénario s’exécute toutes les 15 minutes. Vous pouvez modifier ce paramètre en définissant le moment et la fréquence d’exécution d’un scénario activé. Vous pouvez planifier les scénarios Fusion pour qu’ils s’exécutent toutes les 5 minutes.
+
+Les exécutions planifiées d’un scénario ne se chevauchent jamais. Pour plus d’informations, voir [Exécutions planifiées](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#scheduled-runs) et [Traitement par lots selon un planning](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#batch-on-a-schedule) dans l’article Accélérer les scénarios.
 
 ## Conditions d’accès
 
@@ -54,7 +56,7 @@ Pour plus d’informations sur le contenu de ce tableau, consultez [Conditions d
 ## Planifier un scénario
 
 1. Cliquez sur l’onglet **Scénario** dans le panneau de gauche.
-1. Sélectionnez le scénario que vous souhaitez planifier.
+1. Select le scénario que vous souhaitez planifier.
 1. Dans le coin supérieur droit de la page Détails du scénario, cliquez sur **[!UICONTROL Options]** > **[!UICONTROL Planification]**
 
    Ou

@@ -10,10 +10,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '302'
-ht-degree: 5%
+source-wordcount: '379'
+ht-degree: 4%
 ---
 # Modifier des webhooks
 
@@ -51,8 +51,16 @@ Vous pouvez modifier des Webhooks à partir d’un scénario ou de la liste des 
 
 ### Modification d’un webhook dans la liste Webhooks
 
-1. Dans le volet de navigation de gauche, sélectionnez **Webhooks** ![icône Webhooks](assets/webhooks-icon.png).
+1. Dans le volet de navigation de gauche, sélectionnez **Icône Webhooks** ![Webhooks](assets/webhooks-icon.png).
 1. Cochez la case en regard du webhook à modifier.
-1. Dans la bannière bleue située en bas de l’écran, cliquez sur **Modifier**.
+1. Dans la bannière bleue en bas de l&#39;écran, cliquez sur **Modifier**.
 1. Apportez les modifications souhaitées au webhook.
-1. Cliquez sur **Enregistrer** pour enregistrer le Webhook et revenir à la liste Webhooks.
+1. Cliquez sur **Enregistrer** pour enregistrer le Webhook et revenir à la liste des Webhooks.
+
+## Définir la priorité d’un webhook
+
+Tous les scénarios d’un pool de travail partagent une file d’attente. Lorsque de nombreux scénarios sont en concurrence pour les programmes de travail, les messages provenant d’un webhook avec une priorité plus élevée sont traités en premier. Une exécution déjà en cours n’est pas interrompue.
+
+La priorité d’un webhook est définie dans la colonne **Priorité** de la page **Webhooks**. Les administrateurs de l’équipe, les administrateurs de l’organisation et les propriétaires de l’organisation peuvent modifier la priorité d’un webhook.
+
+Pour plus d’informations, voir [Priorité Webhook](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#webhook-priority) dans l’article Accélérer les scénarios.

@@ -11,10 +11,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '1744'
-ht-degree: 9%
+source-wordcount: '1780'
+ht-degree: 8%
 ---
 # Enchaîner plusieurs scénarios
 
@@ -24,7 +24,7 @@ ht-degree: 9%
 >
 >Pour les intégrations stables, envisagez de déclencher un second scénario par le biais d’un webhook à l’aide d’un module de requête HTTP . Ce modèle utilise des primitives entièrement prises en charge et donne à chaque scénario un contrôle d’exécution indépendant.
 >
->Si vous choisissez d’utiliser des scénarios chaînés, examinez attentivement les conseils et les contraintes de conception de cet article, en particulier la section [&#x200B; Bonnes pratiques &#x200B;](#best-practices).
+>Si vous choisissez d’utiliser des scénarios chaînés, examinez attentivement les conseils et les contraintes de conception dans cet article, en particulier la section [Bonnes pratiques](#best-practices).
 
 Vous pouvez enchaîner des scénarios, ce qui permet à un scénario de déclencher un autre et de renvoyer la sortie de données du deuxième scénario au premier. Cela permet de créer des scénarios plus modulaires, où vous n’avez pas à dupliquer des sections de scénario dans plusieurs scénarios.
 
@@ -32,11 +32,13 @@ Vous pouvez appeler plusieurs scénarios enfants à partir d’un scénario pare
 
 Lorsqu’un scénario parent attend qu’un scénario enfant renvoie des données, ce temps n’est pas comptabilisé dans le délai d’expiration du scénario parent. Par exemple, un scénario parent appelle 5 scénarios enfants, dont l’exécution prend chacun 10 minutes, pour un total de 50 minutes. L’exécution des modules du scénario parent lui-même prend 15 minutes. Le scénario parent n’expire pas, même si un total de 65 minutes s’est écoulé, ce qui dépasse la limite de délai de 40 minutes.
 
-Pour plus d’informations sur les mécanismes de sécurisation des performances de Fusion, y compris les délais d’expiration, voir [&#x200B; Mécanismes de sécurisation des performances de Fusion &#x200B;](/help/workfront-fusion/references/scenarios/fusion-performance-guardrails.md).
+Pour plus d’informations sur les mécanismes de sécurisation des performances de Fusion, y compris les délais d’expiration, consultez [Mécanismes de sécurisation des performances de Fusion](/help/workfront-fusion/references/scenarios/fusion-performance-guardrails.md).
+
+Pour plus d’informations sur l’utilisation de scénarios chaînés pour accélérer le traitement, y compris les scénarios de déclenchement et d’oubli et de déploiement, consultez [Chaîne : attendre ou déclencher et oublier](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#chain-wait-or-fire-and-forget) et [Évoluer vers les scénarios enfants](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#fan-out-to-child-scenarios) dans l’article Accélérer les scénarios.
 
 Pour obtenir des instructions sur la configuration des modules Chain, voir [Modules Chain](/help/workfront-fusion/references/apps-and-modules/tools-and-transformers/chain-modules.md).
 
-Pour obtenir des instructions sur la sélection de modules existants dans un scénario et leur déplacement dans un nouveau scénario enfant, voir [Déplacer des modules vers une chaîne](/help/workfront-fusion/manage-scenarios/move-modules-to-a-chain.md).
+Pour obtenir des instructions sur la sélection de modules existants dans un scénario et leur déplacement dans un nouveau scénario enfant, consultez [Déplacer des modules vers une chaîne](/help/workfront-fusion/manage-scenarios/move-modules-to-a-chain.md).
 
 ## Scénarios parents et enfants
 
@@ -49,7 +51,7 @@ Le scénario parent nécessite une réponse du scénario enfant. Les scénarios 
 
 Workfront Fusion utilise des structures de données pour transférer des informations du scénario parent vers le scénario enfant. La structure des données est configurée dans le scénario enfant. Lorsque le scénario enfant est sélectionné à partir du scénario parent, les champs de la structure de données utilisée comme entrée du scénario enfant apparaissent dans le scénario parent. Vous pouvez mapper des valeurs à ces champs, qui sont transmises au scénario enfant lorsqu’il est déclenché.
 
-Pour plus d’informations sur les modules à configurer dans les scénarios parent et enfant, voir [Chaîne de modules](/help/workfront-fusion/references/apps-and-modules/tools-and-transformers/chain-modules.md).
+Pour plus d’informations sur les modules à configurer dans les scénarios parent et enfant, voir [Chaîner les modules](/help/workfront-fusion/references/apps-and-modules/tools-and-transformers/chain-modules.md).
 
 Pour plus d’informations sur les structures de données, voir [Structures de données](/help/workfront-fusion/references/mapping-panel/data-types/data-structures.md).
 
@@ -67,15 +69,15 @@ Pour plus d’informations sur les structures de données, voir [Structures de d
 
 Tenez compte des cas d’utilisation suivants pour le chaînage de scénarios :
 
-* **Logique réutilisable** : vous pouvez enchaîner des scénarios pour les actions répétées utilisées dans plusieurs scénarios. Par exemple, si plusieurs scénarios archivent du contenu, vous pouvez créer un seul scénario enfant appelé « Archiver le contenu » que vous pouvez ensuite utiliser comme scénario enfant pour tous les workflows qui archivent du contenu.
+* **Logique réutilisable** : vous pouvez enchaîner des scénarios pour des actions répétées utilisées dans plusieurs scénarios. Par exemple, si plusieurs scénarios archivent du contenu, vous pouvez créer un seul scénario enfant appelé « Archiver le contenu » que vous pouvez ensuite utiliser comme scénario enfant pour tous les workflows qui archivent du contenu.
 
-* **Gestion des erreurs** : il est courant pour les organisations de disposer des mêmes actions de gestion des erreurs dans plusieurs scénarios, par exemple une itinéraire de gestion des erreurs qui envoie un journal des erreurs à un magasin de données et crée une notification Slack. Vous pouvez créer un scénario enfant avec ces actions et enchaîner ce scénario dans des itinéraires de gestion des erreurs dans plusieurs scénarios.
+* **Gestion des erreurs** : il est courant pour les organisations d’avoir les mêmes actions de gestion des erreurs dans plusieurs scénarios, par exemple un itinéraire de gestion des erreurs qui envoie un journal d’erreurs à un magasin de données et crée une notification slack. Vous pouvez créer un scénario enfant avec ces actions et enchaîner ce scénario dans des itinéraires de gestion des erreurs dans plusieurs scénarios.
 
-* **Prolonger le temps** : utilisez le chaînage pour les opérations par lots volumineuses lorsque le temps de traitement total dépasse la limite d’exécution de 40 minutes d’un seul scénario. Toutefois, traitez ce modèle avec précaution : un scénario parent qui est lié à plusieurs scénarios enfants de longue durée n’a pas de limite de délai d’expiration globale. Si un scénario enfant se bloque ou qu’un problème de plateforme se produit, le parent attend indéfiniment sans faire apparaître d’erreur.
+* **Extension du temps** : vous pouvez utiliser le chaînage pour les opérations par lots volumineuses où le temps de traitement total dépasserait la limite d’exécution de 40 minutes d’un seul scénario. Toutefois, traitez ce modèle avec précaution : un scénario parent qui est lié à plusieurs scénarios enfants de longue durée n’a pas de limite de délai d’expiration globale. Si un scénario enfant se bloque ou qu’un problème de plateforme se produit, le parent attend indéfiniment sans faire apparaître d’erreur.
 
   Avant d’utiliser le chaînage pour étendre le temps d’exécution, déterminez s’il est possible de réduire la taille du lot, d’augmenter la fréquence ou de restructurer la conception afin d’éviter de longues chaînes séquentielles. Voir [Bonnes pratiques](#best-practices) ci-dessous.
 
-* **Remplacement des itérateurs** Le remplacement des itérateurs par des scénarios enfants peut réduire l’utilisation de la mémoire, par exemple dans des opérations complexes dans une itération qui provoque une erreur de mémoire insuffisante. Vous pouvez créer un scénario distinct pour l’opération complexe et remplacer l’itérateur par Appeler un module de scénario enfant
+* **Remplacer des itérateurs** Le remplacement des itérateurs par des scénarios enfants peut réduire l’utilisation de la mémoire, par exemple dans des opérations complexes dans une itération qui provoque une erreur de mémoire insuffisante. Vous pouvez créer un scénario distinct pour l’opération complexe et remplacer l’itérateur par Appeler un module de scénario enfant
 
 * **Rechercher et créer un enregistrement** : par exemple, vous pouvez créer un scénario qui recherche un utilisateur. S’ils existent, le scénario les ajoute en tant qu’approbateurs avec l’accès dont ils ont besoin pour les réviser et les approuver. S’ils n’existent pas, le scénario crée une demande d’intégration d’un nouvel utilisateur pour l’administrateur.
 
@@ -108,15 +110,15 @@ La récursion peut entraîner des problèmes de performances à la fois pour l�
 Lors du chaînage de scénarios, suivez ces pratiques pour éviter la récursivité :
 
 * Assurez-vous que **les scénarios enfants ne peuvent pas déclencher le scénario parent**. Par exemple, si un scénario parent est déclenché lors de la création d’une requête, assurez-vous que les scénarios enfants ne créent pas de requêtes.
-* Assurez-vous que **les scénarios enfants ne s’appellent pas**. Par exemple, si le scénario enfant A appelle le scénario enfant B, assurez-vous que le scénario enfant B n’appelle pas le scénario enfant A.
-* Assurez-vous qu’**un scénario ne peut pas s’appeler**. Par exemple, un scénario est déclenché lorsqu’une tâche est créée et que ce scénario crée deux tâches. Les deux nouvelles tâches déclenchent à nouveau le scénario, ce qui crée quatre nouvelles tâches. Chaque fois qu’une tâche est créée, le scénario est déclenché, et chaque fois qu’il s’exécute, le nombre de tâches double. Le nombre de tâches augmente de manière exponentielle.
+* Assurez-vous que **scénarios enfants ne s&#39;appellent pas les uns les autres**. Par exemple, si le scénario enfant A appelle le scénario enfant B, assurez-vous que le scénario enfant B n’appelle pas le scénario enfant A.
+* Assurez-vous qu&#39;un scénario **ne peut pas s&#39;appeler lui-même**. Par exemple, un scénario est déclenché lorsqu’une tâche est créée et que ce scénario crée deux tâches. Les deux nouvelles tâches déclenchent à nouveau le scénario, ce qui crée quatre nouvelles tâches. Chaque fois qu’une tâche est créée, le scénario est déclenché, et chaque fois qu’il s’exécute, le nombre de tâches double. Le nombre de tâches augmente de manière exponentielle.
 
 >[!IMPORTANT]
 >
 >* **Lorsqu’un scénario entraîne une récursion, il est désactivé par l’équipe d’ingénierie de Fusion afin d’éviter d’autres problèmes de performances.**
 >* La récursion étant le résultat de la conception des scénarios, vous devez concevoir les vôtres de manière à ce qu’ils n’incluent pas d’actions qui déclenchent le scénario.
 >* Vous pouvez afficher un diagramme des relations entre les scénarios parents et enfants.
->   Pour obtenir des instructions, voir [Afficher les relations de scénario chaîné](/help/workfront-fusion/manage-scenarios/view-chained-scenario-relationships.md).
+>   Pour obtenir des instructions, consultez [Afficher les relations de scénario chaîné](/help/workfront-fusion/manage-scenarios/view-chained-scenario-relationships.md).
 
 ### Utilisation de la gestion des erreurs pour garantir une réponse
 
@@ -134,7 +136,7 @@ Si votre conception nécessite une imbrication plus profonde, documentez la cart
 
 ### Utilisez le feu et oubliez soigneusement
 
-Lorsque l’option **Déclencher et oublier** est activée dans le module Appeler un scénario enfant, le scénario parent distribue l’enfant et continue immédiatement sans attendre de réponse. Le parent ne sait pas si le scénario enfant s’est exécuté, a réussi ou a échoué.
+Lorsque **Déclencher et oublier** est activé sur le module Appeler un scénario enfant, le scénario parent distribue l&#39;enfant et continue immédiatement sans attendre de réponse. Le parent ne sait pas si le scénario enfant s’est exécuté, a réussi ou a échoué.
 
 Utiliser Fire and Forget uniquement dans les cas suivants :
 

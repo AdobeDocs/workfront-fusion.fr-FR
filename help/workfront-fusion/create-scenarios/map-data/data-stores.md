@@ -16,10 +16,10 @@ topic_v2:
     internal-label: Customer experience
   - id: c1579802-ddd4-4214-8a91-97b2066abe11
     internal-label: Troubleshooting
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '1366'
-ht-degree: 76%
+source-wordcount: '1394'
+ht-degree: 74%
 ---
 # Créer et gérer des magasins de données
 
@@ -40,6 +40,8 @@ Pour plus d’informations sur l’utilisation des modules de l’entrepôt de d
 Pour une vidéo de présentation des entrepôts de données dans Workfront Fusion, voir :
 
 * [Magasins de données](https://video.tv.adobe.com/v/3427029/){target=_blank}
+
+Pour un exemple d’utilisation d’un magasin de données pour traiter les enregistrements dans un ordre équitable, consultez [File d’attente équitable dans un magasin de données](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#fair-queue-in-a-data-store) dans l’article Accélérer les scénarios.
 
 ## Conditions d’accès
 
@@ -104,7 +106,7 @@ Avant de pouvoir utiliser un magasin de données dans un module, vous devez le c
 
 >[!NOTE]
 >
->Votre entreprise dispose d’un nombre limité d’entrepôts de données disponibles. Si vous tentez de créer plus de magasins de données que vous n’en avez disponibles, Workfront renvoie une erreur [!UICONTROL &#x200B; Le nombre maximum de magasins a atteint &#x200B;].
+>Votre entreprise dispose d’un nombre limité d’entrepôts de données disponibles. Si vous tentez de créer plus de magasins de données que vous n’en avez disponibles, Workfront renvoie une erreur [!UICONTROL Le nombre maximum de magasins est atteint].
 >
 >Pour plus d’informations, consultez dans cet article la section [Erreur Maximum d’entrepôts atteint](#maximum-stores-reached-error).
 
@@ -193,8 +195,8 @@ Vous pouvez modifier les propriétés et le contenu d’un magasin de données e
 
 Les propriétés d’un magasin de données incluent la structure de données utilisée par le magasin de données, ainsi que la taille du magasin de données.
 
-1. Cliquez sur **[!UICONTROL Entrepôts de données]** ![icône d’entrepôt de données](assets/data-store-icon.png) dans le panneau de navigation de gauche pour ouvrir la zone [!UICONTROL Entrepôts de données].
-1. Cochez la case en regard de la banque de données à modifier, puis cliquez sur **Modifier** dans la bannière en bas de l’écran.
+1. Cliquez sur **[!UICONTROL Icône de magasin de données]** ![dans le panneau de navigation de gauche pour ouvrir la zone [!UICONTROL Magasins de données].](assets/data-store-icon.png)
+1. Cochez la case en regard du magasin de données à modifier, puis cliquez sur **Modifier** dans la bannière située en bas de l’écran.
 1. (Facultatif) Si vous souhaitez remplacer la structure de données utilisée par ce magasin de données par une autre structure de données existante, sélectionnez-la dans le menu déroulant **[!UICONTROL Structure des données]**.
 
    Ou
@@ -207,7 +209,7 @@ Les propriétés d’un magasin de données incluent la structure de données ut
 ### Modifier le contenu d’un magasin de données
 
 1. Cliquez sur l’icône **[!UICONTROL Entrepôt de données]** ![icône d’entrepôt de données](assets/data-store-icon.png) dans le panneau de navigation de gauche pour ouvrir la zone [!UICONTROL Entrepôt de données].
-1. Cochez la case en regard de la banque de données à modifier, puis cliquez sur **Parcourir** dans la bannière située en bas de l’écran.
+1. Cochez la case en regard du magasin de données à modifier, puis cliquez sur **Parcourir** dans la bannière située en bas de l’écran.
 1. (Facultatif) Ajoutez un nouvel élément au magasin de données en cliquant sur **[!UICONTROL Ajouter]**, puis saisissez les informations du nouvel élément.
 1. (Facultatif) Supprimez un ou plusieurs éléments du magasin de données en cochant la case correspondant à cet élément, puis en cliquant sur **Supprimer la sélection** ou **Supprimer tout** dans le coin supérieur droit de l’écran.
 1. Cliquer sur **[!UICONTROL Enregistrer]**.
@@ -226,7 +228,7 @@ Il n’existe actuellement aucun outil capable d’automatiser la restauration d
 
 1. Examinez tous les journaux d’exécution des scénarios dans lesquels des éléments ont été insérés dans le magasin de données.
 
-   Pour plus d’informations sur l’examen des journaux d’exécution, voir [Afficher l’historique d’exécution d’un scénario](/help/workfront-fusion/manage-scenarios/view-scenario-execution-history.md).
+   Pour plus d&#39;informations sur l&#39;examen des journaux d&#39;exécution, voir [Afficher l&#39;historique d&#39;exécution d&#39;un scénario](/help/workfront-fusion/manage-scenarios/view-scenario-execution-history.md).
 
 1. Copiez les données.
 1. Insérez à nouveau les données dans votre magasin de données.
