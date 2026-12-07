@@ -11,9 +11,9 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '913'
+source-wordcount: '930'
 ht-degree: 10%
 ---
 # Modules de chaîne
@@ -24,13 +24,13 @@ ht-degree: 10%
 >
 >Pour les intégrations stables, envisagez de déclencher un second scénario par le biais d’un webhook à l’aide d’un module de requête HTTP . Ce modèle utilise des primitives entièrement prises en charge et donne à chaque scénario un contrôle d’exécution indépendant.
 >
->Si vous choisissez d’utiliser des scénarios enchaînés, consultez [Enchaîner plusieurs scénarios ensemble](/help/workfront-fusion/create-scenarios/plan-a-scenario/chain-scenarios.md) pour obtenir des conseils de conception.
+>Si vous choisissez d’utiliser des scénarios chaînés, passez en revue [Enchaîner plusieurs scénarios](/help/workfront-fusion/create-scenarios/plan-a-scenario/chain-scenarios.md) pour obtenir des conseils de conception.
 
 À l’aide des modules de chaîne, vous pouvez connecter un scénario à un autre.
 
 <!--This article will be about the specific module configuration-->
 
-Pour obtenir des instructions sur la planification de scénarios chaînés, voir [Enchaîner plusieurs scénarios](/help/workfront-fusion/create-scenarios/plan-a-scenario/chain-scenarios.md).
+Pour obtenir des instructions sur la planification des scénarios chaînés, voir [Enchaîner plusieurs scénarios](/help/workfront-fusion/create-scenarios/plan-a-scenario/chain-scenarios.md).
 
 >[!NOTE]
 >
@@ -98,11 +98,11 @@ Ce module se trouve dans le scénario parent. Les champs reflètent la structure
 >
 > Examinez les points suivants avant de configurer ce module dans un scénario de production :
 >
-> * **N’activez pas l’option Valider le dernier déclencheur (CTL)** sur ce scénario lorsque les options Déclenchement et oubli sont désactivées. CTL relance le scénario lorsqu’il est suspendu en attendant une réponse enfant, créant ainsi une boucle de reprise illimitée.
+> * **N&#39;activez pas le déclencheur de validation en dernier** sur ce scénario lorsque les options Fire and Forget sont désactivées. Le dernier déclencheur de validation relance le scénario lorsqu’il se suspend en attendant une réponse enfant, créant une boucle de reprise illimitée.
 > * **Soyez prudent lorsque vous placez ce module dans un itérateur.** L’envoi d’un scénario enfant pour chaque élément dans un grand itérateur crée une charge de plateforme importante. Envisagez d’intégrer la logique du scénario enfant ou de pré-calculer les recherches partagées en dehors de l’itérateur.
-> * **Déclencher et oublier** signifie que le parent n’a aucune visibilité sur l’exécution ou le succès de l’enfant. À utiliser uniquement lorsque les échecs enfants sont surveillés indépendamment.
+> * **Déclencher et oublier** signifie que le parent n&#39;a aucune visibilité sur l&#39;exécution ou le succès de l&#39;enfant. À utiliser uniquement lorsque les échecs enfants sont surveillés indépendamment.
 >
-> Pour obtenir des conseils de conception complets, voir [Enchaînement de plusieurs scénarios](https://experienceleague.adobe.com/fr/docs/workfront-fusion/using/create-scenarios/plan-a-scenario/chain-scenarios).
+> Pour obtenir des conseils de conception complets, consultez [Enchaînement de plusieurs scénarios](https://experienceleague.adobe.com/fr/docs/workfront-fusion/using/create-scenarios/plan-a-scenario/chain-scenarios).
 
 >[!NOTE]
 >
@@ -121,7 +121,9 @@ Pour configurer le module Appeler un scénario enfant
    Les champs configurés dans le module de déclenchement du scénario enfant apparaissent dans le module Appeler un scénario enfant .
 
 1. Saisissez ou mappez les informations à transmettre au scénario enfant dans le module Appeler un scénario enfant .
-1. (Conditionnel) Si vous souhaitez que le scénario parent poursuive son exécution sans attendre de réponse du scénario enfant, activez l’option **Déclencher et oublier**.
+1. (Conditionnel) Si vous souhaitez que le scénario parent continue son exécution sans attendre de réponse du scénario enfant, activez l&#39;option **Déclencher et oublier**.
+
+   Pour plus d&#39;informations, consultez [Chaîne : attendre ou déclencher et oublier](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#chain-wait-or-fire-and-forget) dans l&#39;article Accélérer les scénarios.
 1. Cliquez sur **OK** pour enregistrer le module.
 
 >[!NOTE]

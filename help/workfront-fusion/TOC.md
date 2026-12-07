@@ -3,9 +3,9 @@ user-guide-title: Documentation d’Adobe Workfront Fusion
 breadcrumb-title: Adobe Workfront Fusion
 user-guide-description: Utilisez les documents, tutoriels et autres ressources pour apprendre à mettre en œuvre et utiliser efficacement Adobe Workfront Fusion dans votre organisation.
 nudge: true
-source-git-commit: d8a4d29bc8884fe565350cd270f87744e6764ecb
+source-git-commit: b019326033b723009e641739eeecbab4ce70df57
 workflow-type: tm+mt
-source-wordcount: '2877'
+source-wordcount: '2880'
 ht-degree: 45%
 ---
 
@@ -266,6 +266,7 @@ ht-degree: 45%
   * Planifier un scénario {#plan-a-scenario}
     * [Planifier un scénario : index des articles](/help/workfront-fusion/create-scenarios/plan-a-scenario/plan-a-scenario-toc.md)
     * [Enchaîner plusieurs scénarios](/help/workfront-fusion/create-scenarios/plan-a-scenario/chain-scenarios.md)
+    * [Accélérer les scénarios](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md)
     * [Questions fréquentes sur la planification de scénario](/help/workfront-fusion/create-scenarios/plan-a-scenario/faq.md)
     * [Vues d’ensemble des vidéos](/help/workfront-fusion/create-scenarios/plan-a-scenario/fusion-basics-videos.md)
     * [Workflow de création d’un scénario](/help/workfront-fusion/create-scenarios/plan-a-scenario/create-a-scenario-workflow.md)

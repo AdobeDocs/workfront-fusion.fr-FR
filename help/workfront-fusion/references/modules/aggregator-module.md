@@ -14,9 +14,9 @@ feature_v2:
 topic_v2:
   - id: bce87dde-a4ab-44c9-8a18-ad66e4ddb377
     internal-label: Customer experience
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '810'
+source-wordcount: '834'
 ht-degree: 21%
 ---
 # Module d’[!UICONTROL Agrégation]
@@ -61,7 +61,7 @@ Lorsqu’un module d’[!UICONTROL Agrégation] s’exécute, il effectue les op
 
 L’illustration suivante présente une configuration standard du module d’[!UICONTROL Agrégation] :
 
-![Agrégateur de tableau](assets/array-aggregator.png)
+![Agrégateur de tableaux](assets/array-aggregator.png)
 
 <table style="table-layout:auto">
  <col> 
@@ -70,8 +70,8 @@ L’illustration suivante présente une configuration standard du module d’[!U
   <tr> 
    <td> <p>[!UICONTROL Source Module]</p> </td> 
    <td> <p>Module où commence l’agrégation des lots. Le module source est généralement un itérateur ou un module de recherche qui génère une série de lots.</p><p>Lorsque vous configurez le module source de l’agrégateur (et fermez la configuration de l’agrégateur), l’itinéraire entre le module source et le module d’agrégateur est enveloppé dans une zone grise, de sorte que vous pouvez voir clairement le début et la fin de l’agrégation. 
-   </p> <p>Pour plus d'informations sur les itérateurs, consultez <a href="/help/workfront-fusion/references/modules/iterator-module.md" class="MCXref xref"> module [!UICONTROL Iterator]</a>.</p> 
-   <p>Pour plus d’informations sur les modules de recherche, voir <a href="/help/workfront-fusion/get-started-with-fusion/understand-fusion/module-overview.md#search-modules" class="MCXref xref">Modules de recherche</a> dans la présentation des modules.</p> </td> 
+   </p> <p>Pour plus d'informations sur les itérateurs, voir <a href="/help/workfront-fusion/references/modules/iterator-module.md" class="MCXref xref">[!UICONTROL Iterator] module</a>.</p> 
+   <p>Pour plus d’informations sur les modules de recherche, consultez <a href="/help/workfront-fusion/get-started-with-fusion/understand-fusion/module-overview.md#search-modules" class="MCXref xref">Modules de recherche</a> dans la présentation des modules.</p> </td> 
   </tr> 
   <tr> 
    <td> <p>[!UICONTROL Target structure type]</p><p>(Applicable uniquement au module [!UICONTROL Array aggregator].)</p> </td> 
@@ -87,7 +87,7 @@ L’illustration suivante présente une configuration standard du module d’[!U
    <p>Chaque bundle contient deux éléments :</p> 
     <ul> 
      <li><code>Key</code>: valeur par laquelle vous effectuez un regroupement.</li> 
-     <li><code>Array</code>: données agrégées des lots pour lesquels la formule a été évaluée sur la valeur <code>Key</code>.</li> 
+     <li><code>Array</code>: données agrégées des lots pour lesquels la formule a évalué la valeur <code>Key</code>.</li> 
     </ul> </td> 
   </tr> 
   <tr> 
@@ -99,24 +99,26 @@ L’illustration suivante présente une configuration standard du module d’[!U
 
 >[!NOTE]
 >
->Les lots générés par les modules entre le module source et le module [!UICONTROL Agrégateur] ne sont pas générés par le module [!UICONTROL Agrégateur]. Ces lots ne sont pas accessibles par les modules dans le flux après le [!UICONTROL Agrégateur]. Si vous avez besoin de données provenant d’un lot généré par un module entre le module source et le module [!UICONTROL Agrégateur], veillez à inclure l’élément donné dans la configuration du module [!UICONTROL Agrégateur] (par exemple dans le champ [!UICONTROL Champs agrégés] dans la configuration du module [!UICONTROL Agrégateur de tableaux]).
+>Les lots générés par les modules entre le module source et le module [!UICONTROL Aggregator] ne sont pas générés par le module [!UICONTROL Aggregator]. Ces lots ne sont pas accessibles par les modules dans le flux après l’[!UICONTROL agrégateur]. Si vous avez besoin de données provenant d’un lot généré par un module entre le module source et le module [!UICONTROL Agrégateur], veillez à inclure l’élément donné dans la configuration du module [!UICONTROL Agrégateur] (par exemple dans le champ [!UICONTROL Champs agrégés] dans la configuration du module [!UICONTROL Agrégateur de tableaux]).
 
+
+Pour plus d’informations sur la manière dont les agrégateurs peuvent réduire le nombre d’appels effectués par un scénario, consultez [Itérateur et agrégateur](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#iterator-and-aggregator) dans l’article Accélérer les scénarios.
 
 ## Exemple de scénario de fonctionnement des agrégateurs
 
 Cet exemple de scénario montre comment compresser toutes les pièces jointes d’e-mail et charger le fichier ZIP vers [!DNL Dropbox].
 
-![Exemple d’archive &#x200B;](assets/dropbox-archive.png)
+![Exemple d’archive Dropbox](assets/dropbox-archive.png)
 
 Le scénario ci-dessous montre comment :
 
-* Le premier module surveille une boîte aux lettres pour les e-mails entrants. Le déclencheur [!UICONTROL E-mail] >[!UICONTROL Surveiller des e-mails] génère un lot avec l’élément `Attachments[]`, qui est un tableau contenant toutes les pièces jointes de l’e-mail.
+* Le premier module surveille une boîte aux lettres pour les e-mails entrants. Le déclencheur [!UICONTROL E-mail] >[!UICONTROL Regarder les e-mails] génère un lot avec l’élément `Attachments[]`, qui est un tableau contenant toutes les pièces jointes de l’e-mail.
 
-* Le deuxième modèle itère les pièces jointes de l’e-mail : [!UICONTROL E-mail] >[!UICONTROL Itérer les pièces jointes] l’itérateur prend les éléments du tableau `Attachments[]` un par un et les envoie en tant que lots distincts.
+* Le deuxième modèle itère les pièces jointes de l’e-mail : [!UICONTROL E-mail] >[!UICONTROL L’itérateur d’itération des pièces jointes] prend les éléments du tableau `Attachments[]` un par un et les envoie en tant que lots distincts.
 
-* Le troisième module est l&#39;agrégateur. Il agrège les lots générés par le module [!UICONTROL E-mail] > [!UICONTROL Itérer les pièces jointes]. [!UICONTROL Archive] >[!UICONTROL Créer un agrégateur d’archives] accumule tous les lots qu’il reçoit et génère un seul lot contenant le fichier ZIP.
+* Le troisième module est l&#39;agrégateur. Il agrège les lots générés par le module [!UICONTROL E-mail] >[!UICONTROL Itérer les pièces jointes]. [!UICONTROL Archiver] >[!UICONTROL Créez un agrégateur d’archives] accumule tous les lots qu’il reçoit et génère un seul lot contenant le fichier ZIP.
 
-* Le dernier module charge le fichier ZIP obtenu dans [!DNL Dropbox]. [!DNL Dropbox] > [!UICONTROL Charger un fichier] récupère le fichier ZIP à partir du module [!UICONTROL Archiver] > [!UICONTROL Créer une archive] et le charge dans [!DNL Dropbox].
+* Le dernier module charge le fichier ZIP obtenu dans [!DNL Dropbox]. [!DNL Dropbox] > [!UICONTROL Charger un fichier] obtient le fichier ZIP à partir de l’[!UICONTROL Archive] > [!UICONTROL Créez un module d’archive] et chargez-le dans [!DNL Dropbox].
 
 
 

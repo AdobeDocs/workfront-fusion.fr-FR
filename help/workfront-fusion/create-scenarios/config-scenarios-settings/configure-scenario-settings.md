@@ -12,10 +12,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 725330f56308ddaff6f7f7587b318f72a9ae1a20
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '1950'
-ht-degree: 30%
+source-wordcount: '2005'
+ht-degree: 29%
 ---
 # Configurer les paramètres de scénario
 
@@ -102,6 +102,8 @@ Lorsque le traitement séquentiel est activé, les exécutions parallèles du sc
 >[!NOTE]
 >
 >Le traitement est automatiquement retardé car chaque payload est traitée avant le lancement de la suivante.
+
+Le traitement séquentiel limite un scénario à un travailleur à la fois, ce qui peut le ralentir. Pour plus d’informations, voir [Traitement séquentiel](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#sequential-processing) dans l’article Accélérer les scénarios.
 
 **Exécutions incomplètes** : si l’option « Exécutions incomplètes » est également activée, si une erreur se produit lors de l’exécution d’un scénario, celui-ci est mis en pause. L’un des événements suivants se produit ensuite :
 
@@ -213,6 +215,8 @@ Les cycles déjà exécutés s’affichent dans la zone Historique de la page D�
 Pour plus d&#39;informations sur cette page, voir [Détails du scénario](/help/workfront-fusion/get-started-with-fusion/navigate-fusion/scenario-details.md).
 
 >[!ENDSHADEBOX]
+
+Pour plus d’informations sur l’utilisation du Nombre maximal de cycles avec traitement séquentiel afin de contrôler la vitesse d’exécution d’un scénario, consultez [Traitement séquentiel par lots](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#sequential-batching) dans l’article Accélérer les scénarios.
 
 ### Nombre d’erreurs consécutives
 

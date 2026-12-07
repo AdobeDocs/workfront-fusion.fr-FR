@@ -10,10 +10,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: b800142d824927e5765eed50a831731e6b5d9925
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '483'
-ht-degree: 19%
+source-wordcount: '506'
+ht-degree: 18%
 ---
 # Pools de salariés
 
@@ -59,13 +59,15 @@ Un pool de travail permet de traiter les exécutions de scénario en parallèle.
 
 Lorsqu’un scénario est exécuté, il est transmis dans la file d’attente d’exécution du pool de traitement. Les intervenants du pool extraient en permanence des tâches du pool d’exécution et les traitent en parallèle.
 
+Pour plus d’informations sur la manière dont les scénarios partagent les programmes de travail et sur les moyens d’accélérer ou de contrôler l’exécution des scénarios, consultez [Accélérer les scénarios](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md).
+
 Si la profondeur de la file d’attente d’exécution augmente et que tous les programmes de travail existants sont utilisés, Workfront Fusion met automatiquement à l’échelle le pool en ajoutant d’autres programmes de travail. Cette évolutivité est dynamique et dépendante des événements, ce qui signifie que la capacité est exacte ou que les contrats sont basés sur une charge en temps réel sans que votre entreprise ou vous-même n’interveniez.
 
 L’équipe de Workfront Fusion surveille en permanence l’utilisation et le comportement d’évolutivité des pools et peut examiner les seuils ou les modèles afin d’assurer des performances cohérentes au fur et à mesure de l’utilisation.
 
 ## Renommer un pool de travail
 
-Les propriétaires et les administrateurs de l’organisation peuvent renommer les pools de collaborateurs affectés à leur organisation. Par défaut, chaque pool affiche un nom généré par le système. Vous pouvez donner à un pool un nom personnalisé, tel que `Marketing EU` ou `High-volume integrations`, et le modifier si nécessaire.
+Les propriétaires et les administrateurs de l’organisation peuvent renommer les pools de collaborateurs affectés à leur organisation. Par défaut, chaque pool affiche un nom généré par le système. Vous pouvez attribuer un nom personnalisé à un pool, tel que `Marketing EU` ou `High-volume integrations`, et le modifier si nécessaire.
 
 Le changement de nom d’un pool modifie uniquement son libellé. Les scénarios, les exécutions et la capacité du pool ne sont pas affectés. Le nouveau nom s’affiche là où le pool est visible, par exemple lorsque vous attribuez des scénarios à un pool.
 
@@ -80,6 +82,6 @@ Pour renommer un pool de traitement :
 
    L’onglet répertorie chaque pool et indique le nombre de scénarios qui lui sont affectés.
 
-1. Cliquez sur **[!UICONTROL Renommer]** en regard du pool à renommer.
+1. Cliquez sur **[!UICONTROL Renommer]** en regard du pool que vous souhaitez renommer.
 1. Dans le panneau qui s’ouvre, saisissez le nouveau nom.
 1. Cliquer sur **Enregistrer**.

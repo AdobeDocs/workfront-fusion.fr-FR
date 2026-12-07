@@ -11,14 +11,15 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '29'
-ht-degree: 100%
+source-wordcount: '32'
+ht-degree: 90%
 ---
 # Planifier un scénario : index des articles
 
 * [Questions fréquentes sur la planification de scénario](/help/workfront-fusion/create-scenarios/plan-a-scenario/faq.md)
 * [Enchaîner plusieurs scénarios](/help/workfront-fusion/create-scenarios/plan-a-scenario/chain-scenarios.md)
+* [Accélérer les scénarios](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md)
 * [Vues d’ensemble des vidéos](/help/workfront-fusion/create-scenarios/plan-a-scenario/fusion-basics-videos.md)
 * [Workflow de création d’un scénario](/help/workfront-fusion/create-scenarios/plan-a-scenario/create-a-scenario-workflow.md)

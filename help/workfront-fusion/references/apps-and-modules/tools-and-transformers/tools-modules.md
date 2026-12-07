@@ -11,16 +11,16 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '2290'
-ht-degree: 89%
+source-wordcount: '2317'
+ht-degree: 88%
 ---
 # [!UICONTROL Outils]
 
 La section [!DNL Adobe Workfront Fusion Tools] comprend plusieurs modules utiles qui peuvent améliorer votre scénario.
 
-[!UICONTROL Outils] les modules sont disponibles à partir de la liste des applications ou à partir de l’icône [!UICONTROL Outils] ![Icône Outils](/help/workfront-fusion/references/apps-and-modules/assets/tools-icon-small.png) située en bas de l’écran.
+Les modules [!UICONTROL Outils] sont disponibles dans la liste des applications ou à partir de l’icône [!UICONTROL Outils] ![Icône Outils](/help/workfront-fusion/references/apps-and-modules/assets/tools-icon-small.png) en bas de l’écran.
 
 ## Conditions d’accès
 
@@ -74,7 +74,7 @@ Vous pouvez utiliser ce module, par exemple, pour les contacts ou toute autre li
  <tbody> 
   <tr> 
    <td role="rowheader">[!UICONTROL Bundle]</td> 
-   <td> <p>Créez des bundles personnalisés en ajoutant des éléments de tableau. Pour chaque élément à ajouter au lot, cliquez sur <b>Ajouter un élément</b> et saisissez le nom et la valeur de l’élément.</p> </td> 
+   <td> <p>Créez des bundles personnalisés en ajoutant des éléments de tableau. Pour chaque élément que vous souhaitez ajouter au lot, cliquez sur <b>Ajouter un élément</b> et saisissez le nom et la valeur de l’élément.</p> </td> 
   </tr> 
  </tbody> 
 </table>
@@ -92,7 +92,7 @@ Vous pouvez utiliser ce module, par exemple, pour les contacts ou toute autre li
 
 Ce module récupère les valeurs qui ont été créées précédemment par le module [!UICONTROL Définir une variable] ou [!UICONTROL Définir plusieurs variables].
 
-Ce module peut lire des variables qui ont été définies n’importe où dans le scénario, même si la variable a été définie dans un itinéraire différent de celui où se trouve le module [!UICONTROL Obtenir plusieurs variables]. La seule condition est que le module [!UICONTROL Outils] > [!UICONTROL Définir une variable] ou [!UICONTROL Outils] > [!UICONTROL Définir plusieurs variables] soit exécuté avant le module [!UICONTROL Outils] > [!UICONTROL Obtenir plusieurs variables]. Pour plus d’informations sur l’ordre dans lequel les modules sont exécutés, voir [Ajouter un module Routeur et configurer des itinéraires](/help/workfront-fusion/create-scenarios/add-modules/router-module.md).
+Ce module peut lire des variables qui ont été définies n’importe où dans le scénario, même si la variable a été définie dans un itinéraire différent de celui où se trouve le module [!UICONTROL Obtenir plusieurs variables]. La seule condition est que le module [!UICONTROL Outils] > [!UICONTROL Définir une variable] ou [!UICONTROL Outils] > [!UICONTROL Définir plusieurs variables] soit exécuté avant le module [!UICONTROL Outils] > [!UICONTROL Obtenir plusieurs variables]. Pour plus d&#39;informations sur l&#39;ordre dans lequel les modules sont exécutés, voir [Ajouter un module de routeur et configurer des itinéraires](/help/workfront-fusion/create-scenarios/add-modules/router-module.md).
 
 <table style="table-layout:auto">
     <tr>
@@ -115,7 +115,7 @@ Ce module peut lire des variables qui ont été définies n’importe où dans l
 
 Ce module récupère une valeur qui a été créée précédemment par le module [!UICONTROL Définir une variable] ou [!UICONTROL Définir plusieurs variables].
 
-Ce module peut lire les variables qui ont été définies n’importe où dans le scénario, même si la variable a été définie sur un itinéraire différent de celui où se trouve le module [!UICONTROL Obtenir une variable]. La seule condition requise est que le module [!UICONTROL Outils] > [!UICONTROL Définir une variable] ou [!UICONTROL Outils] > [!UICONTROL Définir plusieurs variables] soit exécuté avant l’exécution du module [!UICONTROL Outils] > [!UICONTROL Obtenir une variable]. Pour plus d’informations sur l’ordre dans lequel les modules sont exécutés, voir [Ajouter un module Routeur et configurer des itinéraires](/help/workfront-fusion/create-scenarios/add-modules/router-module.md).
+Ce module peut lire les variables qui ont été définies n’importe où dans le scénario, même si la variable a été définie sur un itinéraire différent de celui où se trouve le module [!UICONTROL Obtenir une variable]. La seule condition requise est que le module [!UICONTROL Outils] > [!UICONTROL Définir une variable] ou [!UICONTROL Outils] > [!UICONTROL Définir plusieurs variables] soit exécuté avant l’exécution du module [!UICONTROL Outils] > [!UICONTROL Obtenir une variable]. Pour plus d&#39;informations sur l&#39;ordre dans lequel les modules sont exécutés, voir [Ajouter un module de routeur et configurer des itinéraires](/help/workfront-fusion/create-scenarios/add-modules/router-module.md).
 
 <table style="table-layout:auto"> 
  <col> 
@@ -138,7 +138,7 @@ Ce module renvoie une valeur incrémentée de 1 après chaque cycle ou chaque ex
  <tbody> 
   <tr> 
    <td role="rowheader">[!UICONTROL Reset a value]</td> 
-   <td> <p>Sélectionnez cette option lorsque vous souhaitez que le module réinitialise la valeur. C’est à ce moment que vous souhaitez que la valeur recommence à la première valeur.</p> 
+   <td> <p>Select lorsque vous souhaitez que le module réinitialise la valeur. C’est à ce moment que vous souhaitez que la valeur recommence à la première valeur.</p> 
     <ul> 
      <li>[!UICONTROL After one cycle]</li> 
      <li>[!UICONTROL After one scenario run]</li> 
@@ -228,6 +228,8 @@ Ce module crée une variable qui peut être mappée par d’autres modules de l�
 Ce module vous permet de retarder le flux du scénario jusqu’à 300 secondes (5 minutes).
 
 Cette fonction peut s’avérer utile, par exemple, si vous souhaitez réduire la [!DNL target] de chargement du serveur de service ou pour imiter le comportement humain lors de l’envoi de SMS ou d’e-mails en masse.
+
+Un scénario de veille contient un programme de travail qui n’est pas disponible pour d’autres scénarios dans le pool de programmes de travail. Pour plus d’informations, consultez [Veilles](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#sleeps) dans l’article Accélérer les scénarios.
 
 <table style="table-layout:auto"> 
  <col> 
@@ -433,7 +435,7 @@ Vérifie la valeur d’entrée pour une correspondance avec la liste de valeurs 
   </tr> 
   <tr> 
    <td>[!UICONTROL Cases] </td> 
-   <td> Pour chaque cas à ajouter, cliquez sur <b>Ajouter un élément</b> et saisissez le modèle et la sortie de l’élément. <p>Si l’entrée contient une valeur saisie dans le champ [!UICONTROL Pattern], la valeur saisie dans le champ [!UICONTROL Output] est renvoyée.</p> <p>Si l’entrée ne correspond à aucune des valeurs que vous avez définies dans un champ [!UICONTROL Pattern], l’un des scénarios suivants se produit :</p> 
+   <td> Pour chaque cas que vous souhaitez ajouter, cliquez sur <b>Ajouter un élément</b> et saisissez le modèle et la sortie de l’élément. <p>Si l’entrée contient une valeur saisie dans le champ [!UICONTROL Pattern], la valeur saisie dans le champ [!UICONTROL Output] est renvoyée.</p> <p>Si l’entrée ne correspond à aucune des valeurs que vous avez définies dans un champ [!UICONTROL Pattern], l’un des scénarios suivants se produit :</p> 
     <ul> 
      <li>La valeur du champ [!UICONTROL Else] est renvoyée.</li> 
      <li>Si aucune valeur n’est renseignée dans le champ [!UICONTROL Else], aucune sortie n’est renvoyée.</li> 

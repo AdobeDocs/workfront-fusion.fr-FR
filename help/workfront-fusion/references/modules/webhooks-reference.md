@@ -11,10 +11,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: e6c44343cd4939fde7be15aad396391a8667a426
 workflow-type: tm+mt
-source-wordcount: '1311'
-ht-degree: 26%
+source-wordcount: '1344'
+ht-degree: 25%
 ---
 # Déclencheurs instantanés (webhooks)
 
@@ -24,16 +24,16 @@ De nombreux services fournissent des Webhooks pour diffuser des notifications in
 
 >[!TIP]
 >
->Vous pouvez vérifier la liste des modules d’un connecteur pour voir s’il dispose d’un déclencheur instantané, ou vous pouvez vérifier la documentation du connecteur sous [Références des applications Fusion et de leurs modules](/help/workfront-fusion/references/apps-and-modules/apps-and-modules-toc.md).
+>Vous pouvez vérifier la liste des modules d&#39;un connecteur pour voir s&#39;il a un déclencheur instantané, ou vous pouvez vérifier la documentation du connecteur sous [Applications Fusion et leurs références de modules](/help/workfront-fusion/references/apps-and-modules/apps-and-modules-toc.md).
 >
->Pour consulter la documentation sur les déclencheurs instantanés d’Adobe Workfront, voir [Triggers](/help/workfront-fusion/references/apps-and-modules/adobe-connectors/workfront-modules.md#triggers) dans l’article Modules Workfront.
+>Pour consulter la documentation sur les Triggers instantanés Adobe Workfront, voir [Triggers](/help/workfront-fusion/references/apps-and-modules/adobe-connectors/workfront-modules.md#triggers) dans l’article Modules Workfront.
 
 Si un connecteur n’inclut pas de webhook, vous pouvez effectuer l’une des opérations suivantes :
 
 * Créez un webhook personnalisé à l’aide du module Webhook.
 Pour plus d’informations, voir [Webhooks](/help/workfront-fusion/references/apps-and-modules/universal-connectors/webhooks-updated.md).
 * Utilisez des déclencheurs d’interrogation pour interroger régulièrement le service.
-Pour plus d’informations, voir [&#x200B; Planification d’un scénario &#x200B;](/help/workfront-fusion/create-scenarios/config-scenarios-settings/schedule-a-scenario.md)
+Pour plus d&#39;informations, voir [Planifier un scénario](/help/workfront-fusion/create-scenarios/config-scenarios-settings/schedule-a-scenario.md)
 
 Pour une introduction vidéo aux webhooks dans Workfront Fusion, consultez :
 
@@ -80,21 +80,21 @@ Vous pouvez afficher une liste de Webhooks dans la zone Webhooks .
    ![Liste Webhook](assets/list-of-webhooks.png)
 
 1. Pour rechercher un webhook spécifique, saisissez votre terme de recherche dans la zone de recherche.
-1. Pour copier un webhook, cliquez sur l’icône Copier ![icône Copier le webhook](assets/copy-webhook-icon.png) près de l’URL dans la ligne correspondant à ce webhook.
+1. Pour copier un webhook, cliquez sur l’icône Copier ![Icône Copier le webhook](assets/copy-webhook-icon.png) près de l’URL dans la ligne correspondant à ce webhook.
 1. Pour définir la priorité d’un webhook, cliquez sur la liste déroulante de la colonne Priorité et sélectionnez la nouvelle priorité.
 
    Les Webhooks dotés d’une priorité supérieure sont gérés en premier, ce qui peut s’avérer bénéfique si un pool de salariés comporte de nombreuses automatisations en concurrence pour les ressources.
 
    >[!NOTE]
    >
-   >Seuls les utilisateurs disposant du rôle [!UICONTROL Administrateur d’équipe] ou de l’organisation [!UICONTROL Administrateur] ou [!UICONTROL Propriétaire] peuvent modifier la priorité d’un webhook. Pour les autres utilisateurs, la liste déroulante Priorité est désactivée.
+   >Seuls les utilisateurs disposant du rôle [!UICONTROL Administrateur d’équipe], ou avec le rôle [!UICONTROL Administrateur] ou [!UICONTROL Propriétaire] de l’organisation, peuvent modifier la priorité d’un webhook. Pour les autres utilisateurs, la liste déroulante Priorité est désactivée.
 1. Pour désactiver ou activer un webhook, activez ou désactivez le bouton (bascule) dans la colonne Statut de la ligne correspondant à ce webhook.
 1. Pour vérifier si une file d’attente webhooks est pleine, cochez la colonne File d’attente complète . Le nombre dans cette colonne correspond au nombre d’éléments actuellement dans la file d’attente.
 1. Pour afficher les opérations gérées par un webhook, cliquez sur **Opérations** dans la colonne File d’attente complète de ce webhook.
 1. Pour voir si un webhook a expiré, vérifiez la colonne Expirée . Les webhooks expirés ne sont associés à aucun scénario et n’ont reçu aucun événement pendant 120 heures.
 1. Pour afficher le scénario dans lequel un webhook est utilisé, cliquez sur le bouton **Scénario** dans la colonne Scénario de ce webhook.
-1. Pour afficher la connexion utilisée pour ce webhook, cliquez sur le bouton **Connection** dans la colonne Connection de ce webhook.
-1. Pour masquer des colonnes ou afficher des colonnes précédemment masquées, cliquez sur l’icône **Colonnes** ![Icône Colonnes](assets/glist-column.png) et vérifiez ou décochez les noms de colonne.
+1. Pour afficher la connexion utilisée pour ce webhook, cliquez sur le bouton **Connexion** dans la colonne Connexion de ce webhook.
+1. Pour masquer des colonnes ou afficher des colonnes précédemment masquées, cliquez sur l’icône **Colonnes** ![Icône Colonnes](assets/glist-column.png) et vérifiez ou désélectionnez les noms des colonnes.
 1. Pour afficher les abonnements aux événements associés à un webhook Workfront, cochez la case en regard du webhook et sélectionnez **Afficher les détails** au bas de la page.
 
    >[!NOTE]
@@ -108,16 +108,16 @@ Lorsque vous configurez un déclencheur instantané, vous êtes invité à chois
 
 ![Paramètre de planification](assets/schedule-setting.png)
 
-Sélectionnez `Immediately` pour exécuter le scénario immédiatement lorsque Workfront Fusion reçoit de nouveaux événements du service. Ces événements sont immédiatement envoyés dans une file d’attente, puis traités dans le scénario, un par un, dans l’ordre de réception des données.
+Select `Immediately` pour exécuter immédiatement le scénario lorsque Workfront Fusion reçoit de nouveaux événements du service. Ces événements sont immédiatement envoyés dans une file d’attente, puis traités dans le scénario, un par un, dans l’ordre de réception des données.
 
 Lorsque le scénario s’exécute, la quantité totale d’événements en attente dans la file d’attente est comptabilisée et le scénario effectue autant de cycles que d’événements en attente, en traitant un événement par cycle.
 
-Pour plus d’informations sur les cycles, voir [Exécution du scénario, cycles et phases](/help/workfront-fusion/references/scenarios/scenario-execution-cycles-phases.md).
+Pour plus d&#39;informations sur les cycles, voir [Exécution de scénario, cycles et phases](/help/workfront-fusion/references/scenarios/scenario-execution-cycles-phases.md).
 
 >[!NOTE]
 >
 >* Un cycle n’est pas la même chose qu’un scénario. Il peut y avoir plusieurs cycles dans une exécution de scénario.
->* Lorsque vous exécutez un scénario avec un déclencheur instantané programmé pour être exécuté `Immediately`, les exceptions suivantes s’appliquent :
+>* Lorsque vous exécutez un scénario avec un déclencheur instantané planifié pour être exécuté `Immediately`, les exceptions suivantes s&#39;appliquent :
 >
 >     * L’intervalle entre deux exécutions n’est pas soumis à l’intervalle minimal selon le plan de tarification.
 >
@@ -127,9 +127,9 @@ Pour plus d’informations sur les cycles, voir [Exécution du scénario, cycles
 >
 
 
-Si vous utilisez un paramètre de planification autre que [!UICONTROL Immédiatement], le scénario s’exécute aux intervalles spécifiés. Étant donné que plusieurs webhooks peuvent être regroupés dans la file d’attente pendant l’intervalle, nous vous recommandons de définir l’option [!UICONTROL Nombre maximal de cycles] sur une valeur plus élevée que la valeur par défaut de 1 afin de traiter davantage de webhooks dans une exécution de scénario :
+Si vous utilisez un paramètre de planification autre que [!UICONTROL Immédiatement], le scénario s’exécute aux intervalles spécifiés. Étant donné que plusieurs webhooks peuvent être regroupés dans la file d’attente pendant l’intervalle, nous vous recommandons de définir l’option [!UICONTROL Nombre maximal de cycles] sur une valeur plus élevée que la valeur par défaut de 1 pour traiter davantage de webhooks dans une exécution de scénario :
 
-1. Cliquez sur l’icône [!UICONTROL Paramètres du scénario] ![Icône Paramètres du scénario](assets/scenario-settings-icon.png) au bas de votre scénario.
+1. Cliquez sur l’icône [!UICONTROL Paramètres du scénario] ![Icône des paramètres du scénario](assets/scenario-settings-icon.png) au bas de votre scénario.
 1. Dans le panneau **[!UICONTROL Paramètres du scénario]** qui s’affiche, saisissez un nombre dans le champ **[!UICONTROL Nombre maximal de cycles]** pour indiquer le nombre d’événements de la file d’attente que vous souhaitez exécuter chaque fois que vous exécutez le scénario.
 
 Les événements restants dans la file d’attente seront traités la prochaine fois que le scénario sera exécuté, jusqu’au nombre défini dans le champ Nombre maximal de cycles .
@@ -140,7 +140,7 @@ Pour garantir de bonnes performances, Workfront Fusion dispose des mécanismes d
 
 ### Limites de débit
 
-La limite de débit actuelle est de 5 webhooks par seconde. Si la limite est dépassée, un code d’état `429` est renvoyé.
+La limite de débit actuelle est de 5 webhooks par seconde. Si la limite est dépassée, un code d&#39;état `429` est renvoyé.
 
 ### Expiration des webhooks inactifs
 
@@ -148,20 +148,20 @@ Un webhook qui n’a pas été affecté à un scénario depuis plus de 120 heur
 
 ### Payloads des webhooks
 
-Workfront Fusion stocke les payloads de webhook pendant 30 jours. L’accès à une payload webhook plus de 30 jours après sa création génère une [!UICONTROL `Failed to read file from storage.`] d’erreur
+Workfront Fusion stocke les payloads de webhook pendant 30 jours. L’accès à une payload webhook plus de 30 jours après sa création entraîne l’erreur [!UICONTROL `Failed to read file from storage.`]
 
 ### Gestion des erreurs
 
 Lorsqu’il comporte une erreur avec un déclencheur instantané, le scénario :
 
-* S’arrête immédiatement lorsque le scénario est configuré pour s’exécuter [!UICONTROL Immédiatement].
+* S&#39;arrête immédiatement lorsque le scénario est configuré pour s&#39;exécuter [!UICONTROL Immédiatement].
 * S’arrête après 3 tentatives infructueuses (3 erreurs) lorsque le scénario est défini pour s’exécuter comme prévu.
 
 Si une erreur se produit lors de l’exécution du scénario, l’événement est replacé dans la file d’attente pendant la phase de restauration du déclencheur d’instant. Dans ce cas, vous pouvez corriger le scénario et l’exécuter à nouveau.
 
-Pour plus d’informations, consultez [Restauration](/help/workfront-fusion/references/scenarios/scenario-execution-cycles-phases.md#rollback) dans l’article Exécution du scénario, cycles et phases.
+Pour plus d’informations, consultez [Restauration](/help/workfront-fusion/references/scenarios/scenario-execution-cycles-phases.md#rollback) dans l’article Exécution de scénario, cycles et phases.
 
-Si votre scénario comporte un module de réponse webhook, l’erreur est envoyée à la réponse webhook. Le module de réponse Webhook est toujours exécuté en dernier (lorsque l’option [!UICONTROL Validation automatique] dans les paramètres du scénario n’est pas activée).
+Si votre scénario comporte un module de réponse webhook, l’erreur est envoyée à la réponse webhook. Le module de réponse Webhook est toujours exécuté en dernier (lorsque l&#39;option [!UICONTROL Validation automatique] dans les paramètres du scénario n&#39;est pas activée).
 
 Pour plus d’informations, voir [Réponse aux Webhooks](/help/workfront-fusion/references/apps-and-modules/universal-connectors/webhooks-updated.md#responding-to-webhooks) dans l’article Webhooks.
 
@@ -178,6 +178,8 @@ Les webhooks désactivés sont automatiquement supprimés et désenregistrés s�
 
 Vous pouvez créer vos propres webhooks. Pour plus d’informations, voir [Webhooks](/help/workfront-fusion/references/apps-and-modules/universal-connectors/webhooks-updated.md).
 
+Pour plus d’informations sur l’appel d’un webhook personnalisé dans un scénario enfant et pour savoir si le scénario parent attend une réponse, consultez [Appeler un scénario enfant avec HTTP](/help/workfront-fusion/create-scenarios/plan-a-scenario/speed-up-scenarios.md#call-a-child-scenario-with-http) dans l’article Accélérer les scénarios.
+
 ## Ressources
 
-Pour plus d’informations sur les cycles, voir [Exécution du scénario, cycles et phases](/help/workfront-fusion/references/scenarios/scenario-execution-cycles-phases.md).
+Pour plus d&#39;informations sur les cycles, voir [Exécution de scénario, cycles et phases](/help/workfront-fusion/references/scenarios/scenario-execution-cycles-phases.md).
