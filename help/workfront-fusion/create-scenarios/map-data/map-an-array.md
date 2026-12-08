@@ -66,7 +66,7 @@ Pour plus d’informations sur le contenu de ce tableau, consultez [Conditions d
 ## Mapper un tableau entier
 
 1. Cliquez sur l’onglet **[!UICONTROL Scénarios]** dans le panneau de gauche.
-1. Sélectionnez le scénario dans lequel vous souhaitez mapper un tableau.
+1. Select scénario dans lequel vous souhaitez mapper un tableau.
 1. Cliquez n’importe où sur le scénario pour accéder à l’éditeur de scénarios.
 1. Dans le module auquel vous souhaitez mapper le tableau, cliquez sur le champ dans lequel vous souhaitez mapper le tableau. Il s’agit du champ auquel le tableau est mappé.
 
@@ -76,7 +76,7 @@ Pour plus d’informations sur le contenu de ce tableau, consultez [Conditions d
 
    Vous pouvez ajouter n’importe quel nombre d’éléments à un tableau.
 
-Vous pouvez diviser un tableau en bundles individuels à l’aide d’un itérateur. Pour plus d’informations, consultez la section [[!UICONTROL Module Itérateur] dans Adobe Workfront Fusion](/help/workfront-fusion/references/modules/iterator-module.md).
+Vous pouvez diviser un tableau en bundles individuels à l’aide d’un itérateur. Pour plus d’informations, voir Module [[!UICONTROL Itérateur] dans Adobe Workfront Fusion](/help/workfront-fusion/references/modules/iterator-module.md).
 
 ## Mapper des éléments dans un nouveau tableau
 
@@ -91,7 +91,7 @@ Pour ajouter des éléments au tableau :
 1. Cliquez sur **Ajouter un élément**
 1. Dans le panneau qui s’ouvre, saisissez les détails de l’élément.
 1. Cliquez sur **Ajouter**.
-1. (Facultatif) Répétez les étapes 1 à 3 pour chaque élément à ajouter au tableau .
+1. (Facultatif) Répétez les étapes 1 à 3 pour chaque élément que vous souhaitez ajouter au tableau .
 
 ## Mapper des éléments de tableau
 
@@ -118,13 +118,13 @@ Pour mapper un élément de tableau :
 
    L’élément est mappé avec l’index de 1. Cela mappe le premier élément du tableau .
 
-1. Pour mapper un autre élément du tableau, cliquez sur le [1] et saisissez le numéro d’index de l’élément du tableau que vous souhaitez mapper.
+1. Pour mapper un autre élément du tableau, cliquez sur [1] et saisissez le numéro d’index de l’élément du tableau que vous souhaitez mapper.
 
    ![Accéder à un autre élément](assets/access-another-element.png)
 
 ### Mapper l’élément d’un tableau avec une clé donnée
 
-Certains tableaux contiennent des collections avec des éléments clé-valeur tels que des métadonnées, des attributs, etc. Pour utiliser l’une de ces valeurs, vous pouvez rechercher un élément par sa valeur de clé donnée et obtenir la valeur correspondante à partir de l’élément de valeur. Il est recommandé d’utiliser une formule combinant les fonctions `map()` et `get()`.
+Certains tableaux contiennent des collections avec des éléments clé-valeur tels que des métadonnées, des attributs, etc. Pour utiliser l’une de ces valeurs, vous pouvez rechercher un élément par sa valeur de clé donnée et obtenir la valeur correspondante à partir de l’élément de valeur. Nous vous recommandons d’utiliser une formule utilisant une combinaison des fonctions `map()` et `get()`.
 
 
 
@@ -132,13 +132,13 @@ Certains tableaux contiennent des collections avec des éléments clé-valeur te
 
 L’exemple suivant illustre la sortie de l’application [!DNL Jira].
 
-![&#x200B; Sortie du module Jira &#x200B;](assets/output-of-jira-app-350x100.png)
+![Sortie du module Jira](assets/output-of-jira-app-350x100.png)
 
 Cet exemple obtient un nom de fichier à partir d’un tableau de pièces jointes, pour la pièce jointe spécifique avec l’ID 10108.
 
 Cet exemple génère la sortie suivante :
 
-![&#x200B; Sortie du module Jira &#x200B;](assets/output-from-jira-350x261.png)
+![Sortie du module Jira](assets/output-from-jira-350x261.png)
 
 La formule peut être expliquée comme suit :
 
@@ -165,7 +165,7 @@ La formule peut être expliquée comme suit :
 
   1. Le premier paramètre de la fonction `get()` est le résultat de la fonction `map()`.
 
-  1. Le deuxième paramètre est l’index de l’élément . Dans cet exemple, l’index est `1`.
+  1. Le deuxième paramètre est l’index de l’élément . Dans cet exemple, l&#39;index est `1`.
 
 Cet exemple génère la sortie suivante :
 
@@ -179,6 +179,6 @@ Pour plus d&#39;informations sur la fonction `get()`, voir [Fonctions générale
 
 ## Convertir des éléments de tableau en une série de lots
 
-Les tableaux peuvent être convertis en une série de bundles à l’aide du module [!UICONTROL Itérateur]. Pour plus d’informations, voir [[!UICONTROL Module Itérateur]](/help/workfront-fusion/references/modules/iterator-module.md).
+Les tableaux peuvent être convertis en une série de bundles à l’aide du module [!UICONTROL Itérateur]. Pour plus d&#39;informations, voir [[!UICONTROL Module de l&#39;itérateur]](/help/workfront-fusion/references/modules/iterator-module.md).
 
 ![Série de lots](assets/series-of-bundles.png)
