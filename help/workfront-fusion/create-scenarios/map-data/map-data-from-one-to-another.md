@@ -63,7 +63,7 @@ Après avoir créé une séquence de modules en les liant, chaque module peut tr
 Pour affecter des éléments de sortie aux champs d’entrée d’un module :
 
 1. Cliquez sur l’onglet **[!UICONTROL Scénarios]** dans le panneau de gauche.
-1. Sélectionnez le scénario dans lequel vous souhaitez mapper les données.
+1. Select scénario dans lequel vous souhaitez mapper des données.
 1. Cliquez n’importe où sur le scénario pour accéder à l’éditeur de scénarios.
 1. Cliquez sur le module qui doit traiter la sortie du ou des modules précédents.
 1. Dans le panneau Paramètres du module qui s’affiche, cliquez sur un champ dans lequel vous souhaitez utiliser la valeur d’un élément généré par un module précédent.
@@ -72,14 +72,14 @@ Pour affecter des éléments de sortie aux champs d’entrée d’un module :
 
 1. (Facultatif) Pour trouver un champ spécifique dans le panneau de mappage, cliquez sur la barre de recherche du panneau de mappage et saisissez le terme souhaité. Cliquez sur le champ lorsqu’il apparaît dans la liste.
 
-   Les résultats de recherche contiennent le terme de recherche et ne sont pas sensibles à la casse.
+   Les résultats de recherche contiennent le terme de recherche, sans respect de la casse.
 1. Pour sélectionner une valeur qui est un élément d&#39;une collection, cliquez sur la flèche en regard de cette collection, puis sélectionnez l&#39;élément lorsqu&#39;il apparaît.
 
    ![Élément de collection](/help/workfront-fusion/get-started-with-fusion/understand-fusion/assets/new-collection-dropdown.png)
 
 1. Cliquez sur un élément du panneau de mappage pour l’insérer dans le champ.
 
-Pour plus d’informations, voir [Configuration d’un module](/help/workfront-fusion/create-scenarios/add-modules/configure-a-modules-settings.md).
+Pour plus d&#39;informations, voir [Configurer un module](/help/workfront-fusion/create-scenarios/add-modules/configure-a-modules-settings.md).
 
 
 ## Dépannage

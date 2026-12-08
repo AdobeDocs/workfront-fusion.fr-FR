@@ -28,7 +28,7 @@ ht-degree: 83%
 ---
 # [!UICONTROL Analyseur de texte]
 
-Vous pouvez utiliser l’outil d’analyse [!UICONTROL Text parser] pour analyser le texte à utiliser dans d’autres modules de scénario Adobe Workfront Fusion. L’[!UICONTROL analyseur de texte] ne nécessite pas de connexion.
+Vous pouvez utiliser l’outil d’analyse de texte [!UICONTROL Text] pour analyser le texte à utiliser dans d’autres modules de scénario Adobe Workfront Fusion. L’[!UICONTROL analyseur de texte] ne nécessite pas de connexion.
 
 ## Conditions d’accès
 
@@ -78,7 +78,7 @@ Le connecteur de l’analyseur de texte utilise les éléments suivants :
 
 ## Modules de l’[!UICONTROL analyseur de texte] et leurs champs
 
-Lorsque vous configurez les modules [!UICONTROL Analyseur de texte], Adobe Workfront Fusion affiche les champs répertoriés ci-dessous. Un titre en gras dans un module indique un champ obligatoire.
+Lorsque vous configurez les modules d’[!UICONTROL analyseur de texte], Adobe Workfront Fusion affiche les champs répertoriés ci-dessous. Un titre en gras dans un module indique un champ obligatoire.
 
 Si le bouton « Mapper » apparaît au-dessus d’un champ ou d’une fonction, vous pouvez l’utiliser pour définir des variables et des fonctions pour ce champ. Pour plus d’informations, consultez [Mappage d’informations d’un module à l’autre](/help/workfront-fusion/create-scenarios/map-data/map-data-from-one-to-another.md).
 
@@ -190,7 +190,7 @@ Le présent article ne vise pas à aborder la question des expressions réguliè
   </tr> 
   <tr> 
    <td>[!UICONTROL Case sensitive]</td> 
-   <td> <p> Activez cette option pour que ce module traite le texte comme étant sensible à la casse.</p> </td> 
+   <td> <p> Activez cette option pour que ce module traite le texte dans le respect de la casse.</p> </td> 
   </tr> 
   <tr> 
    <td>[!UICONTROL Multiline] </td> 
@@ -233,7 +233,7 @@ Recherche une valeur ou une expression régulière dans le texte saisi et rempla
   </tr> 
   <tr> 
    <td>[!UICONTROL Case sensitive]</td> 
-   <td> <p> Activez cette option pour que ce module traite le texte comme étant sensible à la casse.</p> </td> 
+   <td> <p> Activez cette option pour que ce module traite le texte dans le respect de la casse.</p> </td> 
   </tr> 
   <tr> 
    <td>[!UICONTROL Multiline] </td> 
@@ -264,7 +264,7 @@ Utilisez ces informations si l’analyseur de texte échoue à produire une sort
 
 Exemple :
 
-Le module doit analyser le type de fichier d’un document de fichier « filename.docx », et l’extension du nom de fichier varie de DOCX à PDF et à CSV.
+Le module doit analyser le type de fichier d’un document de fichier « filename.docx » et l’extension du nom de fichier varie de DOCX à PDF et à CSV.
 
 L’expression à utiliser dans ce cas est [!DNL \..+].
 
@@ -278,15 +278,15 @@ Cela est dû au fait que la valeur « i » indique uniquement le nombre de cor
 
 ![Correspondance](/help/workfront-fusion/references/apps-and-modules/assets/text-parser-matches-350x355.png)
 
-Pour obtenir les valeurs correspondantes dont vous avez besoin pour ajouter des crochets à la partie que vous souhaitez analyser (par exemple, pour extraire de « filename.docx » - « docx » uniquement), alors, selon l&#39;expression regex que nous utilisons pour ce scénario, les crochets doivent être appliqués sur \(.+)
+Pour pouvoir obtenir les valeurs de correspondance dont vous avez besoin pour ajouter des crochets à la partie que vous souhaitez analyser (par exemple, pour extraire de « filename.docx » - « docx » uniquement), alors, selon l’expression regex que nous utilisons pour ce scénario, les crochets doivent être appliqués sur \(.+)
 
 Cela capture « docx », le place dans un groupe et ignore « . » .
 
-![Obtenir les correspondances](/help/workfront-fusion/references/apps-and-modules/assets/text-parser-get-matches-350x592.png)
+![Obtenir des correspondances](/help/workfront-fusion/references/apps-and-modules/assets/text-parser-get-matches-350x592.png)
 
 Dans la sortie affichée dans l’image ci-dessous, le groupe de capture correspondra à n’importe quel caractère (sauf pour les terminaisons de ligne).
 
-![Output](/help/workfront-fusion/references/apps-and-modules/assets/text-parser-output-350x389.png)
+![Sortie](/help/workfront-fusion/references/apps-and-modules/assets/text-parser-output-350x389.png)
 
 Une autre solution qui intègre également l’expression régulière consiste à utiliser la fonction Remplacer.
 
