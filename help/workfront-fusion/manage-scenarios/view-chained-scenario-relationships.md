@@ -10,26 +10,18 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: cc160f0e8c2465b4f102b6d1755088335b2a9fe5
+source-git-commit: c2d18c84c10ee46bc67e41cd11bb04f0d58acd75
 workflow-type: tm+mt
-source-wordcount: '554'
-ht-degree: 18%
+source-wordcount: '482'
+ht-degree: 21%
 ---
 # Afficher et gérer les relations de scénario chaîné
 
->[!IMPORTANT]
->
->Cette fonctionnalité est disponible dans Beta et n’est pas recommandée pour les workflows de production critiques. En tant que fonctionnalité Beta, le comportement peut changer et les cas Edge peuvent ne pas être entièrement gérés.
->
->Pour les intégrations stables, envisagez de déclencher un second scénario par le biais d’un webhook à l’aide d’un module de requête HTTP . Ce modèle utilise des primitives entièrement prises en charge et donne à chaque scénario un contrôle d’exécution indépendant.
->
->Si vous choisissez d’utiliser des scénarios enchaînés, consultez [Enchaîner plusieurs scénarios ensemble](/help/workfront-fusion/create-scenarios/plan-a-scenario/chain-scenarios.md) pour obtenir des conseils de conception.
-
 Vous pouvez mapper les relations entre les scénarios parents et enfants. Vous pouvez également utiliser la carte pour accéder à différents scénarios de la chaîne.
 
-Pour plus d’informations sur les scénarios chaînés, voir [Enchaîner plusieurs scénarios](/help/workfront-fusion/create-scenarios/plan-a-scenario/chain-scenarios.md).
+Pour plus d&#39;informations sur les scénarios chaînés, voir [Enchaîner plusieurs scénarios ensemble](/help/workfront-fusion/create-scenarios/plan-a-scenario/chain-scenarios.md).
 
-Pour plus d&#39;informations sur la configuration des scénarios chaînés, voir [Modules de chaîne](/help/workfront-fusion/references/apps-and-modules/tools-and-transformers/chain-modules.md)
+Pour plus d&#39;informations sur la configuration des scénarios chaînés, voir [Chaîner les modules](/help/workfront-fusion/references/apps-and-modules/tools-and-transformers/chain-modules.md)
 
 ## Conditions d’accès
 
@@ -70,7 +62,7 @@ Pour afficher la carte des relations pour un scénario chaîné :
 
    Ou
 
-   Si vous travaillez sur le scénario dans l’éditeur de scénarios, cliquez sur la flèche de gauche ![flèche de modification de sortie](/help/workfront-fusion/manage-scenarios/assets/new-exit-editing-arrow.png) près du coin supérieur gauche de la fenêtre.
+   Si vous travaillez sur le scénario dans l’éditeur de scénarios, cliquez sur la flèche de gauche ![Flèche de modification de sortie](/help/workfront-fusion/manage-scenarios/assets/new-exit-editing-arrow.png) près du coin supérieur gauche de la fenêtre.
 
 1. Cliquez sur l’onglet **Relations**.
 
