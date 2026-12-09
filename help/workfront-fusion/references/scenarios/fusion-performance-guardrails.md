@@ -11,10 +11,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: c2d18c84c10ee46bc67e41cd11bb04f0d58acd75
 workflow-type: tm+mt
-source-wordcount: '1445'
-ht-degree: 72%
+source-wordcount: '1366'
+ht-degree: 76%
 ---
 # Mécanismes de sécurisation des performances de Fusion
 
@@ -34,7 +34,7 @@ L’automatisation du travail exige un traitement rapide, c’est pourquoi Adobe
   >
   > Bien que le chaînage permette aux workflows de s’exécuter au-delà de 40 minutes, cela doit être considéré comme un signal de risque de conception, et non comme une solution prise en charge. Les scénarios parents qui s’étendent sur plusieurs scénarios enfants à exécution longue n’ont pas de limite de délai d’expiration globale. Si un scénario enfant se bloque ou rencontre un problème de plateforme, le parent attend indéfiniment sans erreur et sans récupération automatique.
   >
-  > Si la conception de votre scénario nécessite un chaînage pour éviter la limite de 40 minutes, passez en revue votre architecture avant le déploiement en production. Voir [Enchaînement de plusieurs scénarios](https://experienceleague.adobe.com/fr/docs/workfront-fusion/using/create-scenarios/plan-a-scenario/chain-scenarios) pour obtenir des conseils de conception.
+  > Si la conception de votre scénario nécessite un chaînage pour éviter la limite de 40 minutes, passez en revue votre architecture avant le déploiement en production. Voir [Enchaîner plusieurs scénarios](https://experienceleague.adobe.com/fr/docs/workfront-fusion/using/create-scenarios/plan-a-scenario/chain-scenarios) pour obtenir des conseils de conception.
 * La taille maximale d’un plan directeur de scénario est de **5 Mo**, mais nous recommandons de ne pas dépasser **3 Mo** pour la taille du scénario.
 
   Les modules d’application qui créent ou mettent à jour des données avec un grand nombre de champs peuvent générer des plans directeurs très volumineux.
@@ -44,14 +44,6 @@ L’automatisation du travail exige un traitement rapide, c’est pourquoi Adobe
 
 * Bien qu’il n’y ait pas de limite pour le nombre de modules dans un scénario, les scénarios comportant plus de 150 modules ont une incidence négative sur les performances de votre système Workfront Fusion. Pour cette raison, il est déconseillé de créer des scénarios comportant plus de 150 modules.
 * Les noms de scénario ne peuvent pas comporter plus de 120 caractères.
-
-## Scénarios chaînés
-
-* La fonctionnalité de chaînage de scénarios est disponible dans Beta et n’est pas recommandée pour les workflows critiques. En tant que fonctionnalité Beta, le comportement peut changer et les cas Edge peuvent ne pas être entièrement gérés.
-
-  Pour des intégrations stables, envisagez de déclencher un second scénario par le biais d’un webhook à l’aide d’un module de requête HTTP. Ce modèle utilise des primitives entièrement prises en charge et donne à chaque scénario un contrôle d’exécution indépendant.
-
-  Si vous choisissez d’utiliser des scénarios enchaînés, consultez les conseils de conception et les contraintes dans l’article [Enchaîner plusieurs scénarios ensemble](/help/workfront-fusion/create-scenarios/plan-a-scenario/chain-scenarios.md).
 
 ## Opérations
 
@@ -81,7 +73,7 @@ Pour plus d’informations, consultez [Utiliser des fichiers volumineux](/help/w
 * La taille maximale par défaut d’un payload est de **5 Mo**.
 * Les webhooks sont limités à **100 demandes par seconde**. Lorsque cette limite est atteinte, Workfront Fusion envoie un statut 429 ([!UICONTROL Trop de demandes]).
 * Workfront Fusion stocke les payloads de webhook pendant 30 jours. L’accès à un payload de webhook plus de 30 jours après sa réception entraîne l’erreur « [!UICONTROL Échec de la lecture du fichier à partir de l’enregistrement.] »
-* La file d’attente d’un webhook peut contenir jusqu’à 100 000 **d’événements** file d’attente. La file d’attente se remplit lorsqu’un scénario qui utilise le webhook est désactivé ou configuré pour s’exécuter selon un planning plutôt qu’instantanément. Lorsque la file d’attente atteint 100 000 événements, les nouveaux événements sont rejetés avec une erreur « La file d’attente est pleine » et un code d’état 400.
+* La file d’attente d’un webhook peut contenir jusqu’à **100 000** événements en file d’attente. La file d’attente se remplit lorsqu’un scénario qui utilise le webhook est désactivé ou configuré pour s’exécuter selon un planning plutôt qu’instantanément. Lorsque la file d’attente atteint 100 000 événements, les nouveaux événements sont rejetés avec une erreur « La file d’attente est pleine » et un code d’état 400.
 
   Pour les événements Workfront et Planning, si la file d’attente reste pleine pendant une période prolongée, l’abonnement à l’événement est désactivé, puis figé, et Workfront Fusion cesse de recevoir les événements pour cet abonnement.
 
