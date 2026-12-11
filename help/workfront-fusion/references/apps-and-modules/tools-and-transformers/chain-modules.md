@@ -11,9 +11,9 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: c2d18c84c10ee46bc67e41cd11bb04f0d58acd75
+source-git-commit: d42b8322e18353d4e0e8313b112880e36e29ab1b
 workflow-type: tm+mt
-source-wordcount: '858'
+source-wordcount: '823'
 ht-degree: 11%
 ---
 # Modules de chaîne
@@ -89,12 +89,10 @@ Ce module se trouve dans le scénario parent. Les champs reflètent la structure
 >[!IMPORTANT]
 >
 > Examinez les points suivants avant de configurer ce module dans un scénario de production :
->
-> * **N&#39;activez pas le déclencheur de validation en dernier** sur ce scénario lorsque les options Fire and Forget sont désactivées. Le dernier déclencheur de validation relance le scénario lorsqu’il se suspend en attendant une réponse enfant, créant une boucle de reprise illimitée.
 > * **Soyez prudent lorsque vous placez ce module dans un itérateur.** L’envoi d’un scénario enfant pour chaque élément dans un grand itérateur crée une charge de plateforme importante. Envisagez d’intégrer la logique du scénario enfant ou de pré-calculer les recherches partagées en dehors de l’itérateur.
 > * **Déclencher et oublier** signifie que le parent n&#39;a aucune visibilité sur l&#39;exécution ou le succès de l&#39;enfant. À utiliser uniquement lorsque les échecs enfants sont surveillés indépendamment.
 >
-> Pour obtenir des conseils de conception complets, consultez [Enchaînement de plusieurs scénarios](https://experienceleague.adobe.com/fr/docs/workfront-fusion/using/create-scenarios/plan-a-scenario/chain-scenarios).
+> Pour obtenir des conseils de conception complets, consultez [Enchaînement de plusieurs scénarios](https://experienceleague.adobe.com/en/docs/workfront-fusion/using/create-scenarios/plan-a-scenario/chain-scenarios).
 
 >[!NOTE]
 >
