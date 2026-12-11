@@ -75,7 +75,7 @@ Pour utiliser un webhook afin de connecter une application à Workfront Fusion, 
 
 >[!NOTE]
 >
->**L’authentification de la clé API est désormais le type d’autorisation par défaut** pour les nouveaux Webhooks. Auparavant, aucune autorisation n’était présélectionnée. Vous pouvez toujours choisir un autre type d’autorisation pour un webhook, ou sélectionner la valeur vide sans autorisation.
+>**L’authentification de la clé API est désormais le type d’autorisation par défaut** pour les nouveaux webhooks. Auparavant, aucune autorisation n’était présélectionnée. Vous pouvez toujours choisir un autre type d’autorisation pour un webhook, ou sélectionner la valeur vide sans autorisation.
 
 * [Configuration d’un webhook](#configure-a-webhook)
 * [Configurer la structure de données du webhook](#configure-the-webhook-s-data-structure)
@@ -92,9 +92,9 @@ Pour utiliser un webhook afin de connecter une application à Workfront Fusion, 
 
 Avec mTLS, vous fournissez un certificat client et une clé privée. Fusion utilise le certificat et la clé pour s’authentifier auprès du service de destination lors de l’appel du webhook. Cette authentification bidirectionnelle permet à votre Webhook d’être plus sécurisé que l’authentification de base.
 
-Pour plus d’informations sur le protocole mTLS, consultez la section [Présentation du protocole Mutual TLS](/help/workfront-fusion/references/apps-and-modules/universal-connectors/use-mtls-in-http-modules.md#mutual-tls-overview) dans l’article Utilisation de mTLS dans les modules HTTP.
+Pour plus d’informations sur le protocole mTLS, consultez [Présentation du protocole Mutual TLS](/help/workfront-fusion/references/apps-and-modules/universal-connectors/use-mtls-in-http-modules.md#mutual-tls-overview) dans l’article Utilisation du protocole mTLS dans les modules HTTP.
 
-1. Ajoutez le module de déclenchement instantané **[!UICONTROL Webhooks]** > **[!UICONTROL Custom Webhook]** à votre scénario.
+1. Ajoutez le module de déclenchement instantané **[!UICONTROL Webhooks]** > **[!UICONTROL Webhook personnalisé]** à votre scénario.
 
 1. Cliquez sur **[!UICONTROL Ajouter]** en regard du champ Webhook et donnez un nom au nouveau webhook.
 1. (Facultatif) Cliquez sur **[!UICONTROL Paramètres avancés]**.
@@ -103,8 +103,8 @@ Pour plus d’informations sur le protocole mTLS, consultez la section [Présent
 
    Ce champ accepte les modèles suivants :
 
-   * Nom d’hôte exact : `app.example.com`
-   * Sous-domaine de caractères génériques : `*.example.com`
+   * Nom d&#39;hôte exact : `app.example.com`
+   * Sous-domaine avec caractère générique : `*.example.com`
    * Qualifié pour le schéma : ` https://app.example.com` ou `https://*.example.com`
 1. Si vous souhaitez valider les données entrantes, dans le champ **Structure de données**, sélectionnez ou ajoutez la structure de données à utiliser.
 
@@ -112,14 +112,14 @@ Pour plus d’informations sur le protocole mTLS, consultez la section [Présent
 1. Dans le champ **Type d’autorisation**, sélectionnez **[!UICONTROL Certificat client]**.
 1. Dans le champ **Informations d’identification**, sélectionnez les informations d’identification à utiliser pour l’autorisation ou ajoutez de nouvelles informations d’identification.
 1. (Conditionnel) Pour ajouter des informations d’identification :
-   1. Cliquez sur **Ajouter**
+   1. Cliquez Sur **Ajouter**
    1. Saisir un nom pour la nouvelle clé d’identification
    1. Dans le champ **Certificat**, collez votre certificat.
    1. Dans le champ **Clé privée**, collez votre clé privée.
 
       >[!TIP]
       >
-      >Si vous devez extraire le certificat ou la clé privée d’un fichier combiné, cliquez sur **Extraire** en regard de ce champ, sélectionnez l’élément que vous extrayez et fournissez le fichier et le mot de passe.
+      >Si vous devez extraire le certificat ou la clé privée d&#39;un fichier combiné, cliquez sur **Extraire** en regard de ce champ, sélectionnez ce que vous extrayez et fournissez le fichier et le mot de passe.
    1. Cliquez sur **Créer une clé**.
    1. De retour dans le panneau webhook, dans le champ **Informations d’identification**, sélectionnez la nouvelle clé.
 1. Activez d’autres paramètres selon vos besoins.
@@ -131,7 +131,7 @@ Une fois que vous avez créé un webhook, une URL unique s’affiche. Il s’agi
 
 L’authentification de base utilise un nom d’utilisateur et un mot de passe pour vous authentifier auprès du service auquel vous vous connectez.
 
-1. Ajoutez le module de déclenchement instantané **[!UICONTROL Webhooks]** > **[!UICONTROL Custom Webhook]** à votre scénario.
+1. Ajoutez le module de déclenchement instantané **[!UICONTROL Webhooks]** > **[!UICONTROL Webhook personnalisé]** à votre scénario.
 
 1. Cliquez sur **[!UICONTROL Ajouter]** en regard du champ Webhook et donnez un nom au nouveau webhook.
 1. (Facultatif) Cliquez sur **[!UICONTROL Paramètres avancés]**.
@@ -140,14 +140,14 @@ L’authentification de base utilise un nom d’utilisateur et un mot de passe p
 
    Ce champ accepte les modèles suivants :
 
-   * Nom d’hôte exact : `app.example.com`
-   * Sous-domaine de caractères génériques : `*.example.com`
+   * Nom d&#39;hôte exact : `app.example.com`
+   * Sous-domaine avec caractère générique : `*.example.com`
    * Qualifié pour le schéma : ` https://app.example.com` ou `https://*.example.com`
 1. Si vous souhaitez valider les données entrantes, dans le champ **Structure de données**, sélectionnez ou ajoutez la structure de données à utiliser.
 
    Pour plus d’informations sur les structures de données, voir [Structures de données](/help/workfront-fusion/references/mapping-panel/data-types/data-structures.md).
 1. Dans le champ **Type d’autorisation**, sélectionnez **[!UICONTROL Authentification de base]**.
-1. Dans le champ **Informations d’identification** , saisissez les informations d’identification à utiliser pour l’autorisation. Pour entrer des informations d&#39;identification, cliquez sur **Ajouter** et entrez le nom d&#39;utilisateur et le mot de passe pour l&#39;authentification de base.
+1. Dans le champ **Informations d’identification**, saisissez les informations d’identification à utiliser pour l’autorisation. Pour entrer les informations d&#39;identification, cliquez sur **Ajouter** et entrez le nom d&#39;utilisateur et le mot de passe pour l&#39;authentification de base.
 1. Activez d’autres paramètres selon vos besoins.
 1. Cliquez sur **[!UICONTROL Enregistrer]**.
 
@@ -161,7 +161,7 @@ Une fois que vous avez créé un webhook, une URL unique s’affiche. Il s’agi
 
 L’authentification Adobe Identity Management System (IMS) utilise les informations d’identification Adobe IMS de votre organisation pour s’authentifier auprès du service auquel vous vous connectez.
 
-1. Ajoutez le module de déclenchement instantané **[!UICONTROL Webhooks]** > **[!UICONTROL Custom Webhook]** à votre scénario.
+1. Ajoutez le module de déclenchement instantané **[!UICONTROL Webhooks]** > **[!UICONTROL Webhook personnalisé]** à votre scénario.
 
 1. Cliquez sur **[!UICONTROL Ajouter]** en regard du champ Webhook et donnez un nom au nouveau webhook.
 1. (Facultatif) Cliquez sur **[!UICONTROL Paramètres avancés]**.
@@ -170,8 +170,8 @@ L’authentification Adobe Identity Management System (IMS) utilise les informat
 
    Ce champ accepte les modèles suivants :
 
-   * Nom d’hôte exact : `app.example.com`
-   * Sous-domaine de caractères génériques : `*.example.com`
+   * Nom d&#39;hôte exact : `app.example.com`
+   * Sous-domaine avec caractère générique : `*.example.com`
    * Qualifié pour le schéma : ` https://app.example.com` ou `https://*.example.com`
 1. Si vous souhaitez valider les données entrantes, dans le champ **Structure de données**, sélectionnez ou ajoutez la structure de données à utiliser.
 
@@ -179,7 +179,7 @@ L’authentification Adobe Identity Management System (IMS) utilise les informat
 1. Dans le champ **Type d’autorisation**, sélectionnez **Adobe IMS (jeton porteur dans l’en-tête d’autorisation)**.
 1. (Facultatif) Dans le champ **Clients autorisés**, saisissez une liste séparée par des virgules d’ID client autorisés à appeler ce webhook. Laissez ce paramètre vide pour accepter tout client dont le jeton est validement signé par l’émetteur et l’audience de confiance.
 1. (Facultatif) Dans le champ **Utilisateurs autorisés**, saisissez une liste séparée par des virgules d’ID utilisateur autorisés à appeler ce webhook. Laissez ce paramètre vide pour autoriser n’importe quel utilisateur.
-1. (Facultatif) Dans le champ **Portées obligatoires** saisissez une liste de portées séparées par des virgules qui doivent être présentes dans la revendication de `scope` du jeton. Laissez ce champ vide pour ignorer la vérification de la portée.
+1. (Facultatif) Dans le champ **Portées obligatoires**, saisissez une liste de portées séparées par des virgules qui doivent être présentes dans la revendication `scope` du jeton. Laissez ce champ vide pour ignorer la vérification de la portée.
 1. Activez d’autres paramètres selon vos besoins.
 1. Cliquez sur **[!UICONTROL Enregistrer]**.
 
@@ -193,7 +193,7 @@ Une fois que vous avez créé un webhook, une URL unique s’affiche. Il s’agi
 
 L’authentification par clé API protège un point d’entrée webhook avec une seule clé, envoyée en tant qu’en-tête de requête ou paramètre de requête. Il s’agit du type d’autorisation par défaut pour les nouveaux Webhooks.
 
-1. Ajoutez le module de déclenchement instantané **[!UICONTROL Webhooks]** > **[!UICONTROL Custom Webhook]** à votre scénario.
+1. Ajoutez le module de déclenchement instantané **[!UICONTROL Webhooks]** > **[!UICONTROL Webhook personnalisé]** à votre scénario.
 
 1. Cliquez sur **[!UICONTROL Ajouter]** en regard du champ Webhook et donnez un nom au nouveau webhook.
 1. (Facultatif) Cliquez sur **[!UICONTROL Paramètres avancés]**.
@@ -202,18 +202,18 @@ L’authentification par clé API protège un point d’entrée webhook avec une
 
    Ce champ accepte les modèles suivants :
 
-   * Nom d’hôte exact : `app.example.com`
-   * Sous-domaine de caractères génériques : `*.example.com`
+   * Nom d&#39;hôte exact : `app.example.com`
+   * Sous-domaine avec caractère générique : `*.example.com`
    * Qualifié pour le schéma : ` https://app.example.com` ou `https://*.example.com`
 1. Si vous souhaitez valider les données entrantes, dans le champ **Structure de données**, sélectionnez ou ajoutez la structure de données à utiliser.
 
    Pour plus d’informations sur les structures de données, voir [Structures de données](/help/workfront-fusion/references/mapping-panel/data-types/data-structures.md).
-1. Dans le champ **Type d’autorisation**, sélectionnez **[!UICONTROL Authentification de la clé API]** s’il n’est pas déjà sélectionné.
+1. Dans le champ **Type d’autorisation**, sélectionnez **[!UICONTROL Authentification de la clé API]** si elle n’est pas déjà sélectionnée.
 1. Dans le champ **Clé**, sélectionnez la clé API à utiliser pour l’autorisation, ou ajoutez une nouvelle clé API en cliquant sur **Ajouter** et en saisissant de nouvelles informations d’identification :
    1. Saisissez un nom pour la nouvelle clé d’identification.
    1. Dans le champ **Clé**, saisissez la valeur de clé avec laquelle vous souhaitez vous authentifier. Utilisez l’icône en forme d’œil en regard du champ pour l’afficher ou le masquer lors de la saisie.
    1. Dans le champ **Emplacement de la clé API**, indiquez si la clé est envoyée dans l’en-tête ou en tant que paramètre de requête.
-   1. Dans le champ **Nom du paramètre de la clé API**, saisissez le nom du paramètre d’en-tête ou de requête sous lequel la clé est envoyée, par exemple `X-API-Key`.
+   1. Dans le champ **Nom du paramètre de la clé API**, saisissez l’en-tête ou le nom du paramètre de requête sous lequel la clé est envoyée, par exemple `X-API-Key`.
    1. Cliquez sur **Créer une clé**.
    1. De retour dans le panneau webhook, dans le champ **Informations d’identification**, sélectionnez la nouvelle clé.
 1. Activez d’autres paramètres selon vos besoins.
@@ -229,7 +229,7 @@ Une fois que vous avez créé un webhook, une URL unique s’affiche. Il s’agi
 
 L’authentification de signature HMAC valide que les requêtes entrantes ont été signées avec un secret de signature partagé, ce qui protège contre la falsification et les appels mystifiés sans envoyer le secret lui-même à chaque requête.
 
-1. Ajoutez le module de déclenchement instantané **[!UICONTROL Webhooks]** > **[!UICONTROL Custom Webhook]** à votre scénario.
+1. Ajoutez le module de déclenchement instantané **[!UICONTROL Webhooks]** > **[!UICONTROL Webhook personnalisé]** à votre scénario.
 
 1. Cliquez sur **[!UICONTROL Ajouter]** en regard du champ Webhook et donnez un nom au nouveau webhook.
 1. (Facultatif) Cliquez sur **[!UICONTROL Paramètres avancés]**.
@@ -238,8 +238,8 @@ L’authentification de signature HMAC valide que les requêtes entrantes ont é
 
    Ce champ accepte les modèles suivants :
 
-   * Nom d’hôte exact : `app.example.com`
-   * Sous-domaine de caractères génériques : `*.example.com`
+   * Nom d&#39;hôte exact : `app.example.com`
+   * Sous-domaine avec caractère générique : `*.example.com`
    * Qualifié pour le schéma : ` https://app.example.com` ou `https://*.example.com`
 1. Si vous souhaitez valider les données entrantes, dans le champ **Structure de données**, sélectionnez ou ajoutez la structure de données à utiliser.
 
@@ -251,7 +251,7 @@ L’authentification de signature HMAC valide que les requêtes entrantes ont é
    1. Dans le champ **Algorithme**, sélectionnez l’algorithme de hachage à utiliser, par exemple SHA-256.
    1. Dans le champ **En-tête de signature**, saisissez le nom de l’en-tête à partir duquel la signature est lue, par exemple `x-fusion-signature-256`.
    1. Dans le champ **Encodage de la signature**, sélectionnez l’encodage de la valeur de signature, par exemple Hexadécimal.
-   1. (Facultatif) Dans le champ **Préfixe de signature** saisissez un préfixe si la valeur de signature doit comporter un préfixe, par exemple `sha256=`.
+   1. (Facultatif) Dans le champ **Préfixe de signature**, saisissez un préfixe si la valeur de signature doit comporter un préfixe, par exemple `sha256=`.
    1. Cliquez sur **Créer une clé**.
    1. De retour dans le panneau webhook, dans le champ **Informations d’identification**, sélectionnez la nouvelle clé.
 1. Activez d’autres paramètres selon vos besoins.
@@ -267,7 +267,7 @@ Une fois que vous avez créé un webhook, une URL unique s’affiche. Il s’agi
 
 Pour reconnaître la structure des données de la payload entrante, Workfront Fusion analyse les exemples de données que vous envoyez à l’adresse affichée. Vous pouvez fournir les données d’exemples en effectuant une modification dans le service ou l’application qui fera que ce service ou cette application appellera le webhook. Vous pouvez par exemple supprimer un fichier.
 
-Vous pouvez également envoyer les données d’exemple via le module [!UICONTROL HTTP] > [!UICONTROL Effectuer une requête] :
+Vous pouvez également envoyer les données d’exemple via le module [!UICONTROL HTTP] > [!UICONTROL Envoyer une requête] :
 
 1. Créez un scénario à l’aide du module **[!UICONTROL HTTP]** > **[!UICONTROL Effectuer une requête]**.
 
@@ -300,7 +300,7 @@ Vous pouvez également envoyer les données d’exemple via le module [!UICONTRO
     </tbody> 
    </table>
 
-   ![Nouvelle configuration de scénario](/help/workfront-fusion/references/apps-and-modules/assets/new-scenario-set-up-like-this-350x446.png)
+   ![Nouvelle configuration du scénario](/help/workfront-fusion/references/apps-and-modules/assets/new-scenario-set-up-like-this-350x446.png)
 
 1. Ouvrez le scénario à l’aide du module [!UICONTROL Webhooks] dans un onglet ou une fenêtre de navigateur distinct.
 1. Dans le module Webhooks, cliquez sur **[!UICONTROL Redéfinir la structure de données]**.
@@ -312,7 +312,7 @@ Vous pouvez également envoyer les données d’exemple via le module [!UICONTRO
 
    Le message « [!UICONTROL Déterminée avec succès] » signifie que le module a déterminé la structure de données avec succès.
 
-   ![Déterminé avec succès](/help/workfront-fusion/references/apps-and-modules/assets/successfully-determined-350x175.png)
+   ![Déterminé](/help/workfront-fusion/references/apps-and-modules/assets/successfully-determined-350x175.png)
 
 1. Cliquez sur **[!UICONTROL OK]** pour enregistrer la structure de données.
 
@@ -423,7 +423,7 @@ Vous pouvez extraire une valeur d’en-tête spécifique avec la combinaison des
 >
 >![Configurer un filtre](/help/workfront-fusion/references/apps-and-modules/assets/set-up-a-filter-350x169.png)
 >
->Pour plus d’informations sur l’obtention d’un élément d’un tableau avec une clé donnée, consultez [Mappage d’un élément d’un tableau avec une clé donnée](/help/workfront-fusion/create-scenarios/map-data/map-an-array.md#map-an-arrays-element-with-a-given-key) dans l’article Mappage d’un tableau.
+>Pour plus d&#39;informations sur l&#39;obtention d&#39;un élément d&#39;un tableau avec une clé donnée, consultez [Mapper un élément d&#39;un tableau avec une clé donnée](/help/workfront-fusion/create-scenarios/map-data/map-an-array.md#map-an-arrays-element-with-a-given-key) dans l&#39;article Mapper un tableau.
 
 ## Répondre aux webhooks
 
@@ -491,7 +491,7 @@ Le délai d’attente pour l’envoi d’une réponse est de 5 minutes. Si la r�
 >&gt; </tbody> 
 >&gt;</table>
 >
->![En-têtes personnalisés &#x200B;](/help/workfront-fusion/references/apps-and-modules/assets/custom-headers-350x235.png)
+>![En-têtes personnalisés](/help/workfront-fusion/references/apps-and-modules/assets/custom-headers-350x235.png)
 >
 >Cette opération génère une réponse HTML qui s’affiche dans un navigateur web :
 >
@@ -522,7 +522,7 @@ Le délai d’attente pour l’envoi d’une réponse est de 5 minutes. Si la r�
 >&gt; </tbody> 
 >&gt;</table>
 >
->![Réponse du Webhook](/help/workfront-fusion/references/apps-and-modules/assets/webhook-response-350x279.png)
+>![Réponse Webhook](/help/workfront-fusion/references/apps-and-modules/assets/webhook-response-350x279.png)
 
 ## Désactivation de webhook
 

@@ -78,31 +78,31 @@ Ce module génère un jeton JWT en fonction de l’algorithme sélectionné.
  <tbody> 
   <tr> 
    <td role="rowheader">[!UICONTROL Algorithm]</td> 
-   <td> <p>Sélectionnez l’algorithme avec lequel vous souhaitez générer le jeton JWT.</p> <ul>
-   <li><b></b> : HMAC à l’aide de l’algorithme de hachage SHA-256</li>
-   <li><b></b> : HMAC à l’aide de l’algorithme de hachage SHA-384</li>
-   <li><b></b> : HMAC à l’aide de l’algorithme de hachage SHA-512</li>
-   <li><b></b> : RSASSA-PKCS1-v1_5 avec l’algorithme de hachage SHA-256</li>
-   <li><b></b> : RSASSA-PKCS1-v1_5 avec l’algorithme de hachage SHA-384</li>
-   <li><b></b> : RSASSA-PKCS1-v1_5 avec l’algorithme de hachage SHA-512</li>
-   <li><b></b> : RSASSA-PSS utilisant l’algorithme de hachage SHA-256 (uniquement pour le nœud ^6.12.0 OU &gt;=8.0.0)</li>
-   <li><b></b> : RSASSA-PSS utilisant l’algorithme de hachage SHA-384 (uniquement pour le nœud ^6.12.0 OU &gt;=8.0.0)</li>
-   <li><b></b> : RSASSA-PSS utilisant l’algorithme de hachage SHA-512 (uniquement pour le nœud ^6.12.0 OU &gt;=8.0.0)</li>
-   <li><b></b> : ECDSA utilisant la courbe P-256 et l’algorithme de hachage SHA-256</li>
-   <li><b></b> : ECDSA utilisant la courbe P-384 et l’algorithme de hachage SHA-384</li>
-   <li><b></b> : ECDSA utilisant la courbe P-521 et l’algorithme de hachage SHA-512</li>
+   <td> <p>Algorithme de Select avec lequel vous souhaitez générer le jeton JWT.</p> <ul>
+   <li><b>HS256</b> : HMAC utilisant l’algorithme de hachage SHA-256</li>
+   <li><b>HS384</b> : HMAC utilisant l’algorithme de hachage SHA-384</li>
+   <li><b>HS512</b> : HMAC utilisant l’algorithme de hachage SHA-512</li>
+   <li><b>RS256</b> : RSASSA-PKCS1-v1_5 avec l’algorithme de hachage SHA-256</li>
+   <li><b>RS384</b> : RSASSA-PKCS1-v1_5 avec l’algorithme de hachage SHA-384</li>
+   <li><b>RS512</b> : RSASSA-PKCS1-v1_5 avec l’algorithme de hachage SHA-512</li>
+   <li><b>PS256</b> : RSASSA-PSS utilisant l’algorithme de hachage SHA-256 (uniquement pour le nœud ^6.12.0 OU &gt;=8.0.0)</li>
+   <li><b>PS384</b> : RSASSA-PSS utilisant l’algorithme de hachage SHA-384 (uniquement pour le nœud ^6.12.0 OU &gt;=8.0.0)</li>
+   <li><b>PS512</b> : RSASSA-PSS utilisant l’algorithme de hachage SHA-512 (uniquement pour le nœud ^6.12.0 OU &gt;=8.0.0)</li>
+   <li><b>ES256</b> : ECDSA utilisant la courbe P-256 et l’algorithme de hachage SHA-256</li>
+   <li><b>ES384</b> : ECDSA utilisant la courbe P-384 et l’algorithme de hachage SHA-384</li>
+   <li><b>ES512</b> : ECDSA utilisant la courbe P-521 et l’algorithme de hachage SHA-512</li>
    </ul></td> 
   </tr> 
   <tr> 
    <td role="rowheader">[!UICONTROL Payload] </td> 
-   <td> <p>Pour chaque élément de payload à ajouter, cliquez sur <b>Ajouter un élément</b> et saisissez la clé et la valeur de l’élément.</p> </td> 
+   <td> <p>Pour chaque élément de payload que vous souhaitez ajouter, cliquez sur <b>Ajouter un élément</b> et saisissez la clé et la valeur de l’élément.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">[!UICONTROL Options] </td> 
-   <td> <p>Pour chaque élément d’option que vous souhaitez ajouter, cliquez sur <b>Ajouter un élément</b> et saisissez la clé et la valeur de l’élément.</p> <p>Les clés suivantes sont disponibles :
+   <td> <p>Pour chaque élément d'option que vous souhaitez ajouter, cliquez sur <b>Ajouter un élément</b> et saisissez la clé et la valeur de l'élément.</p> <p>Les clés suivantes sont disponibles :
    <ul>
    <li><b>algorithme</b> : (par défaut : RS256)</li>
-   <li><b>expiresIn</b> : exprimé en secondes ou sous la forme d’une chaîne décrivant une durée (par exemple, 2 jours, 10 heures, 7 j). Une valeur numérique est interprétée comme un nombre de secondes. Si vous utilisez une chaîne, veillez à indiquer les unités de temps (jours, heures, etc.), sinon l’unité de millisecondes est utilisée par défaut (120 équivaut à 120 ms).</li>
+   <li><b>expiresIn</b> : exprimé en secondes ou sous la forme d’une chaîne décrivant une période (par exemple, 2 jours, 10 h, 7 j). Une valeur numérique est interprétée comme un nombre de secondes. Si vous utilisez une chaîne, veillez à indiquer les unités de temps (jours, heures, etc.), sinon l’unité de millisecondes est utilisée par défaut (120 équivaut à 120 ms).</li>
    <li><b>notBefore</b> : exprimé en secondes ou sous la forme d’une chaîne décrivant une période (par exemple, 2 jours, 10 heures, 7 jours). Une valeur numérique est interprétée comme un nombre de secondes. Si vous utilisez une chaîne, veillez à indiquer les unités de temps (jours, heures, etc.), sinon l’unité de millisecondes est utilisée par défaut (120 équivaut à 120 ms).
 </li>
    <li><b>audience</b></li>

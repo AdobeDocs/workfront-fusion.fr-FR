@@ -11,9 +11,9 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: c2d18c84c10ee46bc67e41cd11bb04f0d58acd75
+source-git-commit: d42b8322e18353d4e0e8313b112880e36e29ab1b
 workflow-type: tm+mt
-source-wordcount: '1701'
+source-wordcount: '1652'
 ht-degree: 9%
 ---
 # Enchaîner plusieurs scénarios
@@ -115,10 +115,6 @@ Lors du chaînage de scénarios, suivez ces pratiques pour éviter la récursivi
 ### Utilisation de la gestion des erreurs pour garantir une réponse
 
 Comme le scénario parent attend une réponse du scénario enfant avant de pouvoir continuer, vous devez vous assurer que le scénario enfant est créé de sorte qu’il fournisse une réponse même s’il rencontre une erreur.
-
-### N’utilisez pas le paramètre « Dernier déclencheur de validation (CTL) »
-
-Il est déconseillé d’utiliser le paramètre de scénario « Dernier déclencheur de validation (CTL) » avec des scénarios chaînés. Si vous avez besoin d’un comportement de reprise sur un scénario qui utilise le chaînage, implémentez-le explicitement à l’aide d’un itinéraire de gestion des erreurs avec un nombre maximal de reprises défini.
 
 ### Profondeur d’imbrication limite
 
