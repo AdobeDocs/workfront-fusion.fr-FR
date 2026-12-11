@@ -4,7 +4,7 @@ description: Le module Adobe Workfront Fusion HTTP > Créer une requête JWT env
 author: Becky
 feature: Workfront Fusion
 exl-id: 2f8c0b0d-085a-4b49-b350-4fd4cca1d0a7
-TQID: 'https://experienceleague.adobe.com/fr'
+TQID: 'https://experienceleague.adobe.com/'
 product_v2:
   - id: c4a86a5d-6562-4fc6-aa00-bfa25833aed9
     internal-label: Workfront
@@ -19,11 +19,11 @@ workflow-type: tm+mt
 source-wordcount: '1437'
 ht-degree: 21%
 ---
-# [!UICONTROL HTTP] > [!UICONTROL Effectuer une requête JWT] module
+# [!UICONTROL HTTP] > [!UICONTROL Effectuer une requête JWT]
 
-Le module Adobe Workfront Fusion [!UICONTROL HTTP] > [!UICONTROL Effectuer une requête JWT] envoie une requête HTTP(S) à une URL et l’autorise avec un jeton JSON Web Token (JWT) que le module signe pour vous à chaque appel. La réponse est ensuite traitée de la même manière que dans le module standard [!UICONTROL HTTP] > [!UICONTROL Effectuer une requête].
+Le module Adobe Workfront Fusion [!UICONTROL HTTP] > [!UICONTROL Effectuer une requête JWT] envoie une requête HTTP(S) à une URL et l’autorise avec un jeton JSON Web Token (JWT) que le module signe pour vous à chaque appel. La réponse est ensuite traitée de la même manière que dans le module [!UICONTROL HTTP] > [!UICONTROL Envoyer une requête] standard.
 
-Ce module se comporte comme le module standard [!UICONTROL Effectuer une requête], avec une différence principale : il signe automatiquement un jeton JWT à partir des revendications que vous fournissez et l’ajoute à la requête, par défaut comme `Authorization: Bearer <token>`.
+Ce module se comporte comme le module standard [!UICONTROL Effectuer une requête], avec une différence principale : il signe automatiquement un jeton JWT à partir des revendications que vous fournissez et l’ajoute à la requête, par défaut en tant que `Authorization: Bearer <token>`.
 
 Utilisez ce module pour appeler toute API qui attend un JWT signé pour l’authentification, comme les services qui nécessitent un jeton porteur de courte durée signé avec un secret partagé (HMAC) ou une clé privée (RSA/ECDSA), sans créer le jeton lors d’une étape distincte.
 
@@ -94,7 +94,7 @@ Le module nécessite une connexion JWT. La connexion stocke le matériel de sign
      <tr>
       <td role="rowheader"><p>Algorithme</p></td>
       <td>
-       <p>Sélectionnez l’algorithme de signature de la connexion.</p>
+       <p>Select algorithme de signature de la connexion.</p>
        <ul>
         <li><code>HS256</code></li>
         <li><code>HS384</code></li>
@@ -116,7 +116,7 @@ Le module nécessite une connexion JWT. La connexion stocke le matériel de sign
       <td>
        <p>Saisissez la clé de signature.</p>
        <ul>
-        <li>Pour les algorithmes <code>HS*</code>, utilisez la chaîne secrète partagée .</li>
+        <li>Pour les algorithmes <code>HS*</code>, utilisez la chaîne secrète partagée.</li>
         <li>Pour les algorithmes <code>RS*</code>, <code>PS*</code> et <code>ES*</code>, utilisez la clé privée codée en PEM.</li>
        </ul>
       </td>
@@ -130,7 +130,7 @@ Le module nécessite une connexion JWT. La connexion stocke le matériel de sign
 >
 >Une connexion JWT se signe avec un seul algorithme. Si votre scénario nécessite plusieurs algorithmes de signature, créez une connexion distincte pour chaque algorithme. Cela correspond au comportement existant de l’application JWT autonome.
 
-## [!UICONTROL HTTP] > [!UICONTROL Effectuer une requête JWT] le module et ses champs
+## [!UICONTROL HTTP] > [!UICONTROL Effectuez un module de requête JWT] et ses champs
 
 Lorsque vous configurez le module [!UICONTROL HTTP] > [!UICONTROL Effectuer une requête JWT], Adobe Workfront Fusion affiche les champs répertoriés ci-dessous dans l’ordre dans lequel ils apparaissent dans l’interface utilisateur du module. Un titre en gras dans un module indique un champ obligatoire. Les champs marqués comme avancés sont masqués, sauf si vous sélectionnez **[!UICONTROL Afficher les paramètres avancés]**.
 
@@ -140,7 +140,7 @@ Lorsque vous configurez le module [!UICONTROL HTTP] > [!UICONTROL Effectuer une 
  <tbody>
   <tr>
    <td role="rowheader"><p>[!UICONTROL Connection]</p></td>
-   <td><p>Sélectionnez une connexion JWT existante ou créez-en une.</p></td>
+   <td><p>Select une connexion JWT existante ou créez-en une.</p></td>
   </tr>
   <tr>
    <td role="rowheader"><p>[!UICONTROL URL]</p></td>
@@ -216,7 +216,7 @@ Lorsque vous configurez le module [!UICONTROL HTTP] > [!UICONTROL Effectuer une 
   </tr>
   <tr>
    <td role="rowheader"><p>[!UICONTROL Header Name] (avancé)</p></td>
-   <td><p>Saisissez ou mappez le nom de l’en-tête de requête qui reçoit le jeton JWT signé. Par défaut : <code>Authorization</code>. Le nom de l’en-tête ne doit pas contenir de point (<code>.</code>), car les noms en pointillés sont rejetés et ne peuvent pas être masqués dans les journaux de requêtes.</p></td>
+   <td><p>Saisissez ou mappez le nom de l’en-tête de requête qui reçoit le jeton JWT signé. Par défaut : <code>Authorization</code>. Le nom de l'en-tête ne doit pas contenir de point (<code>.</code>), car les noms en pointillés sont rejetés et ne peuvent pas être masqués dans les journaux de requêtes.</p></td>
   </tr>
   <tr>
    <td role="rowheader"><p>[!UICONTROL Token Type] (avancé)</p></td>
@@ -227,11 +227,11 @@ Lorsque vous configurez le module [!UICONTROL HTTP] > [!UICONTROL Effectuer une 
 
 ## Création du jeton
 
-1. Le module collecte les revendications dans le champ [!UICONTROL &#x200B; Payload (revendications)] du JWT .
-1. Créances réservées telles que <code>exp</code><code>iat</code>, et <code>nbf</code> sont converties en valeurs NumericDate.
+1. Le module collecte les revendications dans le champ [!UICONTROL Payload du JWT (revendications)].
+1. Réclamations réservées telles que <code>exp</code>, <code>iat</code>, et <code>nbf</code> sont converties en valeurs NumericDate.
 1. Le module applique les [!UICONTROL options de signature] et signe le jeton à l’aide de l’algorithme de la connexion.
-1. Le jeton signé est placé dans l’en-tête de la requête défini par [!UICONTROL Nom de l’en-tête].
-1. Si le paramètre [!UICONTROL Type de jeton] est défini, le module ajoute le préfixe avant le jeton. Par exemple, <code>Bearer eyJ...</code>.
+1. Le jeton signé est placé dans l’en-tête de requête défini par [!UICONTROL Nom de l’en-tête].
+1. Si le [!UICONTROL Type de jeton] est défini, le module ajoute le préfixe avant le jeton. Par exemple, <code>Bearer eyJ...</code>.
 1. La requête est envoyée et la réponse est traitée de la même manière que le module standard [!UICONTROL HTTP] > [!UICONTROL Effectuer une requête].
 
 Le jeton signé est automatiquement masqué dans les journaux de débogage et d’erreur afin de ne jamais être exposé.
@@ -252,8 +252,8 @@ Le jeton signé est automatiquement masqué dans les journaux de débogage et d�
   - `iss` = `make-integration`
 - Options de signature :
   - `expiresIn` = `1h`
-- Nom de l’en-tête : `Authorization`
-- Type de jeton : `Bearer`
+- Nom De L’En-Tête : `Authorization`
+- Type De Jeton : `Bearer`
 
 ### Résultat
 
@@ -267,13 +267,13 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 
 ### Pourquoi mon jeton a-t-il expiré si rapidement ?
 
-Vous avez probablement saisi un nombre nu pour des `expiresIn` telles que `3600`. La bibliothèque `jsonwebtoken` interprète les nombres simples en millisecondes. Utilisez plutôt une chaîne unitaire telle que `"1h"` ou `"3600s"`.
+Vous avez probablement saisi un nombre nu pour `expiresIn`, tel que `3600`. La bibliothèque `jsonwebtoken` interprète les nombres simples en millisecondes. Utilisez plutôt une chaîne unitaire telle que `"1h"` ou `"3600s"`.
 
 ### Quand le jeton est-il créé ?
 
 Le module signe un nouveau JWT chaque fois qu’il s’exécute, et non lorsque vous créez la connexion. La connexion stocke uniquement le matériel de signature et l’algorithme, de sorte que les revendications telles que `iat` et `exp` reflètent le moment de l’exécution de ce module.
 
-Si la requête fait l’objet de nouvelles tentatives au cours de la même exécution de module, Fusion réutilise le même jeton signé pour ces nouvelles tentatives au lieu de signer un nouveau jeton pour chaque tentative. Pour cette raison, une valeur de `expiresIn` très courte peut expirer avant qu’une nouvelle tentative ne se produise et entraîner une nouvelle tentative d’envoi d’un jeton ayant déjà expiré. Pour éviter cela, utilisez une chaîne d’unité claire telle que `"1h"` ou `"3600s"` et évitez les durées de vie des jetons trop courtes.
+Si la requête fait l’objet de nouvelles tentatives au cours de la même exécution de module, Fusion réutilise le même jeton signé pour ces nouvelles tentatives au lieu de signer un nouveau jeton pour chaque tentative. Pour cette raison, une valeur `expiresIn` très courte peut expirer avant qu’une nouvelle tentative ne se produise et entraîner une nouvelle tentative d’envoi d’un jeton ayant déjà expiré. Pour éviter cela, utilisez une chaîne d’unité claire telle que `"1h"` ou `"3600s"` et évitez les durées de vie des jetons trop courtes.
 
 ### Puis-je modifier l’algorithme par demande ?
 
@@ -281,11 +281,11 @@ Non. L’algorithme est fixé par la connexion. Si vous avez besoin d’un autre
 
 ### Puis-je envoyer le jeton dans un en-tête personnalisé ?
 
-Oui. Définissez le champ [!UICONTROL &#x200B; Nom de l’en-tête &#x200B;] sur un nom personnalisé, mais il ne peut pas contenir de point (`.`).
+Oui. Définissez le champ [!UICONTROL Nom de l&#39;en-tête] sur un nom personnalisé, mais il ne peut pas contenir de point (`.`).
 
 ### Puis-je envoyer le jeton brut sans `Bearer` ?
 
-Oui. Laissez le champ [!UICONTROL Type de jeton] vide.
+Oui. Laissez le type de jeton [!UICONTROL vide].
 
 ### Le jeton est-il visible dans les journaux ?
 

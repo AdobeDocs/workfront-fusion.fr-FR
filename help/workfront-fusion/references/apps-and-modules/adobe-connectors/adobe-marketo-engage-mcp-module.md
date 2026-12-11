@@ -35,7 +35,7 @@ Le module MCP de Adobe Marketo Engage vous permet d’envoyer une invite en lang
 
 Ce connecteur est spécifiquement destiné au serveur MCP de Marketo Engage
 
-Pour vous connecter à des MCP pour d’autres applications, voir [Ajouter une invite d’IA à votre scénario](/help/workfront-fusion/create-scenarios/add-modules/add-an-ai-prompt-to-your-scenario.md).
+Pour vous connecter à des MCP pour d&#39;autres applications, consultez [Ajouter une invite d&#39;IA à votre scénario](/help/workfront-fusion/create-scenarios/add-modules/add-an-ai-prompt-to-your-scenario.md).
 
 ## Conditions d’accès
 
@@ -143,9 +143,9 @@ Vous pouvez créer une connexion à votre instance Marketo directement depuis le
 Il s’agit du seul module fourni par le connecteur. Un scénario l’utilise en fournissant :
 
 1. **Connexion** : la connexion Marketo créée ci-dessus.
-2. **Entrez votre invite** — l’instruction, en anglais simple (par exemple, « trouvez chaque prospect ajouté à la liste des webinaires de printemps au cours de la dernière semaine et dites-moi lesquels n’ont pas de nom de société défini »).
-3. **Outils** (facultatif) — décrit ci-dessous. Ces champs n’apparaissent qu’une fois la connexion sélectionnée.
-4. **Clé LLM** (facultatif, avancé) - décrit ci-dessous.
+2. **Entrez votre invite** — l’instruction, en anglais simple (par exemple, « trouvez chaque prospect ajouté à la liste de webinaires de printemps au cours de la dernière semaine et dites-moi lesquels n’ont pas de nom d’entreprise défini »).
+3. **Outils** (facultatif) : décrit ci-dessous. Ces champs n’apparaissent qu’une fois la connexion sélectionnée.
+4. **Clé LLM** (facultative, avancée) - décrite ci-dessous.
 
 Elle renvoie la réponse finale de l’IA sous forme de texte, ainsi qu’un journal d’audit complet de ce qui s’est passé lors de la production de cette réponse.
 
@@ -163,21 +163,21 @@ Ce module d’action envoie une instruction en anglais clair au serveur MCP de A
    <td role="rowheader">Clé LLM <i>(facultative, avancée)</i></td>
    <td><p>Par défaut, ce module traite votre invite à l’aide du propre service d’IA d’Adobe et vous n’avez pas besoin de sélectionner de clé.</p><p>Pour utiliser votre propre fournisseur d’IA à la place, sélectionnez une clé LLM existante ou créez-en une en cliquant sur <b>Ajouter</b> et saisissez les informations suivantes :</p>
     <ul>
-     <li><b>Nom de la clé</b> : saisissez le nom de la nouvelle clé.</li>
-     <li><b>LLM</b> : sélectionnez le modèle de langue volumineux auquel cette clé est associée. Les fournisseurs pris en charge sont OpenAI, Anthropic Claude et Amazon Bedrock.</li>
+     <li><b>Nom de la clé</b> : saisissez un nom pour la nouvelle clé.</li>
+     <li><b>LLM</b> : Select est le grand modèle de langue auquel cette clé est associée. Les fournisseurs pris en charge sont OpenAI, Anthropic Claude et Amazon Bedrock.</li>
      <li><b>Clé</b> : saisissez ou mappez votre clé API pour le fournisseur sélectionné.</li>
-     <li><b>Modèle</b> : sélectionnez le modèle LLM que la clé utilisera.</li>
-     <li><b>Autres champs</b> : saisissez les valeurs des autres champs requis par votre gestion du cycle de vie des informations.</li>
+     <li><b>Modèle</b> : Select le modèle LLM que la clé utilisera.</li>
+     <li><b>Autres champs</b> : saisissez les valeurs de tous les autres champs requis par votre LLM.</li>
     </ul>
    </td>
   </tr>
   <tr>
    <td role="rowheader">Connexion</td>
-   <td><p>Pour plus d’informations sur la connexion de votre compte Marketo à Workfront Fusion, voir <a href="#connect-adobe-marketo-engage-mcp-to-workfront-fusion" class="MCXref xref">Connexion de Adobe Marketo Engage MCP à Workfront Fusion</a> dans cet article.</p></td>
+   <td><p>Pour obtenir des instructions sur la connexion de votre compte Marketo à Workfront Fusion, consultez <a href="#connect-adobe-marketo-engage-mcp-to-workfront-fusion" class="MCXref xref">Connexion de Adobe Marketo Engage MCP à Workfront Fusion</a> dans cet article.</p></td>
   </tr>
   <tr>
    <td role="rowheader">Invite utilisateur</td>
-   <td><p>Saisissez ou mappez l’instruction, en langage clair, que l’IA doit exécuter.</p><p>Exemple : <i>recherchez tous les prospects ajoutés à la liste du webinaire de printemps au cours des 7 derniers jours et résumez les secteurs d’activité les plus courants.</i></p></td>
+   <td><p>Saisissez ou mappez l’instruction, en langage clair, que l’IA doit exécuter.</p><p>Exemple : <i>Recherchez tous les prospects ajoutés à la liste des webinaires de printemps au cours des 7 derniers jours et résumez les secteurs d’activité les plus courants.</i></p></td>
   </tr>
  </tbody>
 </table>
@@ -222,10 +222,10 @@ Comme chaque exécution est indépendante, l’IA ne dispose d’aucune mémoire
 
 Vous pouvez utiliser des invites telles que :
 
-* *Répertoriez les prospects qui ont rejoint le programme « Lancement de produits du 3e trimestre » au cours des 7 derniers jours et résumez les secteurs dans lesquels ils se trouvent.*
-* *Vérifiez si la campagne intelligente &#39;Série de bienvenue&#39; est actuellement active, et dites-moi combien de personnes y participent.*
-* *Recherchez le formulaire utilisé sur notre page de tarification et dites-moi quels champs sont marqués comme obligatoires.*
-* *Ajouter le prospect avec `jane@example.com` d’e-mail à la liste statique « Clients VIP ».*
+* *Répertoriez les prospects qui ont rejoint le programme « Lancement de produits du 3e trimestre » au cours des 7 derniers jours et résumez les secteurs d’activité dont ils proviennent.*
+* *Vérifiez si la campagne intelligente &#39;Série de bienvenue&#39; est actuellement active et dites-moi combien de personnes y participent.*
+* *Recherchez le formulaire utilisé sur notre page de tarification et indiquez-moi quels champs sont marqués comme obligatoires.*
+* *Ajoutez le prospect avec l’e-mail `jane@example.com` à la liste statique « Clients VIP ».*
 * *Résumez les performances de chaque e-mail dans le programme &#39;Newsletter du printemps&#39;.*
 
 <!--
@@ -243,6 +243,6 @@ Vous pouvez utiliser des invites telles que :
 ## Reference links used while compiling this
 
 * Adobe Marketo Engage MCP server (developer documentation):
-  https://experienceleague.adobe.com/fr/docs/marketo-developer/marketo/mcp-server
+  https://experienceleague.adobe.com/en/docs/marketo-developer/marketo/mcp-server
 
   -->
