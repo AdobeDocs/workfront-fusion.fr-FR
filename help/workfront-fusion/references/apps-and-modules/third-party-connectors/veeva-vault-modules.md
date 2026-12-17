@@ -16,10 +16,10 @@ topic_v2:
     internal-label: Metadata
   - id: bce87dde-a4ab-44c9-8a18-ad66e4ddb377
     internal-label: Customer experience
-source-git-commit: cb90aa39325068566e17bbb102969a537e527dc2
+source-git-commit: 76135cf3f4591ad9462c59ba780abd5fd492f8cf
 workflow-type: tm+mt
-source-wordcount: '4353'
-ht-degree: 15%
+source-wordcount: '4415'
+ht-degree: 14%
 ---
 # Modules Veeva Vault
 
@@ -75,7 +75,7 @@ Pour utiliser les modules Veeva Vault, vous devez disposer d&#39;un compte Veeva
 
 Vous pouvez créer une connexion à votre compte Veeva Vault directement depuis un module Veeva Vault.
 
-Lors de la création d’une connexion, vous pouvez choisir d’utiliser un mot de passe ou l’authentification OAuth2.
+Lors de la création d’une connexion, vous pouvez choisir d’utiliser un mot de passe ou l’authentification OAuth2. Il existe deux types de connexion OAuth2. L’un utilise le type d’octroi Informations d’identification du client , l’autre utilise le type d’octroi Code d’autorisation .
 
 ### Se connecter à Veeva Vault à l&#39;aide d&#39;un nom d&#39;utilisateur et d&#39;un mot de passe
 
@@ -105,7 +105,7 @@ Lors de la création d’une connexion, vous pouvez choisir d’utiliser un mot 
       </tr>
       <tr> 
        <td role="rowheader">DNS Vault</td> 
-       <td>Saisissez votre DNS Veeva Vault (nom de domaine).</p><p>Pour localiser votre DNS Veeva Vault, examinez l'URL que vous utilisez pour accéder à Veeva Vault.</p>Par exemple, dans le <code>https://my-dns.veevavault.com</code> URL, le DNS est <code>my-dns</code>. Il n’est pas nécessaire de saisir l’URL complète.</td> 
+       <td>Saisissez votre DNS Veeva Vault (nom de domaine).</p><p>Pour localiser votre DNS Veeva Vault, examinez l'URL que vous utilisez pour accéder à Veeva Vault.</p>Par exemple, dans l’URL <code>https://my-dns.veevavault.com</code>, le DNS est <code>my-dns</code>. Il n’est pas nécessaire de saisir l’URL complète.</td> 
       </tr> 
      </tbody> 
     </table>
@@ -114,8 +114,15 @@ Lors de la création d’une connexion, vous pouvez choisir d’utiliser un mot 
 
 ### Se connecter à Veeva Vault à l’aide de l’authentification OAuth2
 
+Il existe deux types de connexion OAuth2 pour Veeva Vault. Select type de connexion correspondant à vos exigences d’authentification :
+
+* `Veeva Oauth 2` : utilise le type d’octroi des informations d’identification du client.
+* `Veeva Oauth 2 (authorization code)` : utilise le type d&#39;octroi du code d&#39;autorisation.
+
+Les champs sont identiques pour les deux types de connexion.
+
 1. Dans un module Veeva Vault, cliquez sur **Ajouter** en regard du champ Connexion .
-1. Dans le champ **Type de connexion**, sélectionnez `Veeva Oauth 2`.
+1. Dans le champ **Type de connexion**, sélectionnez `Veeva Oauth 2` ou `Veeva Oauth 2 (authorization code)`.
 1. Remplissez les champs suivants.
 
    <table style="table-layout:auto"> 
@@ -128,7 +135,7 @@ Lors de la création d’une connexion, vous pouvez choisir d’utiliser un mot 
       </tr> 
       <tr> 
        <td role="rowheader">Fournisseur du serveur d’autorisation</td> 
-       <td> <p>Sélectionnez le fournisseur que vous souhaitez utiliser pour cette authentification.</p> 
+       <td> <p>Select est le fournisseur que vous souhaitez utiliser pour cette authentification.</p> 
        <p><b>REMARQUE :</b> Veeva Vault utilise les informations d’identification du client Azure AD lorsqu’Azure est sélectionné comme fournisseur de serveur d’autorisation.</p>
        </td> 
       </tr> 
@@ -168,7 +175,7 @@ Lors de la création d’une connexion, vous pouvez choisir d’utiliser un mot 
       </tr>
       <tr> 
        <td role="rowheader">DNS Vault</td> 
-       <td>Saisissez votre DNS Veeva Vault (nom de domaine).</p><p>Pour localiser votre DNS Veeva Vault, examinez l'URL que vous utilisez pour accéder à Veeva Vault.</p>Par exemple, dans le <code>https://my-dns.veevavault.com</code> URL, le DNS est <code>my-dns.veevavault.com</code>. </td> 
+       <td>Saisissez votre DNS Veeva Vault (nom de domaine).</p><p>Pour localiser votre DNS Veeva Vault, examinez l'URL que vous utilisez pour accéder à Veeva Vault.</p>Par exemple, dans l’URL <code>https://my-dns.veevavault.com</code>, le DNS est <code>my-dns.veevavault.com</code>. </td> 
       </tr> 
       <tr>
         <td role="rowheader">Votre délai d’expiration de session en minutes</td>
@@ -230,15 +237,15 @@ Ce module crée un seul document, classeur ou modèle.
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Type</p> </td> 
-   <td> <p>Choisissez si vous souhaitez créer un document, un classeur ou un modèle.</p> </td> 
+   <td> <p>Select si vous souhaitez créer un document, un classeur ou un modèle.</p> </td> 
   </tr> 
   <tr> 
-   <td role="rowheader">  <p>Sélectionner des champs</p> </td> 
-   <td> <p>Sélectionnez les champs pour lesquels vous souhaitez saisir des données, puis saisissez les données dans ces champs.</td> 
+   <td role="rowheader">  <p>Champs Select</p> </td> 
+   <td> <p>Select les champs pour lesquels vous souhaitez saisir des données, puis saisissez les données dans ces champs.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -253,7 +260,7 @@ Ce module d&#39;action crée une relation entre deux documents
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>ID de document</p> </td> 
@@ -261,7 +268,7 @@ Ce module d&#39;action crée une relation entre deux documents
   </tr> 
   <tr> 
    <td role="rowheader"><p>Version</p> </td> 
-   <td> <p>Sélectionnez ou mappez l’identifiant de la version pour laquelle vous souhaitez créer une relation.</td> 
+   <td> <p>Select ou mappez l’identifiant de la version pour laquelle vous souhaitez créer une relation.</td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>ID du document cible</p> </td> 
@@ -292,7 +299,7 @@ Ce module d’action vous permet de créer jusqu’à 500 annotations.
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Annotations</p> </td> 
@@ -309,7 +316,7 @@ Ce module d’action vous permet de créer jusqu’à 500 annotations.
  <tbody> 
   <tr> 
    <td role="rowheader">Type d’annotation </td> 
-   <td> <p>Sélectionnez le type d’annotation que vous souhaitez créer.</p> </td> 
+   <td> <p>Select type d’annotation à créer.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Type</p> </td> 
@@ -344,8 +351,8 @@ Ce module d’action vous permet de créer jusqu’à 500 annotations.
    <td> <p>Une référence permet à l’annotation de faire référence à une source externe. Pour chaque référence que vous souhaitez ajouter à l’annotation, cliquez sur <b>Ajouter un élément</b> et saisissez le type de référence, l’ID de version du document et une annotation.</p> </td> 
   </tr> 
   <tr> 
-   <td role="rowheader"> <p>Sélectionner des champs</p> </td> 
-   <td> <p>Sélectionnez les champs pour lesquels vous souhaitez fournir des valeurs, puis saisissez les valeurs dans chaque champ. Les champs disponibles dépendent du type d’annotation.</p> </td> 
+   <td role="rowheader"> <p>Champs Select</p> </td> 
+   <td> <p>Select les champs pour lesquels vous souhaitez fournir des valeurs, puis saisissez les valeurs dans chaque champ. Les champs disponibles dépendent du type d’annotation.</p> </td> 
   </tr> 
  </tbody> 
 </table>
@@ -361,11 +368,11 @@ Ce module crée plusieurs documents ou modèles à l’aide d’un fichier CSV.
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Type</p> </td> 
-   <td> <p>Choisissez si vous souhaitez créer des modèles ou des documents.</p> </td> 
+   <td> <p>Select si vous souhaitez créer des modèles ou des documents.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">  <p>Données de fichier</p> </td> 
@@ -384,11 +391,11 @@ Ce module d’action configure plusieurs relations de document.
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Type d’entrée</p> </td> 
-   <td> <p>Sélectionnez le type d’entrée que vous fournissez pour créer ces relations.</p> <ul><li>CSV</li><li>JSON</li></ul></td> 
+   <td> <p>Select type d’entrée que vous fournissez pour créer ces relations.</p> <ul><li>CSV</li><li>JSON</li></ul></td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Données de fichier</p> </td> 
@@ -448,15 +455,15 @@ Ce module supprime un seul document, classeur ou modèle.
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Type</p> </td> 
-   <td> <p>Choisissez si vous souhaitez supprimer un document, un classeur ou un modèle.</p> </td> 
+   <td> <p>Select si vous souhaitez supprimer un document, un classeur ou un modèle.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>ID de document / ID de relieur / Nom du modèle</p> </td> 
-   <td> <p>Sélectionnez l’élément à supprimer.</td> 
+   <td> <p>Select l’élément à supprimer.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -471,7 +478,7 @@ Ce module d&#39;action supprime une relation d&#39;un document
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>ID de document</p> </td> 
@@ -479,7 +486,7 @@ Ce module d&#39;action supprime une relation d&#39;un document
   </tr> 
   <tr> 
    <td role="rowheader"><p>Version</p> </td> 
-   <td> <p>Sélectionnez ou mappez l’identifiant de la version pour laquelle vous souhaitez supprimer une relation.</td> 
+   <td> <p>Select ou mappez l’identifiant de la version pour laquelle vous souhaitez supprimer une relation.</td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>ID de relation</p> </td> 
@@ -498,7 +505,7 @@ Ce module d’action supprime les annotations. L’utilisateur doit disposer des
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Annotations</p> </td> 
@@ -525,11 +532,11 @@ Ce module d&#39;action supprime les relations de plusieurs documents
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Type d’entrée</p> </td> 
-   <td> <p>Sélectionnez le type d’entrée que vous fournissez pour supprimer ces relations.</p> <ul><li>CSV</li><li>JSON</li></ul></td> 
+   <td> <p>Select type d’entrée que vous fournissez pour supprimer ces relations.</p> <ul><li>CSV</li><li>JSON</li></ul></td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Données de fichier</p> </td> 
@@ -537,7 +544,7 @@ Ce module d&#39;action supprime les relations de plusieurs documents
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Données de relations</p> </td> 
-   <td> <p>Si vous utilisez JSON, pour chaque relation que vous souhaitez ajouter, cliquez sur <b>Ajouter un élément</b> et saisissez l’identifiant de relation.</p> </td> 
+   <td> <p>Si vous utilisez JSON, pour chaque relation que vous souhaitez ajouter, cliquez sur <b>Ajouter un élément</b> et saisissez l’ID de relation.</p> </td> 
   </tr> 
  </tbody> 
 </table>
@@ -552,15 +559,15 @@ Ce module télécharge un document, une version de document ou un modèle de Vee
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Type</p> </td> 
-   <td> <p>Choisissez si vous souhaitez télécharger un document ou un modèle.</p> </td> 
+   <td> <p>Select si vous souhaitez télécharger un document ou un modèle.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Type de téléchargement</p> </td> 
-   <td> <p>Choisissez si vous souhaitez télécharger un document ou une version de document.</p> </td> 
+   <td> <p>Select si vous souhaitez télécharger un document ou une version de document.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>ID du document / Nom du modèle</p> </td> 
@@ -587,11 +594,11 @@ Ce module exporte les documents que vous spécifiez, y compris les sources, les 
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Type</p> </td> 
-   <td> <p>Choisissez si vous souhaitez supprimer un document, un classeur ou un modèle.</p> </td> 
+   <td> <p>Select si vous souhaitez supprimer un document, un classeur ou un modèle.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>Source</p> </td> 
@@ -622,15 +629,15 @@ Ce module récupère les métadonnées d’un seul document, d’un seul classeu
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Type</p> </td> 
-   <td> <p>Choisissez si vous souhaitez récupérer les données d’un document, d’un classeur ou d’un modèle.</p> </td> 
+   <td> <p>Select si vous souhaitez récupérer des données pour un document, un classeur ou un modèle.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>ID de document / ID de relieur / Nom du modèle</p> </td> 
-   <td> <p>Sélectionnez les champs pour lesquels vous souhaitez récupérer des données.</td> 
+   <td> <p>Select les champs pour lesquels vous souhaitez récupérer des données.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -645,15 +652,15 @@ Ce module récupère les annotations d’une version de document spécifique. Vo
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>ID de document</p> </td> 
-   <td> <p>Sélectionnez ou mappez le document pour lequel vous souhaitez récupérer les annotations. </p> </td> 
+   <td> <p>Select ou mappez le document pour lequel vous souhaitez récupérer les annotations. </p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>Version</p> </td> 
-   <td> <p>Sélectionnez ou mappez l’identifiant de la version pour laquelle vous souhaitez récupérer les annotations.</td> 
+   <td> <p>Select ou mappez l’identifiant de la version pour laquelle vous souhaitez récupérer les annotations.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Nombre maximal d’annotations renvoyées</td> 
@@ -672,15 +679,15 @@ Ce module récupère toutes les relations d’un document.
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>ID de document</p> </td> 
-   <td> <p>Sélectionnez ou mappez le document pour lequel vous souhaitez récupérer les relations. </p> </td> 
+   <td> <p>Select ou mappez le document pour lequel vous souhaitez récupérer les relations. </p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>Version</p> </td> 
-   <td> <p>Sélectionnez ou mappez l’identifiant de la version pour laquelle vous souhaitez récupérer les relations.</td> 
+   <td> <p>Select ou mappez l’identifiant de la version pour laquelle vous souhaitez récupérer les relations.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Nombre maximal de relations renvoyées</td> 
@@ -699,23 +706,23 @@ Ce module lance des actions sur les documents et le classeur, comme l’envoi d�
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Type</p> </td> 
-   <td> <p>Choisissez si vous souhaitez effectuer une action sur un document ou un classeur.</p> </td> 
+   <td> <p>Select si vous souhaitez effectuer une action sur un document ou un classeur.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>Document / Classeur</p> </td> 
-   <td> <p>Sélectionnez le document ou le classeur sur lequel vous souhaitez effectuer l’action.</td> 
+   <td> <p>Select du document ou du classeur sur lequel vous souhaitez effectuer l’action.</td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>Version du document/Version du classeur</p> </td> 
-   <td> <p>Sélectionnez le document ou le classeur sur lequel vous souhaitez effectuer l’action.</td> 
+   <td> <p>Select du document ou du classeur sur lequel vous souhaitez effectuer l’action.</td> 
   </tr> 
   <tr> 
    <td role="rowheader"><p>Action</p> </td> 
-   <td> <p>Sélectionnez l’action à effectuer sur le document ou le classeur.</td> 
+   <td> <p>Select l’action à effectuer sur le document ou le classeur.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -730,11 +737,11 @@ Ce module répertorie tous les documents du type sélectionné.
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Type</p> </td> 
-   <td> <p>Choisissez si vous souhaitez répertorier les documents, les classeurs ou les modèles.</p> </td> 
+   <td> <p>Select si vous souhaitez répertorier des documents, des classeurs ou des modèles.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Nombre maximal de résultats renvoyés</td> 
@@ -753,7 +760,7 @@ Ce module renvoie les résultats d’une exportation de document précédemment 
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>ID du traitement</p> </td> 
@@ -772,11 +779,11 @@ Ce module d’action met à jour jusqu’à 500 annotations.
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Annotations</p> </td> 
-   <td> <p>Pour chaque annotation à mettre à jour, cliquez sur <b>Ajouter un élément</b> et renseignez les données décrites dans <a href="#annotation-fields" class="MCXref xref">Champs d’annotation</a> dans cet article.</p> </td> 
+   <td> <p>Pour chaque annotation que vous souhaitez mettre à jour, cliquez sur <b>Ajouter un élément</b> et renseignez les données décrites dans <a href="#annotation-fields" class="MCXref xref">Champs d’annotation</a> dans cet article.</p> </td> 
   </tr> 
   </tbody> 
 </table>
@@ -791,11 +798,11 @@ Ce module met à jour plusieurs documents ou modèles à l’aide d’un fichier
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Type</p> </td> 
-   <td> <p>Choisissez de créer des modèles ou des documents</p> </td> 
+   <td> <p>Select si vous souhaitez créer des modèles ou des documents</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">  <p>Données de fichier</p> </td> 
@@ -814,11 +821,11 @@ Ce module met à jour un seul document, classeur ou modèle.
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Type</p> </td> 
-   <td> <p>Choisissez si vous souhaitez créer un document, une version de document, un classeur ou un modèle.</p> </td> 
+   <td> <p>Select si vous souhaitez créer un document, une version de document, un classeur ou un modèle.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>ID/Nom</p> </td> 
@@ -829,8 +836,8 @@ Ce module met à jour un seul document, classeur ou modèle.
    <td> <p>Saisissez ou mappez l’identifiant ou le nom de l’objet que vous souhaitez mettre à jour.</p> </td> 
   </tr> 
    <tr> 
-   <td role="rowheader">  <p>Sélectionner des champs</p> </td> 
-   <td> <p>Sélectionnez les champs pour lesquels vous souhaitez saisir des données, puis saisissez les données dans ces champs.</td> 
+   <td role="rowheader">  <p>Champs Select</p> </td> 
+   <td> <p>Select les champs pour lesquels vous souhaitez saisir des données, puis saisissez les données dans ces champs.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -853,15 +860,15 @@ Ce module crée, copie ou copie en profondeur un enregistrement d’objet unique
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Type</p> </td> 
-   <td> <p>Choisissez de créer ou de copier un enregistrement, ou de copier en profondeur un enregistrement.</p> </td> 
+   <td> <p>Select s’il faut créer ou copier un enregistrement ou s’il faut copier un enregistrement en profondeur.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Mode de migration</td> 
-   <td>Si vous créez ou copiez un enregistrement, activez cette option pour créer ou mettre à jour des enregistrements d’objet dans un état non initial et avec une validation minimale, créer des enregistrements inactifs et définir des champs standard et gérés par le système tels que <code>createdby_v</code>.</td> 
+   <td>Si vous créez ou copiez un enregistrement, activez cette option pour créer ou mettre à jour des enregistrements d'objet dans un état non initial et avec une validation minimale, créer des enregistrements inactifs et définir des champs standard et gérés par le système tels que <code>createdby_v</code>.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Aucun déclencheur</td> 
@@ -892,19 +899,19 @@ Ce module supprime ou supprime en cascade un seul enregistrement d&#39;objet. La
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Type</p> </td> 
-   <td> <p>Choisissez de supprimer un enregistrement ou de supprimer un enregistrement en cascade.</p> </td> 
+   <td> <p>Select si un enregistrement doit être supprimé ou supprimé en cascade.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Nom de l'objet</td> 
-   <td>Sélectionnez l’objet à supprimer.</td> 
+   <td>Select l’objet à supprimer.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">ID de l’enregistrement</td> 
-   <td>Sélectionnez l’identifiant de l’enregistrement à supprimer.</td> 
+   <td>Select L’identifiant de l’enregistrement que vous souhaitez supprimer.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">ID externe</td> 
@@ -923,15 +930,15 @@ Ce module récupère les métadonnées configurées sur un enregistrement d’ob
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Nom de l'objet</td> 
-   <td>Sélectionnez l’objet pour lequel vous souhaitez récupérer les métadonnées.</td> 
+   <td>Select objet pour lequel vous souhaitez récupérer les métadonnées.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">ID de l’enregistrement</td> 
-   <td>Sélectionnez l’identifiant de l’enregistrement pour lequel vous souhaitez récupérer les métadonnées.</td> 
+   <td>Select ID de l’enregistrement pour lequel vous souhaitez récupérer les métadonnées.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -946,11 +953,11 @@ Ce module récupère tous les objets Vault dans le coffre authentifié.
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Récupération des libellés localisés</p> </td> 
-   <td> <p>Sélectionnez Oui pour récupérer les chaînes localisées (traduites) des champs d'objet label et label_plural.</p> </td> 
+   <td> <p>Select Oui pour récupérer les chaînes localisées (traduites) des champs d'objet label et label_plural.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Nombre maximal de résultats renvoyés</td> 
@@ -971,15 +978,15 @@ Ce module crée, copie ou copie en profondeur un enregistrement d’objet unique
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Type</p> </td> 
-   <td> <p>Choisissez de créer ou de copier un enregistrement, ou de copier en profondeur un enregistrement.</p> </td> 
+   <td> <p>Select s’il faut créer ou copier un enregistrement ou s’il faut copier un enregistrement en profondeur.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Mode de migration</td> 
-   <td>Activez cette option pour créer ou mettre à jour des enregistrements d’objet dans un état non initial et avec une validation minimale, créer des enregistrements inactifs et définir des champs standard et gérés par le système tels que <code>createdby_v</code>.</td> 
+   <td>Activez cette option pour créer ou mettre à jour des enregistrements d'objet dans un état non initial et avec une validation minimale, créer des enregistrements inactifs et définir des champs standard et gérés par le système tels que <code>createdby_v</code>.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Aucun déclencheur</td> 
@@ -991,15 +998,15 @@ Ce module crée, copie ou copie en profondeur un enregistrement d’objet unique
   </tr> 
   <tr> 
    <td role="rowheader">ID de l’enregistrement</td> 
-   <td>Sélectionnez l’identifiant de l’enregistrement à mettre à jour.</td> 
+   <td>Select l’identifiant de l’enregistrement à mettre à jour.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Département</td> 
-   <td>Spécifiez l’état du cycle de vie de l’enregistrement lorsque <code>X-VaultAPI-MigrationMode</code> est défini sur « true ».</td> 
+   <td>Spécifiez l’état du cycle de vie de l’enregistrement lorsque <code>X-VaultAPI-MigrationMode</code> est défini sur true.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Libellé de l’état</td> 
-   <td>Spécifiez le type d'état du cycle de vie de l'enregistrement lorsque <code>X-VaultAPI-MigrationMode</code> est défini sur true. Utilisez le format <code>base:object_lifecycle:</code> suivi du type d’état de l’objet .</td> 
+   <td>Spécifiez le type d'état du cycle de vie de l'enregistrement lorsque <code>X-VaultAPI-MigrationMode</code> est défini sur true. Utilisez le format <code>base:object_lifecycle:</code> suivi du type d'état de l'objet.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Champs d’enregistrement</td> 
@@ -1023,7 +1030,7 @@ Ce module d’action crée une tâche de chargement pour extraire un ou plusieur
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Fichiers de données</td> 
@@ -1049,7 +1056,7 @@ Ce module d’action récupère les résultats d’une requête d’extraction s
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>ID du traitement</p> </td> 
@@ -1077,7 +1084,7 @@ Ce module crée une tâche de chargement et charge un ensemble de fichiers de do
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Fichier</td> 
@@ -1089,7 +1096,7 @@ Ce module crée une tâche de chargement et charge un ensemble de fichiers de do
   </tr> 
   <tr> 
    <td role="rowheader">Aucun déclencheur</td> 
-   <td>Sélectionnez Oui pour ignorer les déclencheurs d’enregistrement ou de document.</td> 
+   <td>Select Oui pour contourner les déclencheurs d’enregistrement ou de document.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -1104,7 +1111,7 @@ Ce module d’action récupère un journal des résultats des tâches de chargem
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>ID du traitement</p> </td> 
@@ -1116,7 +1123,7 @@ Ce module d’action récupère un journal des résultats des tâches de chargem
   </tr> 
   <tr> 
    <td role="rowheader">Type</td> 
-   <td> <p>Choisissez si vous souhaitez récupérer les tâches réussies ou les tâches ayant échoué.</p> </td> 
+   <td> <p>Select si vous souhaitez récupérer les tâches réussies ou ayant échoué.</p> </td> 
   </tr> 
  </tbody> 
 </table>
@@ -1133,11 +1140,11 @@ Ce module renvoie une liste de fichiers et de dossiers pour le chemin d’accès
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Choisir votre répertoire personnel</td> 
-   <td>Sélectionnez le répertoire racine à partir duquel vous souhaitez répertorier les éléments.</td> 
+   <td>Select le répertoire racine à partir duquel vous souhaitez répertorier les éléments.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Commande</td> 
@@ -1145,7 +1152,7 @@ Ce module renvoie une liste de fichiers et de dossiers pour le chemin d’accès
   </tr> 
   <tr> 
    <td role="rowheader">Aucun déclencheur</td> 
-   <td>Sélectionnez Oui pour ignorer les déclencheurs d’enregistrement ou de document.</td> 
+   <td>Select Oui pour contourner les déclencheurs d’enregistrement ou de document.</td> 
   </tr> 
  </tbody> 
 </table>
@@ -1167,11 +1174,11 @@ Ce module d&#39;action effectue un appel personnalisé à l&#39;API Veeva Vault.
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion</td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">URL</td> 
-   <td>Saisissez un chemin relatif à <code>baseurl/api/v</code>.  Par exemple, <code>/objects/documents</code>. N’incluez pas le <code>baseurl/api/v/</code>, car il est déjà inclus.</td> 
+   <td>Saisissez un chemin relatif à <code>baseurl/api/v</code>.  Par exemple, <code>/objects/documents</code>. N’incluez pas <code>baseurl/api/v/</code>, car il est déjà inclus.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Méthode</td> 
@@ -1187,7 +1194,7 @@ Ce module d&#39;action effectue un appel personnalisé à l&#39;API Veeva Vault.
   </tr> 
   <tr> 
    <td role="rowheader">Type de corps</td> 
-   <td> <p>Sélectionnez le type de corps à envoyer avec la requête :</p>
+   <td> <p>Select type de corps à envoyer avec la requête :</p>
      <ul>
        <li><code>urlencoded</code></li>
        <li><code>multipart_form_data</code></li>
@@ -1210,7 +1217,7 @@ Ce module d&#39;action effectue un appel personnalisé à l&#39;API Veeva Vault.
 
 #### Effectuer un appel API personnalisé (hérité)
 
-Ce module d&#39;action effectue un appel personnalisé à l&#39;API Veeva Vault. Ce module ne prend en charge que le type de corps `raw`. Pour utiliser d’autres types de corps, utilisez le module [Effectuer un appel API personnalisé](#make-a-custom-api-call).
+Ce module d&#39;action effectue un appel personnalisé à l&#39;API Veeva Vault. Ce module prend uniquement en charge le type de corps `raw`. Pour utiliser d&#39;autres types de corps, utilisez le module [Effectuer un appel API personnalisé](#make-a-custom-api-call).
 
 <table style="table-layout:auto"> 
  <col> 
@@ -1218,11 +1225,11 @@ Ce module d&#39;action effectue un appel personnalisé à l&#39;API Veeva Vault.
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion</td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">URL</td> 
-   <td>Saisissez un chemin relatif à <code>baseurl/api/v</code>.  Par exemple, <code>/objects/documents</code>. N’incluez pas le <code>baseurl/api/v/</code>, car il est déjà inclus.</td> 
+   <td>Saisissez un chemin relatif à <code>baseurl/api/v</code>.  Par exemple, <code>/objects/documents</code>. N’incluez pas <code>baseurl/api/v/</code>, car il est déjà inclus.</td> 
   </tr> 
   <tr> 
    <td role="rowheader">Méthode</td> 
@@ -1256,11 +1263,11 @@ Ce module effectue une requête à l’aide de Vault Query Language (VQL).
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Type</p> </td> 
-   <td> <p>Choisissez de créer des modèles ou des documents</p> </td> 
+   <td> <p>Select si vous souhaitez créer des modèles ou des documents</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">  <p>Données de fichier</p> </td> 
@@ -1279,11 +1286,11 @@ Ce module renvoie les données des journaux d’audit
  <tbody> 
   <tr> 
    <td role="rowheader">Connexion </td> 
-   <td> <p>Pour plus d’informations sur la connexion de votre compte Veeva Vault à Workfront Fusion, voir <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
+   <td> <p>Pour obtenir des instructions sur la connexion de votre compte Veeva Vault à Workfront Fusion, consultez <a href="#connect-veeva-vault-to-workfront-fusion" class="MCXref xref">Connexion de Veeva Vault à Workfront Fusion</a> dans cet article.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Type d’audit</p> </td> 
-   <td> <p>Sélectionnez le type d’audit pour lequel vous souhaitez récupérer les données.</p> </td> 
+   <td> <p>Select type d’audit pour lequel vous souhaitez récupérer les données.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader"> <p>Date de début</p> </td> 
@@ -1295,7 +1302,7 @@ Ce module renvoie les données des journaux d’audit
   </tr> 
   <tr> 
    <td role="rowheader"> <p>URL du résultat </p> </td> 
-   <td> <p>Sélectionnez CSV si vous souhaitez obtenir une URL pour télécharger un CSV du résultat.</p> </td> 
+   <td> <p>Select CSV si vous souhaitez obtenir l’URL pour télécharger un fichier CSV du résultat.</p> </td> 
   </tr> 
   <tr> 
    <td role="rowheader">Nombre maximal de résultats renvoyés</td> 

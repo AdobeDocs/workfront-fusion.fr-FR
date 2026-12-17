@@ -12,10 +12,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: 4b14a6cb125a94f7ba571202caf3004cd28b32f0
 workflow-type: tm+mt
-source-wordcount: '256'
-ht-degree: 44%
+source-wordcount: '485'
+ht-degree: 23%
 ---
 # Ajouter des notes à un scénario
 
@@ -52,16 +52,41 @@ Pour plus d’informations sur le contenu de ce tableau, consultez [Conditions d
 
 ## Ajout de remarques
 
+* [Ajout d’une note à un module](#add-a-note-to-a-module)
+* [Ajoutez une note n’importe où sur la zone de travail dans la nouvelle expérience .](#add-a-note-anywhere-on-the-canvas-in-the-new-experience)
+
+### Ajout d’une note à un module
+
 1. Cliquez avec le bouton droit sur un module Workfront, puis cliquez sur **[!UICONTROL Ajouter une note]**.
-1. Dans la note qui s’affiche, cliquez sur l’icône Modifier ![icône Modifier](assets/edit-note.png).
+1. Dans la note qui s&#39;affiche, cliquez sur l&#39;icône Modifier ![icône Modifier](assets/edit-note.png).
 1. Saisissez le texte de votre note.
 1. Cliquez sur **Terminé** pour enregistrer la note.
 1. Faites glisser la note à l’emplacement souhaité dans l’éditeur de scénarios.
 
-   Après avoir ajouté une note à un scénario, un point bleu s’affiche sur l’icône **[!UICONTROL Notes]** ![icône Notes avec un point](assets/notes-icon-w-dot.png) au bas de l’éditeur de scénarios.
+   Après avoir ajouté une note à un scénario, un point bleu s’affiche sur l’icône **[!UICONTROL Notes]** ![Notes avec un point](assets/notes-icon-w-dot.png) au bas de l’éditeur de scénarios.
 
-1. Pour afficher ou masquer toutes les notes, cliquez sur l’icône **[!UICONTROL Notes]** ![icône Notes avec un point](assets/notes-icon-w-dot.png).
+1. Pour afficher ou masquer toutes les notes, cliquez sur l&#39;icône **[!UICONTROL Notes]** ![Icône Notes avec point](assets/notes-icon-w-dot.png).
 
    Lorsque les notes sont ouvertes, un cercle s&#39;affiche autour de l&#39;icône Notes.
 
    ![Icône Notes avec cercle](assets/notes-icon-with-circle.png)
+
+### Ajoutez une note n’importe où sur la zone de travail dans la nouvelle expérience .
+
+Dans le nouveau Designer de scénario, vous pouvez également ajouter une note à une zone vide de la zone de travail.
+
+Pour plus d’informations sur le nouveau Designer de scénario, consultez la section [Utiliser l’éditeur de scénarios dans la nouvelle expérience](/help/workfront-fusion/get-started-with-fusion/navigate-fusion/scenario-editor.md#use-the-scenario-editor-in-the-new-experience-recommended) dans l’article L’éditeur de scénarios.
+
+1. Cliquez sur **[!UICONTROL Scénarios]** dans le panneau de gauche.
+1. Recherchez le scénario souhaité, puis cliquez sur son nom.
+1. Cliquez n’importe où sur le scénario pour accéder à l’éditeur de scénarios.
+1. Cliquez avec le bouton droit de la souris sur une zone vide, puis cliquez sur **[!UICONTROL Ajouter une note]**.
+1. Dans la note qui s’affiche, cliquez sur l’icône Modifier .
+1. Saisissez le texte de votre note, puis cliquez en dehors de la note. La note est enregistrée automatiquement.
+1. (Facultatif) Pour déplacer la note, faites-la glisser vers un nouvel emplacement.
+1. (Facultatif) Pour modifier la note, cliquez sur l’icône Modifier, puis modifiez le texte.
+1. (Facultatif) Pour supprimer la note, cliquez sur le X correspondant.
+
+Les notes font partie du scénario, de sorte que toutes les personnes qui l’ouvrent les voient. Pour afficher ou masquer toutes les notes, cliquez sur le bouton **[!UICONTROL Notes]** de la barre d&#39;outils. Vous pouvez toujours ajouter une note à un module en cliquant dessus avec le bouton droit.
+
+L’expérience classique conserve les notes ajoutées à la zone de travail, mais ne les affiche pas.

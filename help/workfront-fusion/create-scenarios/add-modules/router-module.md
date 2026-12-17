@@ -11,9 +11,9 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: cc160f0e8c2465b4f102b6d1755088335b2a9fe5
+source-git-commit: 4b14a6cb125a94f7ba571202caf3004cd28b32f0
 workflow-type: tm+mt
-source-wordcount: '1869'
+source-wordcount: '1882'
 ht-degree: 10%
 ---
 # Ajouter un module Routeur et configurer des itinéraires
@@ -65,13 +65,13 @@ Vous devez ajouter un module Routeur avant de configurer des itinéraires.
 ### Ajouter un module Routeur à un scénario dans la nouvelle expérience (Recommandé)
 
 1. Cliquez sur l’onglet **[!UICONTROL Scénarios]** dans le panneau de gauche.
-1. Sélectionnez le scénario dans lequel vous souhaitez ajouter un routeur.
+1. Select scénario dans lequel vous souhaitez ajouter un routeur.
 1. Cliquez n’importe où sur le scénario pour accéder à l’éditeur de scénarios.
-1. Pointez sur le bord droit du module après lequel vous souhaitez ajouter le routeur, puis cliquez sur **[!UICONTROL Ajouter un autre module]** lorsqu&#39;il apparaît. Dans la liste qui s’ouvre, sélectionnez la catégorie **[!UICONTROL Intégré]**, puis sélectionnez **[!UICONTROL Ordonnancement]** > **[!UICONTROL Routeur]**.
+1. Pointez sur le bord droit du module après lequel vous souhaitez ajouter le routeur, puis cliquez sur **[!UICONTROL Ajouter un autre module]** lorsqu&#39;il apparaît. Dans la liste qui s’ouvre, sélectionnez la catégorie **[!UICONTROL Intégrée]**, puis sélectionnez **[!UICONTROL Contrôle de flux]** > **[!UICONTROL Routeur]**.
 
    Ou
 
-   Pour insérer le module Router entre deux modules, cliquez avec le bouton droit de la souris sur le chemin reliant les deux modules, puis sélectionnez **[!UICONTROL Ajouter un routeur]**.
+   Pour insérer le module Router entre deux modules, cliquez avec le bouton droit sur le chemin reliant les deux modules, puis sélectionnez **[!UICONTROL Ajouter un routeur]**.
 
    ![Ajouter un routeur entre deux modules](assets/add-a-module-between-modules.png)
 
@@ -88,22 +88,22 @@ Vous devez ajouter un module Routeur avant de configurer des itinéraires.
 
    Les itinéraires sont organisés dans l’ordre dans lequel ils s’exécutent. L’itinéraire supérieur s’exécute en premier.
 
-1. (Facultatif) Pour modifier l’ordre des itinéraires, cliquez avec le bouton droit de la souris sur le module Router et sélectionnez **Order routes**. Effectuez un glisser-déposer des itinéraires dans l’ordre dans lequel vous souhaitez qu’ils s’exécutent. Les routes sont marquées par le premier module qui suit le routeur (le premier module de la route).
+1. (Facultatif) Pour modifier l’ordre des itinéraires, cliquez avec le bouton droit de la souris sur le module Router et sélectionnez **Ordonner les itinéraires**. Effectuez un glisser-déposer des itinéraires dans l’ordre dans lequel vous souhaitez qu’ils s’exécutent. Les routes sont marquées par le premier module qui suit le routeur (le premier module de la route).
 1. (Facultatif) Pour désactiver un itinéraire, cliquez avec le bouton droit sur le chemin qui mène du routeur à cet itinéraire, et sélectionnez **Désactiver l&#39;itinéraire**.
 
-   Les itinéraires désactivés affichent des points gris menant du routeur au premier module de l&#39;itinéraire, et affichent une icône d&#39;itinéraire désactivé ![icône d&#39;itinéraire désactivé](assets/disabled-route-icon.png) sur le libellé.
+   Les itinéraires désactivés affichent des points gris menant du routeur au premier module de l&#39;itinéraire, et affichent une icône d&#39;itinéraire désactivé ![Icône d&#39;itinéraire désactivé](assets/disabled-route-icon.png) sur le libellé.
 
-1. (Facultatif et conditionnel) Pour activer un itinéraire désactivé, cliquez sur l’icône d’itinéraire désactivé ![icône d’itinéraire désactivé](assets/disabled-route-icon.png) sur le libellé de l’itinéraire.
-1. Passez à [&#x200B; Ajouter un filtre à un itinéraire dans la nouvelle expérience &#x200B;](#add-a-filter-to-a-route-in-the-new-experience-recommended).
+1. (Facultatif et conditionnel) Pour activer un itinéraire désactivé, cliquez sur l&#39;icône d&#39;itinéraire désactivé ![Itinéraire désactivé](assets/disabled-route-icon.png) sur le libellé de l&#39;itinéraire.
+1. Continuer vers [Ajoutez un filtre à un itinéraire dans la nouvelle expérience](#add-a-filter-to-a-route-in-the-new-experience-recommended).
 
 ### Ajoutez un module Routeur à un scénario dans l’expérience classique
 
 1. Cliquez sur l’onglet **[!UICONTROL Scénarios]** dans le panneau de gauche.
-1. Sélectionnez le scénario dans lequel vous souhaitez ajouter un routeur.
+1. Select scénario dans lequel vous souhaitez ajouter un routeur.
 1. Cliquez n’importe où sur le scénario pour accéder à l’éditeur de scénarios.
-1. Dans l&#39;éditeur de scénarios, cliquez sur la poignée droite du module après lequel vous souhaitez ajouter le routeur, puis sélectionnez **[!UICONTROL Flow Control]** > **Router** dans la liste des modules qui s&#39;affiche.
+1. Dans l’éditeur de scénarios, cliquez sur la poignée droite du module après lequel vous souhaitez ajouter le routeur, puis sélectionnez **[!UICONTROL Contrôle de flux]** > **Router** dans la liste des modules qui s’affiche.
 
-   ![Connecter l’itinéraire](assets/connect-the-router-350x108.png)
+   ![Connecter l&#39;itinéraire](assets/connect-the-router-350x108.png)
 
    Ou
 
@@ -119,20 +119,20 @@ Vous devez ajouter un module Routeur avant de configurer des itinéraires.
 
    Ou
 
-   Cliquez sur l’icône Alignement automatique ![icône Alignement automatique](assets/auto-align.png).
+   Cliquez sur l’icône d’alignement automatique ![icône d’alignement automatique](assets/auto-align.png).
 
    Les itinéraires sont organisés dans l’ordre dans lequel ils s’exécutent. L’itinéraire supérieur s’exécute en premier.
 
-1. (Facultatif) Pour modifier l’ordre des itinéraires, cliquez avec le bouton droit de la souris sur le module Router et sélectionnez **Ordre des itinéraires** Faites glisser les itinéraires dans l’ordre dans lequel vous souhaitez qu’ils s’exécutent. Les routes sont marquées par le premier module qui suit le routeur (le premier module de la route).
+1. (Facultatif) Pour modifier l’ordre des itinéraires, cliquez avec le bouton droit de la souris sur le module Routeur et sélectionnez **Ordonner les itinéraires** Faites glisser les itinéraires dans l’ordre dans lequel vous souhaitez qu’ils s’exécutent. Les routes sont marquées par le premier module qui suit le routeur (le premier module de la route).
 
-   ![Commande d&#39;itinéraire](assets/order-routes.png)
+   ![Itinéraire de commande](assets/order-routes.png)
 
 1. (Facultatif) Pour désactiver une route, cliquez avec le bouton droit sur les points qui mènent du routeur à cette route, et sélectionnez **Désactiver la route**.
 
-   Les itinéraires désactivés affichent des points gris menant du routeur au premier module de l&#39;itinéraire, et affichent une icône d&#39;itinéraire désactivé ![icône d&#39;itinéraire désactivé](assets/disabled-route-icon.png) sur le libellé.
+   Les itinéraires désactivés affichent des points gris menant du routeur au premier module de l&#39;itinéraire, et affichent une icône d&#39;itinéraire désactivé ![Icône d&#39;itinéraire désactivé](assets/disabled-route-icon.png) sur le libellé.
 
-1. (Facultatif et conditionnel) Pour activer un itinéraire désactivé, cliquez sur l’icône d’itinéraire désactivé ![icône d’itinéraire désactivé](assets/disabled-route-icon.png) sur le libellé de l’itinéraire.
-1. Passez à [&#x200B; Ajouter un filtre à un itinéraire dans l’expérience classique &#x200B;](#add-a-filter-to-a-route-in-the-classic-experience).
+1. (Facultatif et conditionnel) Pour activer un itinéraire désactivé, cliquez sur l&#39;icône d&#39;itinéraire désactivé ![Itinéraire désactivé](assets/disabled-route-icon.png) sur le libellé de l&#39;itinéraire.
+1. Continuer vers [Ajoutez un filtre à un itinéraire dans l’expérience classique](#add-a-filter-to-a-route-in-the-classic-experience).
 
 ## Ajouter un filtre à un itinéraire
 
@@ -148,7 +148,7 @@ Les routeurs avec filtres affichent l’icône de filtre ![icône de filtre](ass
 ### Ajouter un filtre à un itinéraire dans la nouvelle expérience (Recommandé)
 
 1. Cliquez sur l’onglet **[!UICONTROL Scénarios]** dans le panneau de gauche.
-1. Sélectionnez le scénario dans lequel vous souhaitez ajouter un filtre.
+1. Select scénario dans lequel vous souhaitez ajouter un filtre.
 1. Cliquez n’importe où sur le scénario pour accéder à l’éditeur de scénarios.
 1. Cliquez avec le bouton gauche de la souris sur le chemin d’accès où vous souhaitez définir un filtre. Il s&#39;agit du chemin entre le module de routage et le premier module de la route.
 
@@ -164,15 +164,15 @@ Les routeurs avec filtres affichent l’icône de filtre ![icône de filtre](ass
 1. Cliquez sur **[!UICONTROL OK]** pour enregistrer la configuration des filtres.
 1. (Conditionnel) Si le nom du filtre est trop long pour tenir dans le libellé, pointez sur le libellé pour afficher le nom entier.
 
-1. Passez à [&#x200B; Configurer un itinéraire de secours dans la nouvelle expérience &#x200B;](#configure-a-fallback-route-in-the-new-experience-recommended).
+1. Passez à [Configurer un itinéraire de secours dans la nouvelle expérience](#configure-a-fallback-route-in-the-new-experience-recommended).
 
 ### Ajouter un filtre à un itinéraire dans l’expérience classique
 
 1. Cliquez sur l’onglet **[!UICONTROL Scénarios]** dans le panneau de gauche.
-1. Sélectionnez le scénario dans lequel vous souhaitez ajouter un filtre.
+1. Select scénario dans lequel vous souhaitez ajouter un filtre.
 1. Cliquez n’importe où sur le scénario pour accéder à l’éditeur de scénarios.
-1. Cliquez sur l’icône clé à molette ![Clé à molette](assets/wrench-icon.png) sur le chemin d’accès où vous souhaitez définir un filtre. Il s&#39;agit du chemin entre le module de routage et le premier module de la route.
-1. Sélectionnez **Configurer un filtre.**
+1. Cliquez sur l’icône de clé à molette ![Clé à molette](assets/wrench-icon.png) sur le chemin d’accès où vous souhaitez définir un filtre. Il s&#39;agit du chemin entre le module de routage et le premier module de la route.
+1. Select **Configurer un filtre.**
 1. Dans le champ libellé du panneau qui s’affiche, ajoutez un libellé. Ce libellé s’affiche dans le scénario.
 1. Configurez les conditions de filtrage.
 
@@ -181,7 +181,7 @@ Les routeurs avec filtres affichent l’icône de filtre ![icône de filtre](ass
 1. Cliquez sur **[!UICONTROL OK]** pour enregistrer la configuration des filtres.
 1. (Conditionnel) Si le nom du filtre est trop long pour tenir dans le libellé, pointez sur le libellé pour afficher le nom entier.
 
-1. Passez à [&#x200B; Configurer un itinéraire de secours dans l’expérience classique &#x200B;](#configure-a-fallback-route-in-the-classic-experience).
+1. Passez à [Configurer un itinéraire de secours dans l’expérience classique](#configure-a-fallback-route-in-the-classic-experience).
 
 ## Configuration d’un itinéraire de secours
 
@@ -197,7 +197,7 @@ Vous pouvez activer un itinéraire de secours dans le panneau de filtrage.
 ### Configurer un itinéraire de secours dans la nouvelle expérience (Recommandé)
 
 1. Cliquez sur l’onglet **[!UICONTROL Scénarios]** dans le panneau de gauche.
-1. Sélectionnez le scénario dans lequel vous souhaitez ajouter un itinéraire de secours.
+1. Select scénario dans lequel vous souhaitez ajouter un itinéraire de secours.
 1. Cliquez n’importe où sur le scénario pour accéder à l’éditeur de scénarios.
 1. Cliquez avec le bouton gauche de la souris sur le chemin d’accès où vous souhaitez définir un filtre. Il s&#39;agit du chemin entre le module de routage et le premier module de la route.
 
@@ -206,29 +206,29 @@ Vous pouvez activer un itinéraire de secours dans le panneau de filtrage.
 1. Dans le champ libellé du panneau qui s’affiche, ajoutez un libellé. Ce libellé s’affiche dans le scénario.
 1. Cochez la case itinéraire de secours .
 
-   ![&#x200B; Itinéraire de secours &#x200B;](assets/fallback-route-new.png)
+   ![Itinéraire de secours](assets/fallback-route-new.png)
 
 1. Cliquez sur **[!UICONTROL OK]** pour enregistrer la configuration des filtres.
 
-Le libellé de l’itinéraire de secours s’affiche en vert **Fallback**.
+Le libellé de l’itinéraire de secours affiche **Secours** en vert.
 
 ### Configurer un itinéraire de secours dans l’expérience classique
 
 1. Cliquez sur l’onglet **[!UICONTROL Scénarios]** dans le panneau de gauche.
-1. Sélectionnez le scénario dans lequel vous souhaitez ajouter un itinéraire de secours.
+1. Select scénario dans lequel vous souhaitez ajouter un itinéraire de secours.
 1. Cliquez n’importe où sur le scénario pour accéder à l’éditeur de scénarios.
-1. Cliquez sur l’icône clé à molette ![Clé à molette](assets/wrench-icon.png) sur le chemin d’accès où vous souhaitez définir un filtre. Il s&#39;agit du chemin entre le module de routage et le premier module de la route.
-1. Sélectionnez **Configurer un filtre.**
+1. Cliquez sur l’icône de clé à molette ![Clé à molette](assets/wrench-icon.png) sur le chemin d’accès où vous souhaitez définir un filtre. Il s&#39;agit du chemin entre le module de routage et le premier module de la route.
+1. Select **Configurer un filtre.**
 1. Dans le champ libellé du panneau qui s’affiche, ajoutez un libellé. Ce libellé s’affiche dans le scénario.
 1. Cochez la case itinéraire de secours .
 
-   ![&#x200B; Itinéraire de secours &#x200B;](assets/fallback-route-350x260.png)
+   ![Itinéraire de secours](assets/fallback-route-350x260.png)
 
 1. Cliquez sur **[!UICONTROL OK]** pour enregistrer la configuration des filtres.
 
 L’itinéraire de secours est signalé par une flèche différente dans le module Router :
 
-![Routeur de connexion fléché](assets/arrow-sign-in-router-module-350x361.png)
+![Connexion avec flèche au routeur](assets/arrow-sign-in-router-module-350x361.png)
 
 ## Replier un routeur
 
@@ -239,7 +239,7 @@ L’itinéraire de secours est signalé par une flèche différente dans le modu
 Dans la nouvelle expérience, vous pouvez plier un routeur pour masquer temporairement ses itinéraires. Cela s’avère utile dans les scénarios volumineux.
 
 1. Ouvrez le scénario dans l’éditeur de scénarios, en mode d’édition.
-1. Cliquez avec le bouton droit sur le routeur que vous souhaitez replier, puis sélectionnez **Replier les itinéraires**
+1. Cliquez avec le bouton droit sur le routeur à replier, puis sélectionnez **Replier les itinéraires**
 
 Le routeur plié montre le nombre d&#39;itinéraires et de modules masqués, y compris la gravité de tous les avertissements ou erreurs masqués.
 
@@ -247,19 +247,19 @@ Le routeur plié montre le nombre d&#39;itinéraires et de modules masqués, y c
 
 Le pliage d&#39;un routeur ne supprime ou ne désactive rien. Les historiques de recherche, de validation, de Live Trail et d’exécution étendent automatiquement un routeur plié lorsqu’ils doivent afficher un module qui s’y trouve.
 
-L’état replié est enregistré avec le scénario et fonctionne avec les options Annuler et Rétablir. Lorsque vous vérifiez l’exécution d’un scénario, le scénario complet s’affiche toujours.
+L’état replié est enregistré pour vous uniquement, de sorte qu’il ne modifie pas le scénario pour les autres utilisateurs. Pour plus d&#39;informations, consultez [Votre propre mise en page d&#39;un scénario](/help/workfront-fusion/get-started-with-fusion/navigate-fusion/scenario-editor.md#your-own-layout-of-a-scenario).<!-- BECKY CHECK ME: The previous text said the folded state is saved with the scenario and works with undo and redo. The new handoff says folding is now saved only for the user and undo/redo do not apply to layout changes. Confirm the undo/redo part for folding. --> Lorsque vous vérifiez l’exécution d’un scénario, le scénario complet s’affiche toujours.
 
-## Exemple : cas d’utilisation `if/else`
+## Exemple : cas d&#39;utilisation `if/else`
 
 >[!BEGINSHADEBOX]
 
 Un cas d’utilisation type de la route de secours consiste à poursuivre le flux avec une route si la condition est remplie et avec une autre route si elle ne l’est pas. comme dans les étapes suivantes :
 
-Dans cet exemple, le premier itinéraire est configuré avec un filtre. Il s’agit du composant `if`.
+Dans cet exemple, le premier itinéraire est configuré avec un filtre. Cela représente le composant `if`.
 
-![Configurer un filtre dans l’itinéraire](assets/new-filter-specific-user-unmarked.png)
+![Configurer un filtre dans l&#39;itinéraire](assets/new-filter-specific-user-unmarked.png)
 
-La deuxième route est configurée comme route de secours. Il s’agit du composant `else`.
+La deuxième route est configurée comme route de secours. Cela représente le composant `else`.
 
 ![Activer l’option de secours](assets/new-not-specific-user-unmarked.png)
 
