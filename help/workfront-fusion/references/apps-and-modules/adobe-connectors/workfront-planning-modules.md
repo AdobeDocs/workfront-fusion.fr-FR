@@ -1,6 +1,6 @@
 ---
 title: Modules de planification Adobe Workfront
-description: Avec les modules [!DNL Adobe Workfront Planning], vous pouvez lancer un scénario Adobe Workfront Fusion en fonction des événements de votre compte Workfront Planning [!DNL Adobe], créer, lire ou mettre à jour des contrats et d’autres enregistrements, rechercher des enregistrements à l’aide des critères que vous avez définis et charger des documents.
+description: Avec les modules [!DNL Adobe Workfront Planning], vous pouvez démarrer un scénario Adobe Workfront Fusion en fonction des événements de votre compte Workfront Planning [!DNL Adobe], créer, lire ou mettre à jour des contrats et d’autres enregistrements, rechercher des enregistrements à l’aide des critères que vous avez définis et charger des documents.
 author: Becky
 feature: Workfront Fusion
 exl-id: d1bc9e39-da49-4090-a106-14b52855bc8f
@@ -16,10 +16,10 @@ feature_v2:
 topic_v2:
   - id: bce87dde-a4ab-44c9-8a18-ad66e4ddb377
     internal-label: Customer experience
-source-git-commit: 01689332f97c15b317e686d11a27cb4dc7e2e8bd
+source-git-commit: 7252a103ae60c7f21453caa069fd3fdb6013f8c1
 workflow-type: tm+mt
-source-wordcount: '6779'
-ht-degree: 41%
+source-wordcount: '6923'
+ht-degree: 40%
 ---
 
 # Modules de planification Adobe Workfront
@@ -82,14 +82,15 @@ Le connecteur Adobe Workfront Planning utilise les éléments suivants :
  </tbody> 
  </table>
 
-## Connexion de Workfront Planning à Workfront Fusion
+## Créer et gérer des connexions Workfront Planning {#connect-workfront-planning-to-workfront-fusion}
 
 Le connecteur Workfront Planning utilise OAuth 2.0 pour se connecter à Workfront Planning.
 
-Vous pouvez créer une connexion à votre compte Workfront Planning directement depuis un module Workfront Planning Fusion.
+Vous pouvez créer une connexion à votre compte Workfront Planning directement depuis un module Workfront Planning Fusion. Vous pouvez modifier la connexion après l’avoir créée.
 
 * [Se connecter à Workfront Planning à l’aide de l’ID client et du secret client](#connect-to-workfront-planning-using-client-id-and-client-secret)
 * [Connexion à Workfront Planning à l’aide d’une connexion serveur à serveur](#connect-to-workfront--planning-using-a-server-to-server-connection)
+* [Modification d’une connexion Workfront Planning](#edit-a-workfront-planning-connection)
 
 ### Se connecter à Workfront Planning à l’aide de l’ID client et du secret client
 
@@ -105,7 +106,7 @@ Vous pouvez créer une connexion à votre compte Workfront Planning directement 
       <tr>
         <td role="rowheader">[!UICONTROL Connection type]</td>
         <td>
-          <p>Sélectionnez la connexion <b>Authentification </b>.</p>
+          <p>Connexion à Select <b>Adobe Workfront auth</b>.</p>
         </td>
       </tr>
       <tr>
@@ -205,6 +206,19 @@ Vous pouvez créer une connexion à votre compte Workfront Planning directement 
 >* Les connexions OAuth 2.0 à l’API Workfront ne dépendent plus des clés API.
 >* Pour créer une connexion à un environnement Sandbox Workfront, vous devez créer une application OAuth2 dans cet environnement, puis utiliser l’ID client et le secret client générés par cette application dans la connexion.
 
+### Modification d’une connexion Workfront Planning
+
+Workfront Planning utilise les connexions Adobe Workfront. La modification d’une connexion Adobe Workfront s’applique donc également à chaque scénario Workfront Planning qui l’utilise. Vos scénarios continuent d’utiliser la même connexion.
+
+<!-- BECKY CHECK ME: The wiki says Workfront Planning uses the Adobe Workfront connections (Adobe Workfront auth and Server-to-Server), and does not list the Planning 'Client ID and Client secret' connection type. Confirm that Planning connections can be edited and which types. -->
+
+| Type de connexion | Champs modifiables | Comment les nouvelles valeurs sont vérifiées |
+| --- | --- | --- |
+| Authentification Adobe Workfront | Nom de l’instance, chemin de l’instance. Avancé : ID client, secret client, portées, préfixe hôte, piste IMS | Ouvre une fenêtre de connexion, dans laquelle vous vous connectez à Adobe avec les nouveaux paramètres. |
+| Adobe Workfront serveur à serveur | Nom de l’instance, chemin de l’instance, ID client, secret client, portées. Avancé : préfixe hôte, piste IMS | Demande un nouveau jeton à Adobe IMS avec les nouvelles valeurs. Aucune fenêtre de connexion ne s’ouvre. |
+
+Pour connaître les étapes de modification d’une connexion, voir [Modifier une connexion](/help/workfront-fusion/create-scenarios/connect-to-apps/manage-connections.md#edit-a-connection) dans l’article Gestion des connexions.
+
 ## Modules [!DNL Adobe Workfront Planning] version 2 et leurs champs
 
 >[!IMPORTANT]
@@ -260,7 +274,7 @@ Ce module d&#39;action crée un espace de travail dans Planning.
       <td role="rowheader">
         <p>Couleur</p>
       </td>
-      <td>Sélectionnez la couleur que vous souhaitez utiliser pour représenter le nouveau type d’enregistrement</td> 
+      <td>Select la couleur que vous souhaitez utiliser pour représenter le nouveau type d’enregistrement</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -356,7 +370,7 @@ Ce module d&#39;action met à jour un nouvel espace de travail dans Planning.
       <td role="rowheader">
         <p>[!UICONTROL Workspace]</p>
       </td>
-      <td>Sélectionnez l’espace de travail à mettre à jour.</td> 
+      <td>Select l’espace de travail à mettre à jour.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -374,7 +388,7 @@ Ce module d&#39;action met à jour un nouvel espace de travail dans Planning.
       <td role="rowheader">
         <p>Couleur</p>
       </td>
-      <td>Sélectionnez la couleur que vous souhaitez utiliser pour représenter le nouveau type d’enregistrement</td> 
+      <td>Select la couleur que vous souhaitez utiliser pour représenter le nouveau type d’enregistrement</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -392,13 +406,13 @@ Ce module d&#39;action met à jour un nouvel espace de travail dans Planning.
       <td role="rowheader">
         <p>Sections de type d’enregistrement</p>
       </td>
-      <td>Pour chaque section de type d’enregistrement que vous souhaitez ajouter à cet espace de travail, cliquez sur <b>Ajouter un élément</b> et saisissez le nom de la section, les ID de type d’enregistrement et si vous souhaitez remplacer les ID de type d’enregistrement existants.</td> 
+      <td>Pour chaque section de type d'enregistrement que vous souhaitez ajouter à cet espace de travail, cliquez sur <b>Ajouter un élément</b> et saisissez le nom de la section, les ID de type d'enregistrement et si vous souhaitez remplacer les ID de type d'enregistrement existants.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>Sections de type d’enregistrement &gt; Remplacer</p>
       </td>
-      <td>Choisissez de remplacer les sections existantes par celles du module. Si ce n'est pas le cas, les sections du module sont ajoutées à la liste existante des sections.</td> 
+      <td>Select si les sections existantes doivent être remplacées par celles du module . Si ce n'est pas le cas, les sections du module sont ajoutées à la liste existante des sections.</td> 
     </tr>
   </tbody>
 </table>
@@ -430,7 +444,7 @@ Ce module d&#39;action crée un nouveau type d&#39;enregistrement dans l&#39;esp
       <td role="rowheader">
         <p>[!UICONTROL Workspace]</p>
       </td>
-      <td>Sélectionnez l’espace de travail dans lequel vous souhaitez créer un type d’enregistrement.</td> 
+      <td>Select l’espace de travail dans lequel vous souhaitez créer un type d’enregistrement.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -454,7 +468,7 @@ Ce module d&#39;action crée un nouveau type d&#39;enregistrement dans l&#39;esp
       <td role="rowheader">
         <p>Couleur</p>
       </td>
-      <td>Sélectionnez la couleur que vous souhaitez utiliser pour représenter le nouveau type d’enregistrement</td> 
+      <td>Select la couleur que vous souhaitez utiliser pour représenter le nouveau type d’enregistrement</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -502,7 +516,7 @@ Ce module récupère une liste des types d’enregistrements dans un compte Adob
       <td role="rowheader">
         <p>[!UICONTROL Workspace]</p>
       </td>
-      <td>Sélectionnez un espace de travail. Le module renvoie les types d’enregistrements globaux qui peuvent être ajoutés à cet espace de travail.</td> 
+      <td>Select un espace de travail. Le module renvoie les types d’enregistrements globaux qui peuvent être ajoutés à cet espace de travail.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -550,7 +564,7 @@ Ce module récupère une liste des types d’enregistrements disponibles dans un
       <td role="rowheader">
         <p>[!UICONTROL Workspace]</p>
       </td>
-      <td>Sélectionnez l’espace de travail pour lequel vous souhaitez récupérer les types d’enregistrements.</td> 
+      <td>Select l’espace de travail pour lequel vous souhaitez récupérer les types d’enregistrements.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -598,13 +612,13 @@ Ce module met à jour un type d’enregistrement.
       <td role="rowheader">
         <p>[!UICONTROL Workspace]</p>
       </td>
-      <td>Sélectionnez l’espace de travail dans lequel vous souhaitez mettre à jour un type d’enregistrement.</td> 
+      <td>Select l’espace de travail dans lequel vous souhaitez mettre à jour un type d’enregistrement.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Record type]</p>
       </td>
-      <td>Sélectionnez l’espace de travail dans lequel vous souhaitez mettre à jour un type d’enregistrement.</td> 
+      <td>Select l’espace de travail dans lequel vous souhaitez mettre à jour un type d’enregistrement.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -634,31 +648,31 @@ Ce module met à jour un type d’enregistrement.
       <td role="rowheader">
         <p>Couleur</p>
       </td>
-      <td>Sélectionnez la couleur que vous souhaitez utiliser pour représenter le nouveau type d’enregistrement</td> 
+      <td>Select la couleur que vous souhaitez utiliser pour représenter le nouveau type d’enregistrement</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>Liable avec les identifiants Workspace</p>
       </td>
-      <td>Pour chaque espace de travail vers lequel vous souhaitez que ce type d’enregistrement puisse créer un lien, cliquez sur <b>Ajouter un élément</b> et saisissez l’identifiant de l’espace de travail.</td> 
+      <td>Pour chaque espace de travail vers lequel vous souhaitez que ce type d'enregistrement puisse établir un lien, cliquez sur <b>Ajouter un élément</b> et saisissez l'identifiant de l'espace de travail.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>Liable avec les Workspace ID &gt; Remplacer</p>
       </td>
-      <td>Choisissez de remplacer les espaces de travail existants par ceux du module . Si non, les espaces de travail du module sont ajoutés à la liste existante des espaces de travail.</td> 
+      <td>Select si les espaces de travail existants doivent être remplacés par ceux du module . Si non, les espaces de travail du module sont ajoutés à la liste existante des espaces de travail.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>Autorisé à créer un type d’enregistrement dynamique</p>
       </td>
-      <td>Pour chaque objet autorisé à créer des types d’enregistrements dynamiques à partir de ce type d’enregistrement, cliquez sur <b>Ajouter un élément</b> et saisissez le type et l’ID de l’objet.</td> 
+      <td>Pour chaque objet autorisé à créer des types d'enregistrements dynamiques à partir de ce type d'enregistrement, cliquez sur <b>Ajouter un élément</b> et saisissez le type et l'ID de l'objet.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>Autorisé à créer un type d’enregistrement dynamique &gt; Remplacer</p>
       </td>
-      <td>Choisissez s'il faut remplacer les sujets existants par ceux du module. Si non, les sujets du module sont ajoutés à la liste existante des sujets.</td> 
+      <td>Select si les objets existants doivent être remplacés par ceux du module . Si non, les sujets du module sont ajoutés à la liste existante des sujets.</td> 
     </tr>
   </tbody>
 </table>
@@ -694,7 +708,7 @@ Cette action crée un enregistrement unique dans Workfront Planning. Cette versi
       <td role="rowheader">
         <p>[!UICONTROL Workspace]</p>
       </td>
-      <td>Sélectionnez l’espace de travail dans lequel vous souhaitez créer un enregistrement.</td> 
+      <td>Select l’espace de travail dans lequel vous souhaitez créer un enregistrement.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -704,9 +718,9 @@ Cette action crée un enregistrement unique dans Workfront Planning. Cette versi
     </tr>
     <tr>
       <td role="rowheader">
-        <p>Sélectionner les champs à mapper</p>
+        <p>Champs Select à mapper</p>
       </td>
-      <td>Sélectionnez les champs pour lesquels vous souhaitez fournir des valeurs lors de la création du module.</td> 
+      <td>Select les champs pour lesquels vous souhaitez fournir des valeurs lors de la création du module.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -735,7 +749,7 @@ Nous vous recommandons d’utiliser le nouveau module Créer un enregistrement ,
       <td role="rowheader">
         <p>[!UICONTROL Workspace]</p>
       </td>
-      <td>Sélectionnez l’espace de travail dans lequel vous souhaitez créer un enregistrement.</td> 
+      <td>Select l’espace de travail dans lequel vous souhaitez créer un enregistrement.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -810,13 +824,13 @@ Ce module récupère une liste de tous les enregistrements du type d’enregistr
       <td role="rowheader">
         <p>[!UICONTROL Workspace]</p>
       </td>
-      <td>Sélectionnez l’espace de travail qui contient les enregistrements à récupérer.</td> 
+      <td>Select l’espace de travail contenant les enregistrements à récupérer.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Record type]</p>
       </td>
-      <td>Sélectionnez le type d'enregistrement à renvoyer.</td> 
+      <td>Select type d’enregistrement à renvoyer.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -843,25 +857,25 @@ Ce module réorganise un ou plusieurs enregistrements dans un type d&#39;enregis
       <td role="rowheader">
         <p>[!UICONTROL Workspace]</p>
       </td>
-      <td>Sélectionnez l’espace de travail qui contient les enregistrements à déplacer.</td> 
+      <td>Select l’espace de travail contenant les enregistrements à déplacer.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Record type]</p>
       </td>
-      <td>Sélectionnez le type d’enregistrement à déplacer.</td> 
+      <td>Select type d’enregistrement à déplacer.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Espace de travail]</p>
       </td>
-      <td>Sélectionnez l’espace de travail qui contient les enregistrements à déplacer.</td> 
+      <td>Select l’espace de travail contenant les enregistrements à déplacer.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Espace de travail]</p>
       </td>
-      <td>Sélectionnez l’espace de travail qui contient les enregistrements à déplacer.</td> 
+      <td>Select l’espace de travail contenant les enregistrements à déplacer.</td> 
     </tr>
   </tbody>
 </table>
@@ -882,19 +896,19 @@ Retourner des enregistrements en fonction des critères que vous spécifiez.Cett
       <td role="rowheader">
         <p>[!UICONTROL Workspace]</p>
       </td>
-      <td>Sélectionnez l’espace de travail qui contient les enregistrements à récupérer.</td> 
+      <td>Select l’espace de travail contenant les enregistrements à récupérer.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Record type]</p>
       </td>
-      <td>Sélectionnez le type d’enregistrement qui contient les enregistrements à récupérer.</td> 
+      <td>Select Type d’enregistrement qui contient les enregistrements à récupérer.</td> 
     </tr>
     <tr>
       <td role="rowheader">
-        <p>Sélectionner les champs à mapper</p>
+        <p>Champs Select à mapper</p>
       </td>
-      <td>Sélectionnez les champs dont vous souhaitez mettre à jour les valeurs.</td> 
+      <td>Select les champs dont vous souhaitez mettre à jour les valeurs.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -923,13 +937,13 @@ Nous vous recommandons d’utiliser le nouveau module Mettre à jour un enregist
       <td role="rowheader">
         <p>[!UICONTROL Workspace]</p>
       </td>
-      <td>Sélectionnez l’espace de travail qui contient les enregistrements à récupérer.</td> 
+      <td>Select l’espace de travail contenant les enregistrements à récupérer.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Record type]</p>
       </td>
-      <td>Sélectionnez le type d’enregistrement qui contient les enregistrements à récupérer.</td> 
+      <td>Select Type d’enregistrement qui contient les enregistrements à récupérer.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -957,7 +971,7 @@ Ce module met à jour l’enregistrement spécifié. Cette version du module vou
       <td role="rowheader">
         <p>[!UICONTROL Workspace]</p>
       </td>
-      <td>Sélectionnez l’espace de travail contenant l’enregistrement à mettre à jour.</td> 
+      <td>Select l’espace de travail contenant l’enregistrement à mettre à jour.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -973,9 +987,9 @@ Ce module met à jour l’enregistrement spécifié. Cette version du module vou
     </tr>
     <tr>
       <td role="rowheader">
-        <p>Sélectionner les champs à mapper</p>
+        <p>Champs Select à mapper</p>
       </td>
-      <td>Sélectionnez les champs dont vous souhaitez mettre à jour les valeurs.</td> 
+      <td>Select les champs dont vous souhaitez mettre à jour les valeurs.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1006,7 +1020,7 @@ Nous vous recommandons d’utiliser le nouveau module Mettre à jour un enregist
       <td role="rowheader">
         <p>[!UICONTROL Workspace]</p>
       </td>
-      <td>Sélectionnez l’espace de travail contenant l’enregistrement à mettre à jour.</td> 
+      <td>Select l’espace de travail contenant l’enregistrement à mettre à jour.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1053,13 +1067,13 @@ Ce module d’action crée un champ sur le type d’enregistrement spécifié.
       <td role="rowheader">
         <p>[!UICONTROL Workspace]</p>
       </td>
-      <td>Sélectionnez l’espace de travail dans lequel vous souhaitez créer un champ.</td> 
+      <td>Select l’espace de travail dans lequel vous souhaitez créer un champ.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Record type]</p>
       </td>
-      <td>Sélectionnez le type d’enregistrement pour lequel vous souhaitez créer un champ.</td> 
+      <td>Select type d’enregistrement pour lequel vous souhaitez créer un champ.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1077,7 +1091,7 @@ Ce module d’action crée un champ sur le type d’enregistrement spécifié.
       <td role="rowheader">
         <p>Type de champ</p>
       </td>
-      <td>Sélectionnez le type de données du champ.</td> 
+      <td>Select du type de données du champ.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1146,13 +1160,13 @@ Ce module récupère une liste de champs pour un type d’enregistrement spécif
       <td role="rowheader">
         <p>[!UICONTROL Workspace]</p>
       </td>
-      <td>Sélectionnez l’espace de travail qui contient les champs que vous souhaitez renvoyer.</td> 
+      <td>Select l’espace de travail qui contient les champs que vous souhaitez renvoyer.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Record type]</p>
       </td>
-      <td>Sélectionnez le type d’enregistrement pour lequel vous souhaitez renvoyer des champs.</td> 
+      <td>Select type d’enregistrement pour lequel vous souhaitez renvoyer des champs.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1179,13 +1193,13 @@ Ce module met partiellement à jour un champ par son identifiant.
       <td role="rowheader">
         <p>[!UICONTROL Type de ressource]</p>
       </td>
-      <td>Sélectionnez le type de ressource qui contient le champ à mettre à jour.</td> 
+      <td>Select type de ressource contenant le champ à mettre à jour.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Field ID]</p>
       </td>
-      <td>Sélectionnez le champ à mettre à jour.</td> 
+      <td>Select du champ à mettre à jour.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1233,13 +1247,13 @@ Ce module d’action crée une vue pour le type d’enregistrement sélectionné
       <td role="rowheader">
         <p>[!UICONTROL Workspace]</p>
       </td>
-      <td>Sélectionnez l’espace de travail dans lequel vous souhaitez créer une vue.</td> 
+      <td>Select l’espace de travail dans lequel vous souhaitez créer une vue.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Record type]</p>
       </td>
-      <td>Sélectionnez le type d’enregistrement pour lequel vous souhaitez créer une vue.</td> 
+      <td>Select type d’enregistrement pour lequel vous souhaitez créer une vue.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1251,7 +1265,7 @@ Ce module d’action crée une vue pour le type d’enregistrement sélectionné
       <td role="rowheader">
         <p>Type d’affichage</p>
       </td>
-      <td>Indiquez si la nouvelle vue est de type Tableau, Chronologie ou Calendrier.</td> 
+      <td>Select indiquant si la nouvelle vue est de type tableau, chronologie ou calendrier.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1326,13 +1340,13 @@ Ce module récupère une liste de vues pour le type d’enregistrement spécifiq
       <td role="rowheader">
         <p>[!UICONTROL Workspace]</p>
       </td>
-      <td>Sélectionnez l’espace de travail contenant les vues à récupérer.</td> 
+      <td>Select l’espace de travail contenant les vues à récupérer.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Record type]</p>
       </td>
-      <td>Sélectionnez le type d’enregistrement qui contient les vues à récupérer.</td> 
+      <td>Select type d’enregistrement contenant les vues à récupérer.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1359,19 +1373,19 @@ Ce module d&#39;action met à jour la vue spécifiée.
       <td role="rowheader">
         <p>[!UICONTROL Workspace]</p>
       </td>
-      <td>Sélectionnez l’espace de travail dans lequel vous souhaitez mettre à jour une vue.</td> 
+      <td>Select l’espace de travail dans lequel vous souhaitez mettre à jour une vue.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>[!UICONTROL Record type]</p>
       </td>
-      <td>Sélectionnez le type d’enregistrement pour lequel vous souhaitez mettre à jour une vue.</td> 
+      <td>Select type d’enregistrement pour lequel vous souhaitez mettre à jour une vue.</td> 
     </tr>
     <tr>
       <td role="rowheader">
         <p>ID de vue</p>
       </td>
-      <td>Sélectionnez la vue à mettre à jour.</td> 
+      <td>Select la vue à mettre à jour.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1420,7 +1434,7 @@ Ce module d&#39;action rejette une ou plusieurs demandes d&#39;accès, spécifi�
       <td role="rowheader">
         <p>[!UICONTROL ID de requête]</p>
       </td>
-      <td>Pour chaque demande d’accès à ignorer, cliquez sur <b>Ajouter un élément</b> et saisissez l’ID de la demande.</td> 
+      <td>Pour chaque demande d’accès que vous souhaitez ignorer, cliquez sur <b>Ajouter un élément</b> et saisissez l’ID de la demande.</td> 
     </tr>
   </tbody>
 </table>
@@ -1441,7 +1455,7 @@ Ce module répertorie tous les utilisateurs, groupes et équipes qui ont une rel
       <td role="rowheader">
         <p>[!UICONTROL Type de ressource]</p>
       </td>
-      <td>Sélectionnez le type de ressource pour lequel vous souhaitez récupérer des informations.</td> 
+      <td>Select type de ressource pour lequel vous souhaitez récupérer des informations.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1468,7 +1482,7 @@ Ce module renvoie les autorisations d’affichage, de modification, de suppressi
       <td role="rowheader">
         <p>[!UICONTROL Type de ressource]</p>
       </td>
-      <td>Sélectionnez le type de ressource pour lequel vous souhaitez récupérer des autorisations.</td> 
+      <td>Select type de ressource pour lequel vous souhaitez récupérer les autorisations.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1495,7 +1509,7 @@ Ce module renvoie toutes les demandes d’accès en attente pour la ressource do
       <td role="rowheader">
         <p>[!UICONTROL Type de ressource]</p>
       </td>
-      <td>Sélectionnez le type de ressource pour lequel vous souhaitez récupérer des informations.</td> 
+      <td>Select type de ressource pour lequel vous souhaitez récupérer des informations.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1522,7 +1536,7 @@ Ce module crée ou met à jour une demande d&#39;accès pour l&#39;utilisateur a
       <td role="rowheader">
         <p>[!UICONTROL Type de ressource]</p>
       </td>
-      <td>Sélectionnez le type de ressource pour lequel vous souhaitez créer ou mettre à jour une demande d’accès.</td> 
+      <td>Select type de ressource pour lequel vous souhaitez créer ou mettre à jour une demande d’accès.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1643,11 +1657,11 @@ Ce module de déclenchement démarre un scénario lorsqu’un enregistrement, un
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Objects to watch]</td>
-      <td>Choisissez si vous souhaitez consulter les nouveaux enregistrements, les enregistrements mis à jour, les enregistrements nouveaux et mis à jour ou les enregistrements supprimés.</td>
+      <td>Select si vous souhaitez consulter les nouveaux enregistrements, les enregistrements mis à jour, les enregistrements nouveaux et mis à jour ou les enregistrements supprimés.</td>
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Type de configuration]</td>
-      <td>Choisissez si vous souhaitez une configuration simple ou une configuration avancée. <p>Pour plus d’informations sur la configuration avancée, consultez <a href="#example-of-advanced-logic-in-the-watch-events-module" class="MCXref xref" >Exemple de logique avancée dans le module Événements de contrôle</a> dans cet article.</td>
+      <td>Select si vous souhaitez une configuration simple ou une configuration avancée. <p>Pour plus d’informations sur la configuration avancée, consultez <a href="#example-of-advanced-logic-in-the-watch-events-module" class="MCXref xref" >Exemple de logique avancée dans le module Événements de contrôle</a> de cet article.</td>
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL State]</td>
@@ -1663,7 +1677,7 @@ Ce module de déclenchement démarre un scénario lorsqu’un enregistrement, un
     </tr>
     <tr data-mc-conditions=""> 
       <td> <p>[!UICONTROL Events filters]</p> </td> 
-      <td> <p>Vous pouvez définir des filtres pour ne surveiller que les enregistrements qui répondent aux critères sélectionnés.</p> <p>Pour chaque filtre, saisissez le champ que le filtre doit évaluer, l’opérateur et la valeur que le filtre doit autoriser. Vous pouvez utiliser plusieurs filtres en ajoutant des règles ET.</p> <p>Remarque : vous ne pouvez pas modifier les filtres dans les Webhooks Workfront existants. Pour configurer différents filtres pour les abonnements aux événements Workfront, supprimez le webhook actuel et créez-en un nouveau.</p> <p>Pour plus d’informations sur les filtres d’événement, consultez la section <a href="/help/workfront-fusion/references/apps-and-modules/adobe-connectors/workfront-modules.md#event-subscription-filters-in-the-workfront--watch-events-modules" class="MCXref xref"> Filtres d’abonnement aux événements dans les modules Workfront &gt; [!UICONTROL Watch Events]</a> dans l’article Modules Workfront .</p> </td> 
+      <td> <p>Vous pouvez définir des filtres pour ne surveiller que les enregistrements qui répondent aux critères sélectionnés.</p> <p>Pour chaque filtre, saisissez le champ que le filtre doit évaluer, l’opérateur et la valeur que le filtre doit autoriser. Vous pouvez utiliser plusieurs filtres en ajoutant des règles ET.</p> <p>Remarque : vous ne pouvez pas modifier les filtres dans les Webhooks Workfront existants. Pour configurer différents filtres pour les abonnements aux événements Workfront, supprimez le webhook actuel et créez-en un nouveau.</p> <p>Pour plus d’informations sur les filtres d’événement, consultez <a href="/help/workfront-fusion/references/apps-and-modules/adobe-connectors/workfront-modules.md#event-subscription-filters-in-the-workfront--watch-events-modules" class="MCXref xref">Filtres d’abonnement aux événements dans les modules Workfront &gt; [!UICONTROL Watch Events]</a> dans l’article Modules Workfront .</p> </td> 
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Objects to watch]</td>
@@ -1679,7 +1693,7 @@ Ce module de déclenchement démarre un scénario lorsqu’un enregistrement, un
       <td role="rowheader">[!UICONTROL Activer les hooks sécurisés]</td>
       <td>
        <p>Choisissez si vous souhaitez activer la sécurité basée sur authToken pour ce webhook.</p><p>
-       <b>REMARQUE </b> : depuis le 23 août 2026, Fusion active la sécurité basée sur authToken par défaut pour tous les modules Planification Workfront &gt; Événement de contrôle, y compris les modules existants. Si un webhook spécifique est rompu ou si vous devez le désactiver pour des raisons de compatibilité, vous pouvez désactiver l’option Activer les hooks sécurisés .</p>
+       <b>REMARQUE</b> : depuis le 23 août 2026, Fusion active la sécurité basée sur authToken par défaut pour tous les modules Workfront Planning &gt; Watch Event, y compris les modules existants. Si un webhook spécifique est rompu ou si vous devez le désactiver pour des raisons de compatibilité, vous pouvez désactiver l’option Activer les hooks sécurisés .</p>
       </td>
     </tr>
     <tr>
@@ -1691,7 +1705,7 @@ Ce module de déclenchement démarre un scénario lorsqu’un enregistrement, un
   </tbody>
 </table>
 
-Pour un exemple d’utilisation de la logique avancée sur ce module, voir [Exemple de logique avancée dans le module Événements de montre](#example-of-advanced-logic-in-the-watch-events-module).
+Pour un exemple d’utilisation de la logique avancée sur ce module, consultez [Exemple de logique avancée dans le module Événements de contrôle](#example-of-advanced-logic-in-the-watch-events-module).
 
 
 
@@ -1764,7 +1778,7 @@ Ce module de déclenchement démarre un scénario lorsqu’un enregistrement, un
     </tr>
     <tr data-mc-conditions=""> 
       <td> <p>[!UICONTROL Events filters]</p> </td> 
-      <td> <p>Vous pouvez définir des filtres pour ne surveiller que les enregistrements qui répondent aux critères sélectionnés.</p> <p>Pour chaque filtre, saisissez le champ que le filtre doit évaluer, l’opérateur et la valeur que le filtre doit autoriser. Vous pouvez utiliser plusieurs filtres en ajoutant des règles ET.</p> <p>Remarque : vous ne pouvez pas modifier les filtres dans les Webhooks Workfront existants. Pour configurer différents filtres pour les abonnements aux événements Workfront, supprimez le webhook actuel et créez-en un nouveau.</p> <p>Pour plus d’informations sur les filtres d’événement, consultez la section <a href="/help/workfront-fusion/references/apps-and-modules/adobe-connectors/workfront-modules.md#event-subscription-filters-in-the-workfront--watch-events-modules" class="MCXref xref"> Filtres d’abonnement aux événements dans les modules Workfront &gt; [!UICONTROL Watch Events]</a> dans l’article Modules Workfront .</p> </td> 
+      <td> <p>Vous pouvez définir des filtres pour ne surveiller que les enregistrements qui répondent aux critères sélectionnés.</p> <p>Pour chaque filtre, saisissez le champ que le filtre doit évaluer, l’opérateur et la valeur que le filtre doit autoriser. Vous pouvez utiliser plusieurs filtres en ajoutant des règles ET.</p> <p>Remarque : vous ne pouvez pas modifier les filtres dans les Webhooks Workfront existants. Pour configurer différents filtres pour les abonnements aux événements Workfront, supprimez le webhook actuel et créez-en un nouveau.</p> <p>Pour plus d’informations sur les filtres d’événement, consultez <a href="/help/workfront-fusion/references/apps-and-modules/adobe-connectors/workfront-modules.md#event-subscription-filters-in-the-workfront--watch-events-modules" class="MCXref xref">Filtres d’abonnement aux événements dans les modules Workfront &gt; [!UICONTROL Watch Events]</a> dans l’article Modules Workfront .</p> </td> 
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Objects to watch]</td>
@@ -1779,7 +1793,7 @@ Ce module de déclenchement démarre un scénario lorsqu’un enregistrement, un
   </tbody>
 </table>
 
-Pour un exemple d’utilisation de la logique avancée sur ce module, voir [Exemple de logique avancée dans le module Événements de montre](#example-of-advanced-logic-in-the-watch-events-module).
+Pour un exemple d’utilisation de la logique avancée sur ce module, consultez [Exemple de logique avancée dans le module Événements de contrôle](#example-of-advanced-logic-in-the-watch-events-module).
 
 ### Actions
 
@@ -1885,7 +1899,7 @@ Ce module d’action récupère une liste d’enregistrements en fonction des cr
       <td role="rowheader">
         <p>[!UICONTROL Record type]</p>
       </td>
-      <td>Sélectionnez le type d’enregistrement à rechercher.</td> 
+      <td>Select type d’enregistrement à rechercher.</td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -1897,7 +1911,7 @@ Ce module d’action récupère une liste d’enregistrements en fonction des cr
       <td role="rowheader">
         <p>[!UICONTROL Condition pour les filtres]</p>
       </td>
-      <td>Sélectionnez la condition de vos filtres :<ul><li><b>ET</b><p>Le module renvoie les enregistrements qui respectent <b>toutes</b> les valeurs de champ que vous avez sélectionnées.</p></li><li><b>OU</b><p>Le module renvoie les enregistrements qui correspondent à l’<b>une </b> valeurs de champ que vous avez sélectionnées.</p></li></ul></td> 
+      <td>Select la condition pour vos filtres :<ul><li><b>ET</b><p>Le module renvoie les enregistrements qui correspondent à <b>toutes</b> les valeurs de champ que vous avez sélectionnées.</p></li><li><b>OU</b><p>Le module renvoie les enregistrements qui correspondent à <b>l’une</b> des valeurs de champ que vous avez sélectionnées.</p></li></ul></td> 
     </tr>
     <tr>
       <td role="rowheader">
@@ -2025,7 +2039,7 @@ Ce module d’action récupère une liste de types d’enregistrement dans un co
     </tr>
     <tr>
       <td role="rowheader">[!UICONTROL Workspace]</td>
-      <td>Sélectionnez ou mappez l’espace de travail contenant les types d’enregistrements à récupérer.</td>
+      <td>Select ou mappez l’espace de travail contenant les types d’enregistrements à récupérer.</td>
     </tr>
   </tbody>
 </table>
@@ -2059,7 +2073,7 @@ Cette action met à jour un seul enregistrement dans Workfront Planning.
 </table>
 
 
-## Utiliser JSONata pour la répartition lisible des `record-types`
+## Utiliser JSONata pour la répartition `record-types` lisible
 
 L’expression JSONata suivante crée une sortie lisible par l’utilisateur de la requête Planning qui vous donne la répartition des types d’enregistrements. Le nom du type d’enregistrement, les noms des champs et les noms des options de champ (le cas échéant) sont ainsi lisibles par un nom et le reste de la structure reste intact.
 
@@ -2107,8 +2121,8 @@ Il s’agit d’un exemple du format pris par une logique avancée lors de l’u
 
 Tenez compte des points suivants lors de l’utilisation d’une logique avancée dans le module Événement de contrôle :
 
-* La première entrée de `"fieldvalue":` est l’identifiant de type d’enregistrement Planning extrait de l’URL. Dans cet exemple, l&#39;ID de type d&#39;enregistrement Planning est `Rt68c886502d4b5554ee80896b`.
+* La première entrée `"fieldvalue":` est l’ID de type d’enregistrement Planning extrait de l’URL. Dans cet exemple, l&#39;ID de type d&#39;enregistrement Planning est `Rt68c886502d4b5554ee80896b`.
 * Les données Planning sont renvoyées dans un tableau appelé `data `, qui apparaît dans cet exemple sous la forme `"fieldName": "data"`.
-* Les fieldNames Planning sont renvoyés sous la forme d&#39;identifiants commençant par `F`.
+* Les fieldNames Planning sont renvoyés sous la forme d&#39;ID commençant par `F`.
 * Comme cet exemple évalue un connecteur de filtre `OR`, il comporte deux entrées pour le même champ (`F68c886502d4b5554eec808975`).  Les deux options de liste déroulante en fonction desquelles le module effectue un filtrage sont `"planning"` et `"active"`.
 

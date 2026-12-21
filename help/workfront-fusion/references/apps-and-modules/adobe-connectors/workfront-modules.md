@@ -25,10 +25,10 @@ topic_v2:
     internal-label: Customer experience
   - id: c1579802-ddd4-4214-8a91-97b2066abe11
     internal-label: Troubleshooting
-source-git-commit: d3bb4ef202fd92ab7663ad5c2816c70e8bab6685
+source-git-commit: 7252a103ae60c7f21453caa069fd3fdb6013f8c1
 workflow-type: tm+mt
-source-wordcount: '7773'
-ht-degree: 89%
+source-wordcount: '7943'
+ht-degree: 87%
 ---
 # Modules Adobe Workfront
 
@@ -78,19 +78,20 @@ Pour obtenir des instructions sur la création d’un scénario, consultez les a
  </tbody> 
 </table>
 
-Pour plus d’informations sur le contenu de ce tableau, consultez [Conditions d’accès requises dans la documentation](/help/workfront-fusion/references/licenses-and-roles/access-level-requirements-in-documentation.md).
+Pour plus d’informations sur le contenu de ce tableau, consultez [Conditions d’accès requises dans la documentation Workfront](/help/workfront-fusion/references/licenses-and-roles/access-level-requirements-in-documentation.md).
 
 +++
 
-## Connecter Workfront à Workfront Fusion
+## Créer et gérer des connexions Workfront {#connect-workfront-to-workfront-fusion}
 
-Vous pouvez créer une connexion à votre compte Workfront directement à partir d’un module Workfront Fusion.
+Vous pouvez créer une connexion à votre compte Workfront directement à partir d’un module Workfront Fusion. Vous pouvez modifier la connexion après l’avoir créée.
 
 Les nouvelles connexions et les connexions que vous réautorisez se connectent avec votre compte Adobe (connexion à Adobe IMS ou Experience Cloud). Ils n’utilisent pas d’application Workfront OAuth2.
 
 * [Connexion à Workfront à l’aide de votre compte Adobe](#connect-to-workfront-using-your-adobe-account)
 * [Réautoriser une connexion existante](#reauthorize-an-existing-connection)
 * [Connexion à Workfront à l’aide d’une connexion de serveur à serveur](#connect-to-workfront-using-a-server-to-server-connection)
+* [Modification d’une connexion Workfront](#edit-a-workfront-connection)
 
 ### Connexion à Workfront à l’aide de votre compte Adobe
 
@@ -146,7 +147,7 @@ Les nouvelles connexions et les connexions que vous réautorisez se connectent a
 >
 >Les connexions que vous avez créées avant le 5 novembre 2026 continuent à fonctionner. Pour passer d’une connexion existante à la connexion à Adobe, réautorisez-la.
 
-Pour réautoriser une connexion, voir [Gestion des connexions](/help/workfront-fusion/manage-scenarios/manage-connections.md).
+Pour réautoriser une connexion, voir [Gérer les connexions](/help/workfront-fusion/manage-scenarios/manage-connections.md).
 
 
 ### Connexion à Workfront à l’aide d’une connexion de serveur à serveur
@@ -211,6 +212,20 @@ Pour réautoriser une connexion, voir [Gestion des connexions](/help/workfront-f
 >
 >* Les connexions OAuth 2.0 à l’API Workfront ne dépendent plus des clés API.
 >* Pour créer une connexion à un environnement Sandbox Workfront, vous devez créer une application OAuth2 dans cet environnement, puis utiliser l’ID client et le secret client générés par cette application dans la connexion.
+
+### Modification d’une connexion Workfront
+
+Vous pouvez modifier les paramètres d’une connexion Workfront existante sans créer de nouvelle connexion. Vos scénarios continuent d’utiliser la même connexion.
+
+| Type de connexion | Champs modifiables | Comment les nouvelles valeurs sont vérifiées |
+| --- | --- | --- |
+| Authentification Adobe Workfront | Nom de l’instance, chemin de l’instance. Avancé : ID client, secret client, portées, préfixe hôte, piste IMS | Ouvre une fenêtre de connexion, dans laquelle vous vous connectez à Adobe avec les nouveaux paramètres. |
+| Adobe Workfront serveur à serveur | Nom de l’instance, chemin de l’instance, ID client, secret client, portées. Avancé : préfixe hôte, piste IMS | Demande un nouveau jeton à Adobe IMS avec les nouvelles valeurs. Aucune fenêtre de connexion ne s’ouvre. |
+| Authentification du jeton de promesse (oauth) | ID client, secret client | Échange un nouveau jeton avec les nouvelles valeurs. Aucune fenêtre de connexion ne s’ouvre. |
+
+La modification d’une connexion Adobe Workfront s’applique également à chaque scénario Workfront Planning qui l’utilise.
+
+Pour connaître les étapes de modification d’une connexion, voir [Modifier une connexion](/help/workfront-fusion/create-scenarios/connect-to-apps/manage-connections.md#edit-a-connection) dans l’article Gestion des connexions.
 
 ## Modules Workfront et leurs champs
 
@@ -298,7 +313,7 @@ Le module renvoie tous les champs standard associés à l’enregistrement, ains
       <td>[!UICONTROL Activer les hooks sécurisés]</td> 
       <td>
        <p>Choisissez si vous souhaitez activer la sécurité basée sur authToken pour ce webhook.</p><p>
-       <b>REMARQUE </b> : à compter du 23 août 2026, Fusion active la sécurité basée sur authToken par défaut pour tous les modules Workfront &gt; Événement de contrôle, y compris les modules existants. Si un webhook spécifique est rompu ou si vous devez le désactiver pour des raisons de compatibilité, vous pouvez désactiver l’option Activer les hooks sécurisés .</p>
+       <b>REMARQUE</b> : à compter du 23 août 2026, Fusion active la sécurité basée sur authToken par défaut pour tous les modules Workfront &gt; Événement de contrôle, y compris les modules existants. Si un webhook spécifique est rompu ou si vous devez le désactiver pour des raisons de compatibilité, vous pouvez désactiver l’option Activer les hooks sécurisés .</p>
        </td> 
      </tr> 
      <tr> 
@@ -2445,15 +2460,15 @@ Pour plus d’informations sur les filtres dans les scénarios, consultez [Ajout
 
 Le module Workfront > Événements Espion propose deux types de filtres.
 
-* **Simple** : ce filtre fournit une interface qui vous permet de sélectionner des champs, des opérateurs et des valeurs, ainsi que des opérateurs ET et OU pour créer un filtre.
-* **Avancé** : ce filtre vous permet de télécharger un fichier JSON qui représente votre filtre.
+* **Simple** : ce filtre fournit une interface qui vous permet de sélectionner des champs, des opérateurs et des valeurs, ainsi que des opérateurs AND et OR pour créer un filtre.
+* **Avancé** : ce filtre vous permet de télécharger le fichier JSON qui représente votre filtre.
 
 #### Filtres simples ou avancés
 
 La principale différence entre les deux types est l’état du filtre.
 
-* **Simple** : lors de la configuration d’un filtre simple, vous choisissez de filtrer selon l’ancien état ou le nouvel état d’un champ. En d’autres termes, vous décidez si vous souhaitez activer le scénario lorsque le champ passe **de** à une valeur donnée ou s’il faut l’activer lorsqu’il passe **à** à une valeur donnée. L’utilisation des opérateurs AND et OR permet d’inclure plusieurs champs et valeurs, mais ils doivent partager le même état. Vous ne pouvez pas utiliser l’ancien état pour certains champs et le nouvel état pour d’autres.
-* **Avancé** : vous pouvez configurer le fichier JSON dans un filtre avancé afin de spécifier des valeurs pour les anciens et les nouveaux états d’un même filtre. Par exemple, vous pouvez indiquer que vous souhaitez déclencher un scénario lorsqu’un projet passe d’un statut Planification à un statut Actuel. Cela exclurait les projets qui passent de Planification à Immobilisations ou qui passent de En attente à Actuels.
+* **Simple** : lors de la configuration d’un filtre simple, vous choisissez de filtrer selon l’ancien ou le nouveau statut d’un champ. En d’autres termes, vous décidez si vous souhaitez activer le scénario lorsque le champ passe de **à** une valeur donnée ou s’il faut l’activer lorsqu’il passe de **à** une valeur donnée. L’utilisation des opérateurs AND et OR permet d’inclure plusieurs champs et valeurs, mais ils doivent partager le même état. Vous ne pouvez pas utiliser l’ancien état pour certains champs et le nouvel état pour d’autres.
+* **Avancé** : vous pouvez configurer le fichier JSON dans un filtre avancé pour spécifier des valeurs pour les anciens et les nouveaux états dans le même filtre. Par exemple, vous pouvez indiquer que vous souhaitez déclencher un scénario lorsqu’un projet passe d’un statut Planification à un statut Actuel. Cela exclurait les projets qui passent de Planification à Immobilisations ou qui passent de En attente à Actuels.
 
 <!--
 
