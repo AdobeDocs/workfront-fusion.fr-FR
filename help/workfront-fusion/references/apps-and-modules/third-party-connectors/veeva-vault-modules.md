@@ -16,9 +16,9 @@ topic_v2:
     internal-label: Metadata
   - id: bce87dde-a4ab-44c9-8a18-ad66e4ddb377
     internal-label: Customer experience
-source-git-commit: 76135cf3f4591ad9462c59ba780abd5fd492f8cf
+source-git-commit: 7252a103ae60c7f21453caa069fd3fdb6013f8c1
 workflow-type: tm+mt
-source-wordcount: '4415'
+source-wordcount: '4612'
 ht-degree: 14%
 ---
 # Modules Veeva Vault
@@ -71,9 +71,13 @@ Pour plus d’informations sur les licences Adobe Workfront Fusion, consultez 
 
 Pour utiliser les modules Veeva Vault, vous devez disposer d&#39;un compte Veeva Vault.
 
-## Connecter Veeva Vault à Workfront Fusion
+## Créer et gérer des connexions Veeva Vault {#connect-veeva-vault-to-workfront-fusion}
 
-Vous pouvez créer une connexion à votre compte Veeva Vault directement depuis un module Veeva Vault.
+Vous pouvez créer une connexion à votre compte Veeva Vault directement depuis un module Veeva Vault. Vous pouvez modifier la connexion après l’avoir créée.
+
+* [Se connecter à Veeva Vault à l&#39;aide d&#39;un nom d&#39;utilisateur et d&#39;un mot de passe](#connect-to-veeva-vault-using-a-username-and-password)
+* [Se connecter à Veeva Vault à l’aide de l’authentification OAuth2](#connect-to-veeva-vault-using-oauth2-authentication)
+* [Modification d’une connexion Veeva Vault](#edit-a-veeva-vault-connection)
 
 Lors de la création d’une connexion, vous pouvez choisir d’utiliser un mot de passe ou l’authentification OAuth2. Il existe deux types de connexion OAuth2. L’un utilise le type d’octroi Informations d’identification du client , l’autre utilise le type d’octroi Code d’autorisation .
 
@@ -186,8 +190,24 @@ Les champs sont identiques pour les deux types de connexion.
      </tbody> 
     </table>
 
-1. Cliquez sur **[!UICONTROL Continuer]** pour créer la connexion et retourner au module.
+1. Cliquez sur **[!UICONTROL Continuer]** pour créer la connexion et revenez au module.
 
+
+### Modification d’une connexion Veeva Vault
+
+Vous pouvez modifier les paramètres d&#39;une connexion Veeva Vault existante sans créer de nouvelle connexion. Vos scénarios continuent d’utiliser la même connexion.
+
+| Type de connexion | Champs modifiables | Comment les nouvelles valeurs sont vérifiées |
+| --- | --- | --- |
+| Mot de passe du nom d&#39;utilisateur Veeva | Nom d’utilisateur, mot de passe, DNS Vault | Se connecte à Vault avec les nouvelles valeurs. Aucune fenêtre de connexion ne s’ouvre. |
+| Veeva Oauth 2 | ID client, secret client, ID de profil, DNS Vault. Avancé : délai d’expiration de la session (minutes) | Demande une nouvelle session avec les nouvelles valeurs. Aucune fenêtre de connexion ne s’ouvre. |
+| Veeva Oauth 2 (code d&#39;autorisation) | ID client, secret client, ID de profil, DNS Vault. Avancé : délai d’expiration de la session (minutes) | Ouvre une fenêtre de connexion dans laquelle vous vous connectez à votre fournisseur d&#39;identité en utilisant les nouveaux paramètres. |
+
+>[!NOTE]
+>
+>Les champs Mot de passe Veeva et Secret client Veeva sont toujours vides dans le formulaire d&#39;édition. Vous devez les saisir à nouveau, même si vous modifiez autre chose.
+
+Pour connaître les étapes de modification d’une connexion, voir [Modifier une connexion](/help/workfront-fusion/create-scenarios/connect-to-apps/manage-connections.md#edit-a-connection) dans l’article Gestion des connexions.
 
 ## Modules Veeva Vault et leurs champs
 
