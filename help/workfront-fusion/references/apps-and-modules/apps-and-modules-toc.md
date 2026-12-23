@@ -16,9 +16,9 @@ feature_v2:
 topic_v2:
   - id: a004cc84-67b9-4a33-a3a7-8ec7273ef4dc
     internal-label: Metadata
-source-git-commit: 17e9a8162746f231b1751b34a50e705846812b36
+source-git-commit: 681caf228a76d01244c3fde7a0cd24cf12c3dc80
 workflow-type: tm+mt
-source-wordcount: '562'
+source-wordcount: '568'
 ht-degree: 85%
 ---
 # Références des applications Fusion et leurs modules : index des articles
@@ -54,6 +54,7 @@ Fusion propose des connecteurs pour de nombreux produits et services Adobe.
 * [Modules Adobe Campaign](/help/workfront-fusion/references/apps-and-modules/adobe-connectors/adobe-campaign-classic-connector.md)
 * [Modules Adobe Content Tagger](/help/workfront-fusion/references/apps-and-modules/adobe-connectors/content-tagging-modules.md)
 * [Modules des bibliothèques d’Adobe Creative Cloud](/help/workfront-fusion/references/apps-and-modules/adobe-connectors/creative-cloud-libraries-modules.md)
+* [Modules MCP Adobe Customer Journey Analytics](/help/workfront-fusion/references/apps-and-modules/adobe-connectors/adobe-customer-journey-analytics-mcp-modules.md)
 * [Modules Adobe CX Enterprise Coworker](/help/workfront-fusion/references/apps-and-modules/adobe-connectors/adobe-cx-coworker-modules.md)
 * [Modules Adobe Experience Manager Assets](/help/workfront-fusion/references/apps-and-modules/adobe-connectors/aem-assets-modules.md)
 * [Modules Adobe Experience Manager Forms](/help/workfront-fusion/references/apps-and-modules/adobe-connectors/aem-forms-modules.md)

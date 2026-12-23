@@ -1,9 +1,9 @@
 ---
 name: fusion-doc-request
 description: Gérer une demande de documentation Fusion depuis #fusion-documentation Slack template - update the relevant Fusion docs article(s) in this repo, then create a matching task in the Product Documentation Workfront project with the feature description and a formatted release note filled in on the custom form. Use when the user shares a Slack documentation-request thread/message for a Fusion feature, or says something like "please update and create a task" for one.
-source-git-commit: e1f947788b59c7bc668bb5f751b8726ed2fd3177
+source-git-commit: fbb9fcd2a18859005b6fa6740f28da95647e2dc8
 workflow-type: tm+mt
-source-wordcount: '1927'
+source-wordcount: '1992'
 ht-degree: 0%
 ---
 
@@ -61,6 +61,7 @@ Recherchez le ou les articles existants pertinents dans ce référentiel (repér
     Vérifiez explicitement et confirmez que la nouvelle entrée se trouve dans la même liste, au même niveau d’imbrication, que ses articles frères les plus proches dans chaque fichier. Ne supposez pas que l’ajout de l’une à l’autre recouvre l’autre.
 * Laissez les modifications apportées au document non validées sur la branche . Ne jamais exécuter `git commit` ou `git add`, même si on lui demande en milieu de tâche de « terminer » - l’utilisateur valide après avoir examiné les modifications.
 * Les articles existants de ce référentiel utilisent les terminaisons de ligne CRLF. Lorsque vous en modifiez un, conservez le CRLF. L’outil `Edit` ne correspondant pas au texte multiligne dans les fichiers CRLF, effectuez la modification avec un script (par exemple Python, lecture et écriture d’octets et conversion de `\n` en `\r\n`) et confirmez ensuite avec `git diff --ignore-cr-at-eol --stat` que seules les lignes prévues ont été modifiées.
+* Écrivez chaque ligne de table et description de champ afin qu&#39;elle soit autonome. Les lecteurs et lectrices ne sont pas autorisés à lire le reste de l’article. Par conséquent, n’utilisez pas de références telles que « ces informations d’identification », « ce qui précède » ou « comme décrit précédemment ». Répétez l’opération, par exemple « les informations d’identification de serveur à serveur de Adobe Developer Console », ou pointez vers celle-ci avec un lien, par exemple « Comme décrit dans [Nom de section](link) ».
 * Si l’utilisateur partage une capture d’écran de l’interface utilisateur, telle qu’une boîte de dialogue de connexion, utilisez-la pour confirmer les libellés et champs exacts et pour résoudre les indicateurs `BECKY CHECK ME` ouverts. Il s’agit uniquement d’un document de référence qui n’entre pas dans l’article.
 
 ## Étape 4 : création de la tâche Workfront
