@@ -11,14 +11,18 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: 1ad20e8fdb8f3c368426f57edb5bce7562e2ae8f
+source-git-commit: b0a524e2094c407d6696011564ca1cba77f871ad
 workflow-type: tm+mt
-source-wordcount: '1977'
+source-wordcount: '2127'
 ht-degree: 3%
 ---
 # Affichage du tableau de bord des informations pour une organisation
 
 Le tableau de bord Fusion Insights vous permet de voir rapidement quels scénarios sont les plus exécutés, où les retards se produisent et avec quelle efficacité vos pools de salariés fonctionnent. Vous bénéficiez ainsi d’une visibilité en temps réel sur les volumes d’exécution, la profondeur de file d’attente, l’utilisation du pool et les performances au niveau du scénario.
+
+Insights est la page de destination par défaut de Workfront Fusion. Lorsque vous ouvrez Workfront Fusion, vous accédez à Insights. Vous pouvez toujours accéder à toutes les autres zones à partir du volet de navigation de gauche.
+
+<!-- BECKY CHECK ME: The request says Insights is the landing page for all Fusion users. The Access requirements table below says you must be a Workfront Fusion administrator for your organization. Confirm what access requirements should say now, and confirm that the widgets and the Performance widget access rules in this article are unchanged for users who are not administrators. -->
 
 ## Conditions d’accès
 
@@ -150,7 +154,7 @@ Vous pouvez ouvrir le tableau de bord Fusion Insights à partir du volet de navi
 
 1. Dans Fusion, cliquez sur **Insights** dans le volet de navigation de gauche.
 
-   Le tableau de bord s’ouvre.
+   Le tableau de bord s’ouvre. Insights s’ouvre également automatiquement lorsque vous ouvrez Workfront Fusion.
 
 1. Pour afficher les données à un moment donné, passez la souris sur un tableau de bord et placez le curseur sur le moment voulu pour l’afficher.
 
@@ -198,9 +202,21 @@ Vous pouvez choisir les widgets qui apparaissent dans le tableau de bord des Ins
 
    Un espace réservé en tirets et une barre de dépôt indiquent l’endroit où la carte se posera.
 
-Vos choix sont enregistrés par navigateur. Les widgets ajoutés dans les versions ultérieures s’affichent automatiquement dans le panneau.
+Les widgets ajoutés dans les versions ultérieures s’affichent automatiquement dans le panneau.
 
 Si vous supprimez tous les widgets, la page affiche un message « Aucun widget sur cette page ».
+
+### Modifier l’arrière-plan
+
+La partie supérieure du tableau de bord des insights, qui affiche « Bienvenue dans Adobe Workfront Fusion » suivi de votre nom, peut utiliser l’un des huit arrière-plans dégradés.
+
+1. Dans le volet de navigation de gauche, cliquez sur **Icône Insights** ![Insights](assets/insights-icon.png).
+1. Cliquez sur **[!UICONTROL Personnaliser]** dans le coin supérieur droit de l’écran.
+1. Dans la section **[!UICONTROL Arrière-plan]**, sélectionnez la mosaïque correspondant à l’arrière-plan souhaité.
+
+   L’arrière-plan change immédiatement.
+
+Votre arrière-plan est enregistré dans votre profil, afin de vous suivre au fil des sessions et appareils. Chaque utilisateur définit son propre arrière-plan et votre choix ne modifie pas l’arrière-plan visible par les autres utilisateurs.
 
 ## Actualiser le tableau de bord des informations
 
@@ -213,9 +229,9 @@ Pour recharger les données de chaque widget, cliquez sur l’icône **[!UICONTR
 
 ## Suivez la visite guidée des insights
 
-La première fois que vous ouvrez le tableau de bord Insights, une boîte de dialogue de bienvenue vous offre la possibilité de commencer une visite ou de l’ignorer.
+La première fois que vous ouvrez le tableau de bord Insights, une boîte de dialogue de bienvenue vous offre la possibilité de commencer une visite ou de l’ignorer. Insights étant désormais la première page à s’ouvrir dans Workfront Fusion, il s’agit généralement de la première page que vous voyez.
 
-La visite met en surbrillance chaque widget, dans l’ordre enregistré, ainsi que le bouton et le panneau **[!UICONTROL Personnaliser]**, le bouton **[!UICONTROL Actualiser]** et le bouton **[!UICONTROL Relire la visite]** dans la barre de titre.
+La visite met en surbrillance chaque widget, dans l’ordre enregistré, ainsi que le bouton et le panneau **[!UICONTROL Personnaliser]**, y compris les mosaïques d’arrière-plan, le bouton **[!UICONTROL Actualiser]** et le bouton **[!UICONTROL Relire la visite]** dans la barre de titre.
 
 Pour redémarrer la visite à tout moment, cliquez sur l&#39;icône d&#39;informations de la visite ![icône d&#39;informations](assets/insights-tour-information.png) dans la barre de titre.
 

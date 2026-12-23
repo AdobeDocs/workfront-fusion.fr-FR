@@ -11,10 +11,10 @@ product_v2:
 feature_v2:
   - id: c3a155b4-a54b-4a82-a3d2-c8f0f971673e
     internal-label: Workfront Fusion
-source-git-commit: f9cdbcf936fc6b022f6513f47b9b377424731419
+source-git-commit: b0a524e2094c407d6696011564ca1cba77f871ad
 workflow-type: tm+mt
-source-wordcount: '323'
-ht-degree: 41%
+source-wordcount: '315'
+ht-degree: 42%
 ---
 # Afficher et gérer des équipes
 
@@ -72,8 +72,8 @@ Pour plus d’informations sur le contenu de ce tableau, consultez [Conditions d
 
 ## Affichage et gestion des équipes à partir de la zone Équipes
 
-1. Dans le volet de navigation de gauche, cliquez sur **Présentation de l’organisation** dans le coin supérieur gauche de l’écran.
-1. Sélectionnez l’onglet **Équipes**.
+1. Dans le volet de navigation de gauche, cliquez sur **Présentation de l’organisation**.
+1. Select de l’onglet **Équipes**.
 
    La liste Équipes s’ouvre.
 
