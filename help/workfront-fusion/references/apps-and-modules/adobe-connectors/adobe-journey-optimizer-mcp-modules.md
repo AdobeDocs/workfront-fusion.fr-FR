@@ -74,7 +74,7 @@ Pour utiliser le module Adobe Journey Optimizer MCP, vous avez besoin des élém
 
 Pour plus d’informations sur la création d’informations d’identification, voir :
 
-* [Premier appel API Adobe Journey Optimizer](https://experienceleague.adobe.com/en/docs/journey-optimizer/using/connect-systems/apis/first-api-call)
+* [Premier appel API Adobe Journey Optimizer](https://experienceleague.adobe.com/fr/docs/journey-optimizer/using/connect-systems/apis/first-api-call)
 * [Référence d’authentification Adobe Journey Optimizer](https://developer.adobe.com/journey-optimizer-apis/references/authentication)
 
 ## Connexion de Adobe Journey Optimizer MCP à Workfront Fusion {#connect-adobe-journey-optimizer-mcp-to-workfront-fusion}
